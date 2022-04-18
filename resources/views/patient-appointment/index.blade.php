@@ -91,7 +91,7 @@
                                 <tr>
                                     <td>{{ $patientAppointment->id }}</td>
                                     <td>{{ $patientAppointment->doctor->name }}</td>
-                                    <td>{{ $patientAppointment->user->name }}</td>
+                                    <td>{{$patientAppointment->user->name}}</td>
                                     <td>{{ date($companySettings->date_format, strtotime($patientAppointment->appointment_date)) }}</td>
                                     <td>{{ $patientAppointment->start_time . ' - ' . $patientAppointment->end_time }}</td>
                                     <td>

@@ -1,0 +1,71 @@
+@extends('layouts.layout')
+@section('one_page_css')
+    <link href="{{ asset('assets/css/quill.snow.css') }}" rel="stylesheet">
+@endsection
+@section('content')
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-6"></div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item">
+                            <a href="{{ route('inventory-category.index') }}">@lang('Hospital Departments')</a></li>
+                        <li class="breadcrumb-item active">@lang('Edit Department')</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">@lang('Edit Category')</h3>
+                </div>
+                <div class="card-body">
+                    <form id="departmentForm" class="form-material form-horizontal" action="{{ route('inventory-category.update', $inventoryCategory) }}" method="POST" enctype="multipart/form-data">
+                    
+                        @csrf
+                        @method('PUT')
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="name">@lang('Category Name') <b class="ambitious-crimson">*</b></label>
+                                    <div class="form-group input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fas fa-signature"></i></span>
+                                        </div>
+                                        <input type="text" id="name" name="name" value="{{ old('name', $inventoryCategory->name) }}" class="form-control @error('name') is-invalid @enderror" placeholder="@lang('category Name')" required>
+                                        @error('name')
+                                            <div class="invalid-feedback">
+                                                {{ $message }}
+                                            </div>
+                                        @enderror
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                 
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-md-3 col-form-label"></label>
+                                    <div class="col-md-8">
+                                        <input type="submit" value="@lang('Submit')" class="btn btn-outline btn-info btn-lg"/>
+                                        <a href="{{ route('hospital-departments.index') }}" class="btn btn-outline btn-warning btn-lg">@lang('Cancel')</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+@push('footer')
+    <script src="{{ asset('assets/js/quill.js') }}"></script>
+    <script src="{{ asset('assets/js/custom/hospital-department/create.js') }}"></script>
+@endpush

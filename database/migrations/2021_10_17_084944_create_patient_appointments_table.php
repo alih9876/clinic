@@ -20,7 +20,7 @@ class CreatePatientAppointmentsTable extends Migration
             $table->integer('sequence');
             $table->time('start_time');
             $table->time('end_time');
-            $table->date('appointment_date');
+            $table->date('appointment_date')->useCurrent();
             $table->text('problem')->nullable();
             $table->timestamps();
         });

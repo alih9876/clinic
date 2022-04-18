@@ -38,6 +38,7 @@ class User extends Authenticatable
         'gender',
         'blood_group',
         'status',
+        'doctor_share',
     ];
 
     /**

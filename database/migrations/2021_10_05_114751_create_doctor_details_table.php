@@ -20,6 +20,10 @@ class CreateDoctorDetailsTable extends Migration
             $table->string('specialist')->nullable();
             $table->string('designation')->nullable();
             $table->text('biography')->nullable();
+            $table->integer('doctor_share');
+            $table->integer('doctor_fees');
+
+
             $table->timestamps();
         });
     }

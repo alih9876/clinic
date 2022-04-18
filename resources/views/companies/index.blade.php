@@ -70,10 +70,7 @@
                             <tr>
                                 <th>{{ __('Id') }}</th>
                                 <th>{{ __('Name') }}</th>
-                                <th>{{ __('Domain') }}</th>
-                                <th>{{ __('Email') }}</th>
-                                <th>{{ __('Created') }}</th>
-                                <th>{{ __('Status') }}</th>
+                                
                                 <th data-orderable="false">{{ __('Actions') }}</th>
                             </tr>
                         </thead>

@@ -43,6 +43,36 @@ $roleName = Auth::user()->getRoleNames();
                         </a>
                     </li>
                 @endcanany
+                <li class="nav-item has-treeview @if($c == 'hospital-inventory' || $c == 'inventory-categories' || $c == 'inventory-allotment') menu-open @endif">
+                    <a href="javascript:void(0)" class="nav-link @if($c == 'hospital-inventory' || $c == 'inventory-categories' || $c == 'inventory-allotment') active @endif">
+                        <i class="nav-icon fas fa-flask"></i>
+                        <p>
+                            @lang('Inventory')
+                            <i class="right fas fa-angle-left"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                <li class="nav-item">
+                    <a href="{{ route('hospital-inventory.index') }}" class="nav-link @if($c == 'hospital-departments') active @endif">
+                        <i class="nav-icon fas fa-bezier-curve"></i>
+                        <p>@lang('Hospital-Inventory')</p>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="{{ route('inventory-category.index') }}" class="nav-link @if($c == 'hospital-departments') active @endif">
+                        <i class="nav-icon fas fa-bezier-curve"></i>
+                        <p>@lang('Inventory-category')</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ route('inventory-allotment.index') }}" class="nav-link @if($c == 'hospital-departments') active @endif">
+                        <i class="nav-icon fas fa-bezier-curve"></i>
+                        <p>@lang('Inventory-Allotment')</p>
+                    </a>
+                </li>
+                    </ul>
+                </li>
                 @canany(['doctor-detail-read', 'doctor-detail-create', 'doctor-detail-update', 'doctor-detail-delete'])
                     <li class="nav-item">
                         <a href="{{ route('doctor-details.index') }}" class="nav-link @if($c == 'doctor-details') active @endif">

@@ -116,7 +116,8 @@ class DoctorDetailController extends Controller
     {
         $this->validation($request);
 
-        $userData = $request->only(['name', 'email', 'phone', 'address', 'gender', 'blood_group', 'status']);
+        $userData = $request->only([ 'name', 'email', 'phone', 'address', 'gender', 'blood_group', 'status']);
+        // dd($userData);
         $userData['company_id'] = session('company_id');
         $userData['password'] = bcrypt($request->password);
 
@@ -126,16 +127,17 @@ class DoctorDetailController extends Controller
         if ($request->date_of_birth)
             $userData['date_of_birth'] = Carbon::parse($request->date_of_birth);
 
-        $doctorData = $request->only(['specialist', 'designation', 'biography']);
+        $doctorData = $request->only(['specialist', 'designation', 'biography','doctor_share','doctor_fees']);
         $doctorData['hospital_department_id'] = $request->hospital_department_id;
 
         DB::transaction(function () use ($userData, $doctorData) {
-            $user = User::create($userData);
+            $user = User::create($userData);  
             $role = Role::where('name', 'Doctor')->first();
             $user->assignRole([$role->id]);
             $user->companies()->attach(session('company_id'));
             $doctorData['user_id'] = $user->id;
             DoctorDetail::create($doctorData);
+            
         });
 
         return redirect()->route('doctor-details.index')->with('success', trans('Doctor Added Successfully'));
@@ -186,7 +188,7 @@ class DoctorDetailController extends Controller
         if ($request->date_of_birth)
             $userData['date_of_birth'] = Carbon::parse($request->date_of_birth);
 
-        $doctorData = $request->only(['specialist', 'designation', 'biography']);
+        $doctorData = $request->only(['specialist', 'designation', 'biography','doctor_share','doctor_fees']);
         $doctorData['hospital_department_id'] = $request->hospital_department_id;
 
         DB::transaction(function () use ($userData, $doctorData, $doctorDetail) {
@@ -223,6 +225,8 @@ class DoctorDetailController extends Controller
             'phone' => ['nullable', 'string', 'max:14'],
             'specialist' => ['nullable', 'string', 'max:255'],
             'designation' => ['nullable', 'string', 'max:255'],
+            'doctor_share' => ['required', 'integer'],
+            'doctor_fees' => ['required', 'integer'],
             'gender' => ['nullable', 'in:male,female'],
             'blood_group' => ['nullable', 'in:A+,A-,B+,B-,O+,O-,AB+,AB-'],
             'photo' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:2048'],

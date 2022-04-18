@@ -26,18 +26,115 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
-                                <label for="user_id">@lang('Select Patient') <b class="ambitious-crimson">*</b></label>
+                                <label for="name">@lang('Name') <b class="ambitious-crimson">*</b></label>
                                 <div class="form-group input-group mb-3">
                                     <div class="input-group-prepend">
-                                        <span class="input-group-text"><i class="fas fa-user-injured"></i></span>
+                                        <span class="input-group-text"><i class="fas fa-signature"></i></span>
                                     </div>
-                                    <select name="user_id" class="form-control select2 @error('user_id') is-invalid @enderror" id="user_id" required>
+                                    <input type="text" id="name" name="name" value="{{ old('name') }}" class="form-control @error('name') is-invalid @enderror" placeholder="@lang('Name')" required>
+                                    @error('name')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="name">@lang('age') </b></label>
+                                <div class="form-group input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-signature"></i></span>
+                                    </div>
+                                    <input type="integer" id="name" name="age" value="{{ old('age') }}" class="form-control @error('age') is-invalid @enderror" placeholder="@lang('age')" required>
+                                    @error('age')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="blood_group">@lang('Blood Group')</label>
+                                <div class="input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-heartbeat"></i></span>
+                                    </div>
+                                    <select name="blood_group" class="form-control @error('gender') is-invalid @enderror" id="blood_group">
                                         <option value="">--@lang('Select')--</option>
-                                        @foreach ($patients as $patient)
-                                            <option value="{{ $patient->id }}" {{ old('user_id') == $patient->id ? 'selected' : '' }}>{{ $patient->name }}</option>
-                                        @endforeach
+                                        <option value="A+" {{ old('blood_group') === 'A+' ? 'selected' : '' }}>A+</option>
+                                        <option value="A-" {{ old('blood_group') === 'A-' ? 'selected' : '' }}>A-</option>
+                                        <option value="B+" {{ old('blood_group') === 'B+' ? 'selected' : '' }}>B+</option>
+                                        <option value="B-" {{ old('blood_group') === 'B-' ? 'selected' : '' }}>B-</option>
+                                        <option value="O+" {{ old('blood_group') === 'O+' ? 'selected' : '' }}>O+</option>
+                                        <option value="O-" {{ old('blood_group') === 'O-' ? 'selected' : '' }}>O-</option>
+                                        <option value="AB+" {{ old('blood_group') === 'AB+' ? 'selected' : '' }}>AB+</option>
+                                        <option value="AB-" {{ old('blood_group') === 'AB-' ? 'selected' : '' }}>AB-</option>
                                     </select>
-                                    @error('user_id')
+                                    @error('blood_group')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="name">@lang('payment') </b></label>
+                                <div class="form-group input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-signature"></i></span>
+                                    </div>
+                                    <input type="integer" id="name" name="payment" value="{{ old('payment') }}" class="form-control @error('payment') is-invalid @enderror" placeholder="@lang('payment')" required>
+                                    @error('payment')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="phone">@lang('Phone')</label>
+                                <div class="input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                                    </div>
+                                    <input type="text" id="phone" name="phone" value="{{ old('phone') }}" class="form-control @error('phone') is-invalid @enderror" placeholder="@lang('Phone')">
+                                    @error('phone')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="gender">@lang('Gender')</label>
+                                <div class="input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-venus-mars"></i></span>
+                                    </div>
+                                    <select name="gender" class="form-control @error('gender') is-invalid @enderror" id="gender">
+                                        <option value="">--@lang('Select')--</option>
+                                        <option value="male" {{ old('gender') === 'male' ? 'selected' : '' }}>@lang('Male')</option>
+                                        <option value="female" {{ old('gender') === 'female' ? 'selected' : '' }}>@lang('Female')</option>
+                                    </select>
+                                    @error('gender')
                                         <div class="invalid-feedback">
                                             {{ $message }}
                                         </div>
@@ -72,12 +169,30 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
+                                <label for="email">@lang('Email') <b class="ambitious-crimson">*</b></label>
+                                <div class="input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-at"></i></span>
+                                    </div>
+                                    <input type="email" id="email" name="email" value="{{ old('email') }}" class="form-control @error('email') is-invalid @enderror" placeholder="@lang('Email')" required>
+                                    @error('email')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
                                 <label for="appointment_date">@lang('Appointment Date') <b class="ambitious-crimson">*</b></label>
                                 <div class="input-group mb-3">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="far fa-calendar-check"></i></span>
                                     </div>
-                                    <input type="text" name="appointment_date" id="appointment_date" class="form-control flatpickr @error('appointment_date') is-invalid @enderror" placeholder="@lang('Appointment Date')" value="{{ old('appointment_date') }}">
+                                    <input type="text" name="appointment_date" id="appointment_date" class="form-control flatpickr @error('appointment_date') is-invalid @enderror" placeholder="@lang('Appointment Date')" value="<?php echo date('Y-m-d'); ?>">
                                     @error('appointment_date')
                                         <div class="invalid-feedback">
                                             {{ $message }}
@@ -106,6 +221,19 @@
                             </div>
                         </div>
                     </div>
+                    <div class="row"> <div class="col-md-12">
+                        <div class="form-group">
+                            <label for="address">@lang('Address')</label>
+                            <div class="input-group mb-3">
+                                <textarea name="address" id="address" class="form-control @error('address') is-invalid @enderror" rows="4" placeholder="@lang('Address')">{{ old('address') }}</textarea>
+                                @error('address')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+                        </div>
+                    </div></div>
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">

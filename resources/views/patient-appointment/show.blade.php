@@ -41,6 +41,20 @@
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
+                            <label for="Phone">@lang('Phone')</label>
+                            <p>{{ $patientAppointment->user->phone }}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="doctor_id">@lang('Gender')</label>
+                            <p>{{ $patientAppointment->user->gender }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
                             <label for="appointment_date">@lang('Appointment Date')</label>
                             <p>{{ $patientAppointment->appointment_date }}</p>
                         </div>
@@ -53,10 +67,24 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-md-12">
+                    <div class="col-md-6">
                         <div class="form-group">
                             <label for="problem">@lang('Problem')</label>
                             <p>{{ $patientAppointment->problem }}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="problem">@lang('Address')</label>
+                            <p>{{ $patientAppointment->user->address }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="email">@lang('Email')</label>
+                            <p>{{ $patientAppointment->user->email }}</p>
                         </div>
                     </div>
                 </div>

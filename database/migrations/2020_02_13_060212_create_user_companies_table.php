@@ -18,6 +18,7 @@ class CreateUserCompaniesTable extends Migration
             $table->bigInteger('user_id')->unsigned();
             $table->bigInteger('company_id')->unsigned();
             $table->string('user_type');
+            $table->integer('doctor_share');
             $table->primary(['user_id', 'company_id', 'user_type']);
         });
     }

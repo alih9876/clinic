@@ -10,7 +10,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Spatie\Permission\Models\Role;
-
+use Illuminate\Support\Facades\DB;
 class PatientAppointmentController extends Controller
 {
     /**
@@ -122,15 +122,38 @@ class PatientAppointmentController extends Controller
     public function store(Request $request)
     {
         $this->validation($request);
-        $data = $request->only(['user_id', 'doctor_id', 'appointment_date', 'problem']);
+        // $data = new PatientAppointment;
+        // $data->doctor_id=$req->doctor_id;
+        // $data->appointment_date=$req->appointment_date->default(Carbon::now());
+        // $data->problem=$req->problem;
+        $userData = $request->only([ 'name','email', 'blood_group','phone','gender','address']);
+        $userData['company_id'] = session('company_id');
+        $userData['password'] = bcrypt($request->password);
+
+
+        $data = $request->only([ 'doctor_id', 'appointment_date', 'problem' ,'appointment_slot' ,'sequence','end_time','end_time']);
+
         $slots = explode('-', $request->appointment_slot);
         $data['start_time'] = $slots[1];
         $data['end_time'] = $slots[2];
         $data['sequence'] = $slots[0];
-        $appointment = PatientAppointment::create($data);
 
-        Mail::to($appointment->user->email)
+
+        DB::transaction(function () use ($userData, $data) {
+            $user = User::create($userData);  
+            $role = Role::where('name', 'Patient')->first();
+            $user->assignRole([$role->id]);
+            $user->companies()->attach(session('company_id'));
+            $data['user_id'] = $user->id;
+            $appointment = PatientAppointment::create($data);
+            
+            Mail::to($appointment->user->email)
             ->queue(new NewAppointment($appointment));
+        });
+
+        
+
+      
 
         return redirect()->route('patient-appointments.index')->with('success', trans('Patient Appointment Created Successfully'));
     }
@@ -198,7 +221,6 @@ class PatientAppointmentController extends Controller
     {
         if ((auth()->user()->hasRole('Patient') && auth()->id() != $patientAppointment->user_id) || (auth()->user()->hasRole('Doctor') && auth()->id() != $patientAppointment->doctor_id))
             return redirect()->route('dashboard');
-
         return view('patient-appointment.show', compact('patientAppointment'));
     }
 
@@ -273,9 +295,9 @@ class PatientAppointmentController extends Controller
     private function validation(Request $request)
     {
         $request->validate([
-            'user_id' => ['required', 'integer', 'exists:users,id'],
+            // 'user_id' => ['required', 'integer', 'exists:users,id'],
             'doctor_id' => ['required', 'integer', 'exists:users,id'],
-            'appointment_date' => ['required', 'date', 'after_or_equal:today'],
+            'appointment_date' => ['nullable', 'date', 'after_or_equal:today'],
             'appointment_slot' => ['required', 'string', function ($attribute, $value, $fail) {
                 $times = explode('-', $value);
                 if (sizeof($times) != 3 || !strtotime($times[1]) || !strtotime($times[2])) {

@@ -265,7 +265,41 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="doctor_share">@lang('doctor_share')</label>
+                                <div class="input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-street-view"></i></span>
+                                    </div>
+                                    <input type="text" id="doctor_share" name="doctor_share" value="{{ old('doctor_share', $doctorDetail->doctor_share) }}" class="form-control @error('doctor_share') is-invalid @enderror" placeholder="@lang('doctor_share')">
+                                    @error('doctor_share')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
                     </div>
+                    <div class="row">  
+                        <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="doctor_fees">@lang('doctor_fees')</label>
+                            <div class="input-group mb-3">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-street-view"></i></span>
+                                </div>
+                                <input type="text" id="doctor_fees" name="doctor_fees" value="{{ old('doctor_fees', $doctorDetail->doctor_fees) }}" class="form-control @error('doctor_fees') is-invalid @enderror" placeholder="@lang('doctor_fees')">
+                                @error('doctor_fees')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+                        </div>
+                    </div>
+                </div>
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">

@@ -72,10 +72,11 @@
                     </div>
                     <div class="col-md-4">
                         <div class="form-group">
-                            <label for="designation">@lang('Designation')</label>
-                            <p>{{ $doctorDetail->designation }}</p>
+                            <label for="doctor_share">@lang('doctor_share')</label>
+                            <p>{{ $doctorDetail->doctor_share }}</p>
                         </div>
                     </div>
+                   
                 </div>
                 <div class="row">
                     <div class="col-md-4">
@@ -122,6 +123,21 @@
                             </p>
                         </div>
                     </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="doctor_share">@lang('doctor_fees')</label>
+                            <p>{{ $doctorDetail->doctor_fees }}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="designation">@lang('Designation')</label>
+                            <p>{{ $doctorDetail->designation }}</p>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </div>

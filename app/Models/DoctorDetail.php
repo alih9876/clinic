@@ -11,7 +11,9 @@ class DoctorDetail extends Model
         'user_id',
         'specialist',
         'designation',
-        'biography'
+        'biography',
+        'doctor_share',
+        'doctor_fees',
     ];
 
     public function hospitalDepartment()
@@ -27,5 +29,9 @@ class DoctorDetail extends Model
     public function getCompanyIdAttribute()
     {
         return $this->user->company_id;
+    }
+    public function inventories()
+    {
+        return $this->hasMany(InventoryAllotment::class);
     }
 }

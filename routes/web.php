@@ -1,10 +1,17 @@
 <?php
 
+
+
+
+
 use App\Models\FrontEnd;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use App\Http\Controller\HospitalInventoryController;
+
+
 
 /*
 |--------------------------------------------------------------------------
@@ -21,6 +28,8 @@ Route::get('/lang',[
     'uses' => 'App\Http\Controllers\HomeController@lang',
     'as' => 'lang.index'
 ]);
+
+
 
 Route::get('/', function () {
     try {
@@ -73,6 +82,12 @@ Route::group(['middleware' => ['auth']], function() {
         'account-headers' => App\Http\Controllers\AccountHeaderController::class,
         'payments' => App\Http\Controllers\PaymentController::class,
         'hospital-departments' => App\Http\Controllers\HospitalDepartmentController::class,
+        'hospital-inventory' => App\Http\Controllers\HospitalInventoryController::class,
+        'inventory-category' => App\Http\Controllers\InventoryCategoryController::class,
+        'inventory-allotment' => App\Http\Controllers\InventoryAllotmentController::class,
+
+
+        
         'doctor-details' => App\Http\Controllers\DoctorDetailController::class,
         'patient-details' => App\Http\Controllers\PatientDetailController::class,
         'doctor-schedules' => App\Http\Controllers\DoctorScheduleController::class,
