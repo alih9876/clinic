@@ -13,9 +13,10 @@ class CreateInventoryAllotmentsTable extends Migration
      */
     public function up()
     {
-        Schema::create('inventory_allotment', function (Blueprint $table) {
+        Schema::create('inventory_allotments', function (Blueprint $table) {
             $table->id();
             $table->integer('doctor_id');
+            $table->integer('inventory_id');
             $table->integer('quantity');
             $table->string('location');
             $table->date('date');

@@ -16,6 +16,7 @@ class CreatePatientAppointmentsTable extends Migration
         Schema::create('patient_appointments', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('user_id');
+            $table->text('name');
             $table->unsignedBigInteger('doctor_id');
             $table->integer('sequence');
             $table->time('start_time');

@@ -87,6 +87,26 @@
                             <p>{{ $patientAppointment->user->email }}</p>
                         </div>
                     </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="payment">@lang('Payment')</label>
+                            <p>{{ $patientAppointment->payment }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="status">@lang('Status')</label>
+                            <p>
+                                @if($patientAppointment->status == 1)
+                                    <span class="badge badge-pill badge-success">@lang('Active')</span>
+                                @else
+                                    <span class="badge badge-pill badge-danger">@lang('Inactive')</span>
+                                @endif
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

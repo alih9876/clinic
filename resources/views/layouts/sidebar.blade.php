@@ -193,6 +193,13 @@ $roleName = Auth::user()->getRoleNames();
                                     </a>
                                 </li>
                             @endcanany
+
+                            <li class="nav-item">
+                                <a href="{{ route('paid-payment.index') }}" class="nav-link @if($c == 'paid-payment') active @endif ">
+                                    <i class="fas fa-money-check"></i>
+                                    <p>@lang('paid_Payment')</p>
+                                </a>
+                            </li>
                             @canany(['financial-report-read'])
                                 <li class="nav-item">
                                     <a href="{{ route('financial-reports.index') }}" class="nav-link @if($c == 'financial-reports') active @endif ">
@@ -201,6 +208,12 @@ $roleName = Auth::user()->getRoleNames();
                                     </a>
                                 </li>
                             @endcanany
+                            <li class="nav-item">
+                                <a href="{{ route('doctor-reports.index') }}" class="nav-link @if($c == 'financial-reports') active @endif ">
+                                    <i class="fas fa-folder-open"></i>
+                                    <p>@lang('Doctor Reports')</p>
+                                </a>
+                            </li>
                         </ul>
                     </li>
                 @endcanany

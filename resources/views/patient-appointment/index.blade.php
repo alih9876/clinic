@@ -91,7 +91,7 @@
                                 <tr>
                                     <td>{{ $patientAppointment->id }}</td>
                                     <td>{{ $patientAppointment->doctor->name }}</td>
-                                    <td>{{$patientAppointment->user->name}}</td>
+                                    <td>{{$patientAppointment->patient->name}}</td>
                                     <td>{{ date($companySettings->date_format, strtotime($patientAppointment->appointment_date)) }}</td>
                                     <td>{{ $patientAppointment->start_time . ' - ' . $patientAppointment->end_time }}</td>
                                     <td>
@@ -99,6 +99,9 @@
                                         @can('doctor-schedule-delete')
                                             <a href="#" data-href="{{ route('patient-appointments.destroy', $patientAppointment) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="modal" data-target="#myModal" title="@lang('Delete')"><i class="fa fa-trash ambitious-padding-btn"></i></a>
                                         @endcan
+                                        @if ($patientAppointment->status==1)
+                                        <a href="{{route('paidpayments', [ $patientAppointment->id])}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('Mark as paid')"><i class="fa fas fa-hand-holding-usd ambitious-padding-btn"></i></a>&nbsp;&nbsp;
+                                        @endif
                                     </td>
                                 </tr>
                             @endforeach

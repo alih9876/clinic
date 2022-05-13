@@ -8,12 +8,15 @@ class PatientAppointment extends Model
 {
     protected $fillable = [
         'user_id',
+        'name',
         'doctor_id',
         'sequence',
         'start_time',
         'end_time',
         'appointment_date',
-        'problem'
+        'problem',
+        'status',
+        'payment'
     ];
 
     // user = patient
@@ -25,5 +28,15 @@ class PatientAppointment extends Model
     public function doctor()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function patient()
+    {
+        return $this->belongsTo(User::class,'user_id');
+    }
+
+    public function appointment_id()
+    {
+        return $this->hasMany(paid_payment::class,'appointment_id');
     }
 }

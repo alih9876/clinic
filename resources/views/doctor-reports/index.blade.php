@@ -1,0 +1,141 @@
+@extends('layouts.layout')
+@section('content')
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">{{ __('Dashboard') }}</a></li>
+                        <li class="breadcrumb-item active">@lang('Report')</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">@lang('Doctor Report')</h3>
+                   
+                    {{-- <div class="card-tools pl-2">
+                        <button class="btn btn-default" data-toggle="collapse" href="#filter"><i class="fas fa-filter"></i> @lang('Filter')</button>
+                    </div> --}}
+                </div>
+               
+
+                <div class="card-body">
+                    {{-- <div id="filter" class="collapse @if(request()->isFilterActive) show @endif">
+                        <div class="card-body border">
+                            <form action="" method="get" role="form" autocomplete="off">
+                                <input type="hidden" name="isFilterActive" value="true">
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <label>@lang('Account Name')</label>
+                                            <select class="form-control select2" name="account_name" id="account_name">
+                                                <option value="">--@lang('Select')--</option>
+                                                @foreach ($accountHeaders as $accountHeader)
+                                                    <option value="{{ $accountHeader->name }}" @if(request()->account_name == $accountHeader->name) selected @endif>{{ $accountHeader->name }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <label>@lang('Receiver Name')</label>
+                                            <input type="text" id="receiver_name" name="receiver_name" value="{{ request()->receiver_name }}" class="form-control" placeholder="@lang('Receiver Name')">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <label>@lang('Payment Date')</label>
+                                            <input type="text" id="payment_date" name="payment_date" value="{{ request()->payment_date }}" class="form-control flatpickr" placeholder="@lang('Payment Date')">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <button type="submit" class="btn btn-info">@lang('Submit')</button>
+                                        @if(request()->isFilterActive)
+                                            <a href="{{ route('payments.index') }}" class="btn btn-secondary">@lang('Clear')</a>
+                                        @endif
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div> --}}
+
+
+                    <form action="{{ route('doctor-reports.index') }}" method="get">
+                        
+                        <div class="row border">
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label>@lang('Date From')</label>
+                                    <input type="text" name="date_from" id="date_from" class="form-control flatpickr" placeholder="@lang('Date From')" value="{{ old('date_from', request()->date_from) }}">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label>@lang('Date To')</label>
+                                    <input type="text" name="date_to" id="date_to" class="form-control flatpickr" placeholder="@lang('Date To')" value="{{ old('date_to', request()->date_to) }}">
+                                </div>
+                            </div>
+                            <div class="col-sm-2">
+                                <div class="form-group">
+                                    <label>&nbsp;</label>
+                                    <button type="submit" class="btn btn-primary form-control">@lang('Submit')</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    <br>
+                    <table class="table table-striped" id="laravel_datatable">
+                        <thead>
+                            <tr>
+                                {{-- <th>@lang('ID')</th> --}}
+                                {{-- <th>@lang('payment')</th> --}}
+                                <th>@lang('Doctor name')</th>
+                                <th>@lang('Doctor payments')</th>
+                               
+                               
+                                <th>@lang('Doctor share')</th>
+                                <th>@lang('share percentage')</th>
+                                
+                                {{-- <th>@lang('Actions')</th> --}}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($docs as $item)
+
+                                    <tr>
+                                    <td>{{ $item->doctor->name }}</td>
+                                    <td>{{ $item->sum }}</td>
+                                   
+                                    
+
+                                    
+                                          <td> {{ (($item->doctor->doctor_share /100 ) * $item->sum); }}</td>
+                                          <td>{{ $item->doctor->doctor_share }}%</td>
+                                   
+                                   
+                                
+                                    <td>
+                                        {{-- <a href="{{ route('paid-payment.show', $payment) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp; --}}
+                                         {{-- <a href="#" data-href="{{ route('paid-payment.destroy',$payment) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="modal" data-target="#myModal" title="@lang('Delete')"><i class="fa fa-trash ambitious-padding-btn"></i></a> --}}
+                                    
+                                    </td>
+                                </tr>
+                           @endforeach
+                        </tbody>
+                    </table>
+                    {{-- {{ $paidpayments->withQueryString()->links() }} --}}
+                </div>
+               
+            </div>
+        </div>
+    </div>
+@endsection

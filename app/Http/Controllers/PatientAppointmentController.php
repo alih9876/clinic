@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Mail\NewAppointment;
 use App\Mail\NewUserCredential;
 use App\Models\DoctorSchedule;
+use App\Models\DoctorDetail;
 use App\Models\PatientAppointment;
+use App\Models\paid_payment;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -108,9 +110,10 @@ class PatientAppointmentController extends Controller
      */
     public function create()
     {
+        $item=  DoctorDetail::all();
         $doctors = User::role('Doctor')->where('status', '1')->get(['id', 'name']);
         $patients = User::role('Patient')->where('status', '1')->get(['id', 'name']);
-        return view('patient-appointment.create', compact('doctors', 'patients'));
+        return view('patient-appointment.create', compact('doctors', 'patients','item'));
     }
 
     /**
@@ -131,7 +134,7 @@ class PatientAppointmentController extends Controller
         $userData['password'] = bcrypt($request->password);
 
 
-        $data = $request->only([ 'doctor_id', 'appointment_date', 'problem' ,'appointment_slot' ,'sequence','end_time','end_time']);
+        $data = $request->only(['user_id', 'name', 'doctor_id', 'appointment_date', 'problem' ,'appointment_slot' ,'sequence','end_time','end_time','payment','status']);
 
         $slots = explode('-', $request->appointment_slot);
         $data['start_time'] = $slots[1];
@@ -145,6 +148,8 @@ class PatientAppointmentController extends Controller
             $user->assignRole([$role->id]);
             $user->companies()->attach(session('company_id'));
             $data['user_id'] = $user->id;
+
+            
             $appointment = PatientAppointment::create($data);
             
             Mail::to($appointment->user->email)
@@ -156,6 +161,43 @@ class PatientAppointmentController extends Controller
       
 
         return redirect()->route('patient-appointments.index')->with('success', trans('Patient Appointment Created Successfully'));
+    }
+
+
+
+
+
+    public function paidpayment($id)
+    {
+        
+        $blog = PatientAppointment::findOrFail($id);
+        // dd($blog);
+         $data = new paid_payment;
+         
+         $data->payment=$blog->payment;
+         $data->user_id=$blog->user_id;
+
+         $data->doctor_id=$blog->doctor_id;
+         
+         $data->appointment_id=$blog->id;
+        //  $data->appointment_date=$blog->appointment_date;
+
+         $user = auth()->user();
+         $data->collected_by=$user->id;
+// dd($user);
+        //  dd($data);
+         $data->save();
+        return redirect()->route('patient-appointments.index')->with('success', trans('Paid payment Created Successfully'));
+           
+    }
+
+    public function payment(Request $request)
+    {
+        $id = $request->id;
+        $conversion = DoctorDetail::where('user_id',$id)->first();
+      
+        return ($conversion->doctor_fees);
+
     }
 
     /**
@@ -171,7 +213,7 @@ class PatientAppointmentController extends Controller
 
         $request->validate([
             'company_id' => ['required', 'integer'],
-            'name' => ['required', 'string', 'max:255'],
+            // 'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
             'phone' => ['nullable', 'string', 'max:14']
         ]);
@@ -223,6 +265,15 @@ class PatientAppointmentController extends Controller
             return redirect()->route('dashboard');
         return view('patient-appointment.show', compact('patientAppointment'));
     }
+
+  
+
+    public function delete_paid_payment(paid_payment $data){
+        // dd("done");
+        
+        $data->delete();
+        return redirect()->route('indexpaidpayments')->with('success', trans('Paid payment deleted Successfully'));
+            }
 
     /**
      * Show the form for editing the specified resource.

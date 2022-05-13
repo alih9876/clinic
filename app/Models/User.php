@@ -79,6 +79,32 @@ class User extends Authenticatable
         return $this->hasMany(PatientAppointment::class);
     }
 
+    public function paidpayment()
+    {
+        return $this->hasMany(paid_payment::class);
+    }
+
+
+    public function doctor()
+    {
+        return $this->hasMany(paid_payment::class,'doctor_id');
+    }
+
+    public function user()
+    {
+        return $this->hasMany(paid_payment::class,'user_id');
+    }
+
+
+    public function patient()
+    {
+        return $this->hasMany(PatientAppointment::class,'user_id');
+    }
+    public function collected()
+    {
+        return $this->hasOne(paid_payment::class);
+    }
+
     public function doctorAppointments()
     {
         return $this->hasMany(PatientAppointment::class, 'doctor_id');

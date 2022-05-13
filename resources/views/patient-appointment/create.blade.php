@@ -87,24 +87,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-md-12">
-                            <div class="form-group">
-                                <label for="name">@lang('payment') </b></label>
-                                <div class="form-group input-group mb-3">
-                                    <div class="input-group-prepend">
-                                        <span class="input-group-text"><i class="fas fa-signature"></i></span>
-                                    </div>
-                                    <input type="integer" id="name" name="payment" value="{{ old('payment') }}" class="form-control @error('payment') is-invalid @enderror" placeholder="@lang('payment')" required>
-                                    @error('payment')
-                                        <div class="invalid-feedback">
-                                            {{ $message }}
-                                        </div>
-                                    @enderror
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                  
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
@@ -143,6 +126,7 @@
                             </div>
                         </div>
                     </div>
+
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
@@ -158,6 +142,28 @@
                                         @endforeach
                                     </select>
                                     @error('doctor_id')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="name">@lang('payment') </b></label>
+                                <div class="form-group input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-signature"></i></span>
+                                    </div>
+
+                                   
+                                    <input type="integer" id="name" name="payment" value="{{ old('payment') }}" class="payment form-control @error('payment') is-invalid @enderror" placeholder="@lang('payment')" required>
+                                   
+                                    @error('payment')
                                         <div class="invalid-feedback">
                                             {{ $message }}
                                         </div>
@@ -221,6 +227,27 @@
                             </div>
                         </div>
                     </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="status">@lang('Status') <b class="ambitious-crimson">*</b></label>
+                                <div class="input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-bell"></i></span>
+                                    </div>
+                                    <select class="form-control ambitious-form-loading @error('status') is-invalid @enderror" required name="status" id="status">
+                                        <option value="1" {{ old('status') === '1' ? 'selected' : '' }}>@lang('paid')</option>
+                                        <option value="0" {{ old('status') === '0' ? 'selected' : '' }}>@lang('Unpaid')</option>
+                                    </select>
+                                    @error('status')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <div class="row"> <div class="col-md-12">
                         <div class="form-group">
                             <label for="address">@lang('Address')</label>
@@ -265,4 +292,22 @@
 
 @push('footer')
     <script src="{{ asset('assets/js/custom/patient-appointment.js') }}"></script>
+
+    <script>
+        $(document).on('change', '#doctor_id', function () {
+  var id = $(this).find(':selected').val();
+   $.ajax({
+            method: "GET",
+            url: '/payment',
+            data: {
+                id: id,
+            },
+
+            success: function (data) {
+
+                $('.payment').val(data);
+            }
+        });
+})
+    </script>
 @endpush

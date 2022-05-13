@@ -116,7 +116,7 @@ class DoctorDetailController extends Controller
     {
         $this->validation($request);
 
-        $userData = $request->only([ 'name', 'email', 'phone', 'address', 'gender', 'blood_group', 'status']);
+        $userData = $request->only([ 'name', 'email', 'phone', 'address', 'gender', 'blood_group', 'status','doctor_share',]);
         // dd($userData);
         $userData['company_id'] = session('company_id');
         $userData['password'] = bcrypt($request->password);

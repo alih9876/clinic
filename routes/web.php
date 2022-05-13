@@ -10,8 +10,10 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use App\Http\Controller\HospitalInventoryController;
+use App\Http\Controller\PaidPaymentController;
 
 
+use App\Http\Controller\PatientAppointmentController;
 
 /*
 |--------------------------------------------------------------------------
@@ -77,6 +79,12 @@ Route::group(['middleware' => ['auth']], function() {
     ]);
 
     Route::get('/financial-reports', [App\Http\Controllers\FinancialReportController::class, 'index'])->name('financial-reports.index');
+    Route::get('/doctor-reports', [App\Http\Controllers\DoctorReportController::class, 'index'])->name('doctor-reports.index');
+    // Route::get('/doctor-reports', [App\Http\Controllers\DoctorReportController::class, 'filter'])->name('doctor-reports.filter');
+    Route::get('/payment',[App\Http\Controllers\PatientAppointmentController::class, 'payment']);
+    Route::get('/paidpayments/{id}',[App\Http\Controllers\PatientAppointmentController::class, 'paidpayment'])->name('paidpayments');
+    // Route::get('/indexpaidpayments',[App\Http\Controllers\PatientAppointmentController::class, 'index_paid_payment'])->name('indexpaidpayments');
+    Route::GET('/deletepaidpayments/{id}',[App\Http\Controllers\PatientAppointmentController::class, 'delete_paid_payment'])->name('deletepaidpayments');
 
     Route::resources([
         'account-headers' => App\Http\Controllers\AccountHeaderController::class,
@@ -85,6 +93,7 @@ Route::group(['middleware' => ['auth']], function() {
         'hospital-inventory' => App\Http\Controllers\HospitalInventoryController::class,
         'inventory-category' => App\Http\Controllers\InventoryCategoryController::class,
         'inventory-allotment' => App\Http\Controllers\InventoryAllotmentController::class,
+        'paid-payment' => App\Http\Controllers\PaidPaymentController::class,
 
 
         
@@ -192,9 +201,9 @@ Route::group(['middleware' => ['auth']], function() {
     'as' => 'general'
     ]);
 
-    Route::post('/general',[
+    Route::post('/generals',[
     'uses' => 'App\Http\Controllers\GeneralController@edit',
-    'as' => 'general'
+    'as' => 'generals'
     ]);
 
     Route::post('/general/localisation',[
