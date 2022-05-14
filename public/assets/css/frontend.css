@@ -19,5 +19,9 @@
 }
 
 .identColor {
-    color: #fe346e !important;
+    color: #edd1a1 !important;
+}
+.btn-primary{
+    background-color: #edd1a1;
+    border-color: #edd1a1;
 }
