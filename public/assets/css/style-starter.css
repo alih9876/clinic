@@ -33,6 +33,8 @@
   --breakpoint-md: 768px;
   --breakpoint-lg: 992px;
   --breakpoint-xl: 1200px;
+  --gold: #edd1a1;
+  --sblack: #28282b;
   --font-family-sans-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-family-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
@@ -4944,7 +4946,7 @@ input[type="button"].btn-block {
 .navbar-light .navbar-nav .active>.nav-link,
 .navbar-light .navbar-nav .nav-link.show,
 .navbar-light .navbar-nav .nav-link.active {
-  color: #400082;
+  color: #edd1a1;
 }
 
 .navbar-light .navbar-toggler {
@@ -14165,7 +14167,7 @@ body p {
   line-height: 26px;
   font-weight: 400;
   font-size: 15px;
-  color: #555;
+  color: #fff;
   font-family: 'Poppins', sans-serif;
 }
 
@@ -14205,8 +14207,8 @@ body p {
   font-weight: 700;
   transition: 0.3s ease-in;
   border-radius: 6px;
-  background-color: #400082;
-  border: 2px solid #400082;
+  background-color: var(--gold);
+  border: 2px solid var(--gold);
 }
 
 .read a.btn:hover {
@@ -14219,7 +14221,7 @@ h3.hny-title,
 h3.hny-title.two {
   font-size: 36px;
   line-height: 46px;
-  color: #0D001A;
+  color: var(--gold);
   text-transform: capitalize;
   font-weight: 700;
 }
@@ -14236,7 +14238,7 @@ h3.hny-title.two {
   font-weight: 700;
   font-style: normal;
   padding-left: 70px;
-  color: #400082;
+  color: #fff;
 }
 
 .sub-title-1 {
@@ -14486,6 +14488,7 @@ p.title-para {
 
 .w3l-header-nav {
   padding: 20px 0;
+  background: #28282B;
 }
 
 .w3l-header-nav .navbar-nav .nav-link {
@@ -14496,7 +14499,7 @@ p.title-para {
   display: block;
   line-height: 28px;
   padding: 5px 0px;
-  color: #0D001A;
+  color: #fff;
   opacity: 0.9;
   margin: 0 16px;
 }
@@ -14529,7 +14532,6 @@ p.title-para {
   padding: 0;
   margin: 0;
   position: relative;
-  background: #fff;
 }
 
 .w3l-header-nav .navbar-light a.navbar-brand span {
@@ -14772,10 +14774,13 @@ p.title-para {
 
 .w3l-header-nav .call-support p {
   font-size: 14px;
-  color: #555;
+  color: #fff;
   font-weight: 500;
   margin: 0;
   text-transform: capitalize;
+}
+.w3l-header-nav .call-support h5{
+color: var(--gold);
 }
 
 @media (max-width: 991px) {
@@ -15471,7 +15476,7 @@ button.owl-next {
 }
 
 .w3l-content-6 .content-6-mian {
-  background: #FAF5FF;
+  background: #28282b;
 }
 
 .w3l-content-6 .content-info-in {
@@ -15519,7 +15524,7 @@ button.owl-next {
 .w3l-content-with-photo-4 {}
 
 .w3l-content-with-photo-4 .content-photo-info {
-  background: #FAF5FF;
+  background: var(--sblack);
 }
 
 .w3l-content-with-photo-4 .content-photo-grids {
@@ -15547,7 +15552,7 @@ button.owl-next {
 
 .w3l-content-with-photo-4 .servehny-1 a.ser1 {
   display: block;
-  color: #555;
+  color: #fff;
   font-size: 16px;
   line-height: 20px;
   font-weight: 600;
@@ -16470,8 +16475,8 @@ screen and (max-height: 300px) {
   padding: 14px 45px;
   color: #fff;
   width: 100%;
-  background: #400082;
-  border-color: #400082;
+  background: var(--gold);
+  border-color: var(--gold);
   display: inline-block;
   font-weight: 700;
   text-align: center;
@@ -17314,7 +17319,7 @@ screen and (max-height: 300px) {
 .w3l-footer-66 {}
 
 .w3l-footer-66 .footer-66-info {
-  background: #090013;
+  background: #28282B;
 }
 
 .footer-top {
@@ -17324,7 +17329,7 @@ screen and (max-height: 300px) {
 .w3l-footer-66 h3.footer-title {
   font-size: 20px;
   font-weight: 500;
-  color: #fff;
+  color: var(--gold);
   margin-bottom: 28px;
 }
 
@@ -17420,7 +17425,7 @@ screen and (max-height: 300px) {
 .w3l-footer-66 .footer-grid_section_w3layouts li a {
   font-size: 15px;
   display: block;
-  color: #555;
+  color: #fff;
   margin-bottom: 10px;
 }
 
@@ -17437,7 +17442,7 @@ screen and (max-height: 300px) {
 .w3l-footer-66 ul.wrk-schedule-block li {
   list-style: none;
   padding: 6px 0px;
-  color: #555;
+  color: #fff;
   font-size: 15px;
 }
 
@@ -17480,7 +17485,7 @@ screen and (max-height: 300px) {
 
 .w3l-footer-66 .cpy-right {
   border-top: 1px solid rgba(59, 56, 62, 0.27);
-  background: #090013;
+  background: #28282B;
 }
 
 .w3l-footer-66 .cpy-right p {
