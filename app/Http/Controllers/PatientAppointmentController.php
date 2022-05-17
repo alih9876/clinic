@@ -8,6 +8,7 @@ use App\Models\DoctorSchedule;
 use App\Models\DoctorDetail;
 use App\Models\PatientAppointment;
 use App\Models\paid_payment;
+use App\Models\Prescription;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -188,16 +189,40 @@ class PatientAppointmentController extends Controller
         //  dd($data);
          $data->save();
         return redirect()->route('patient-appointments.index')->with('success', trans('Paid payment Created Successfully'));
-           
+        
     }
 
+
+    public function check_perscription($id)
+    {
+        $user = Prescription::where('appointment_id', $id)->first();
+        if(isset($user)){
+            print('exist');
+            // {{ route('prescriptions.show', $prescription) }}
+        return redirect()->route('prescriptions.show', $user);
+
+        }
+        // dd($user);
+        // if ($user === null) {
+            
+        //     print('null');
+        //  }
+         else{
+            // print('null');
+        return redirect()->route('prescriptions.create');
+             
+         }
+// dd($blog);
+     
+         
+        // return redirect()->route('patient-appointments.index')->with('success', trans('Paid payment Created Successfully'));
+        
+    }
     public function payment(Request $request)
     {
         $id = $request->id;
         $conversion = DoctorDetail::where('user_id',$id)->first();
-      
         return ($conversion->doctor_fees);
-
     }
 
     /**
@@ -263,6 +288,8 @@ class PatientAppointmentController extends Controller
     {
         if ((auth()->user()->hasRole('Patient') && auth()->id() != $patientAppointment->user_id) || (auth()->user()->hasRole('Doctor') && auth()->id() != $patientAppointment->doctor_id))
             return redirect()->route('dashboard');
+
+            
         return view('patient-appointment.show', compact('patientAppointment'));
     }
 

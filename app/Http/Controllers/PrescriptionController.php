@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Company;
 use App\Models\PatientCaseStudy;
 use App\Models\Prescription;
+use App\Models\PatientAppointment;
+
+
 use App\Models\User;
 
 use Illuminate\Http\Request;
@@ -20,6 +23,7 @@ class PrescriptionController extends Controller
         $this->middleware('permission:prescription-create', ['only' => ['create','store']]);
         $this->middleware('permission:prescription-update', ['only' => ['edit','update']]);
         $this->middleware('permission:prescription-delete', ['only' => ['destroy']]);
+        
     }
 
     /**
@@ -44,7 +48,7 @@ class PrescriptionController extends Controller
 
         return view('prescriptions.index', compact('prescriptions', 'patients', 'doctors'));
     }
-
+   
     /**
      * Filter function
      *
@@ -81,11 +85,12 @@ class PrescriptionController extends Controller
     {
         $patients = User::role('Patient')->where('status', '1')->get(['id', 'name']);
         $patientCaseStudy = null;
+        $data = PatientAppointment::all();
 
         if ($request->user_id)
             $patientCaseStudy = PatientCaseStudy::where('user_id', $request->user_id)->first();
 
-        return view('prescriptions.create', compact('patients', 'patientCaseStudy'));
+        return view('prescriptions.create', compact('patients', 'patientCaseStudy', 'data'));
     }
 
     /**
@@ -101,7 +106,7 @@ class PrescriptionController extends Controller
 
         $this->validation($request);
 
-        $prescriptionData = $request->only(['user_id', 'weight', 'height', 'blood_pressure', 'chief_complaint', 'note', 'prescription_date']);
+        $prescriptionData = $request->only(['user_id', 'appointment_id', 'weight', 'height', 'blood_pressure', 'chief_complaint', 'note', 'prescription_date']);
         $caseStudyData = $request->only(['user_id','food_allergy','heart_disease','high_blood_pressure','diabetic','surgery','accident','others','family_medical_history','current_medication','pregnancy','breastfeeding','health_insurance']);
 
         $prescriptionData['doctor_id'] = auth()->id();

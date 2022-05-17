@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Prescription extends Model
 {
     protected $fillable = [
-        'user_id', 'doctor_id', 'weight', 'height', 'blood_pressure', 'chief_complaint',
+        'user_id', 'doctor_id','appointment_id', 'weight', 'height', 'blood_pressure', 'chief_complaint',
         'medicine_info', 'diagnosis_info', 'note', 'prescription_date'
     ];
 
@@ -20,5 +20,10 @@ class Prescription extends Model
     public function doctor()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function appointment()
+    {
+        return $this->belongsTo(PatientAppointment::class);
     }
 }

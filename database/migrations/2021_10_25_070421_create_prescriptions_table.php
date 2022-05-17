@@ -17,6 +17,7 @@ class CreatePrescriptionsTable extends Migration
             $table->id();
             $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('doctor_id');
+            $table->unsignedBigInteger('appointment_id');
             $table->double('weight')->nullable();
             $table->double('height')->nullable();
             $table->string('blood_pressure')->nullable();

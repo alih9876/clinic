@@ -39,4 +39,9 @@ class PatientAppointment extends Model
     {
         return $this->hasMany(paid_payment::class,'appointment_id');
     }
+
+    public function appointment()
+    {
+        return $this->hasOne(Prescription::class,'appointment_id');
+    }
 }

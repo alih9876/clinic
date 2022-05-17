@@ -99,9 +99,18 @@
                                         @can('doctor-schedule-delete')
                                             <a href="#" data-href="{{ route('patient-appointments.destroy', $patientAppointment) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="modal" data-target="#myModal" title="@lang('Delete')"><i class="fa fa-trash ambitious-padding-btn"></i></a>
                                         @endcan
+                                        {{-- @if(  $patientAppointment = PatientAppointment::where('pid_user',$pid_user)->count()) --}}
+
                                         @if ($patientAppointment->status==1)
                                         <a href="{{route('paidpayments', [ $patientAppointment->id])}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('Mark as paid')"><i class="fa fas fa-hand-holding-usd ambitious-padding-btn"></i></a>&nbsp;&nbsp;
                                         @endif
+
+                                        {{-- @if ($patientAppointment->relation) --}}
+                                    
+                                        <a href="{{route('check', [ $patientAppointment->id])}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('prescription')"><i class="fa fas fa-pills ambitious-padding-btn"></i></a>&nbsp;&nbsp;
+
+                                                                     {{-- @endif --}}
+
                                     </td>
                                 </tr>
                             @endforeach

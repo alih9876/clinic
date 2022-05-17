@@ -56,6 +56,29 @@
                         </div>
                     </div>
                     <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="user_id">@lang('Select appointment') <b class="ambitious-crimson">*</b></label>
+                                <select name="appointment_id" id="" class="form-control custom-width-100 select2 @error('appointment_id') is-invalid @enderror" required>
+                                    <option value="">--@lang('Select')--</option>
+                                    {{-- @foreach($patients as $appointment) {
+                                        <option value="{{ $appointment->id }}" @if($appointment->id == request()->appointment_id) selected @endif>{{ $appointment->id }}</option>
+                                    @endforeach --}}
+
+                                    @foreach ($data as $row)
+                                    <option value="{{$row->id}} ">{{$row->id}}</option>
+                                        
+                                    @endforeach
+                                </select>
+                                @error('user_id')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
                         <div class="col-md-2">
                             <button type="button" class="btn btn-info" data-toggle="collapse" href="#caseStudy"><i class="fas fa-file-alt"></i> @lang('Case Study')</button>
                         </div>

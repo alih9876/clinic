@@ -81,6 +81,7 @@
                                 <th>@lang('ID')</th>
                                 <th>@lang('Doctor Name')</th>
                                 <th>@lang('Patient Name')</th>
+                                <th>@lang('Appointmant Id')</th>
                                 <th>@lang('Date')</th>
                                 <th data-orderable="false">@lang('Actions')</th>
                             </tr>
@@ -91,6 +92,7 @@
                                     <td>{{ $prescription->id }}</td>
                                     <td>{{ $prescription->doctor->name }}</td>
                                     <td>{{ $prescription->user->name }}</td>
+                                    <td>{{ $prescription->appointment->id }}</td>
                                     <td>{{ date($companySettings->date_format ?? 'Y-m-d', strtotime($prescription->prescription_date)) }}</td>
                                     <td>
                                         <a href="{{ route('prescriptions.show', $prescription) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp;
