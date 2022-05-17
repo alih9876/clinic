@@ -8,7 +8,7 @@
 	<link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/images/favicon.ico') }}">
     <meta name="site-url" content="{{ url('/') }}">
     <meta name="locale" content="{{ session('locale') }}">
-	<title>iDentSoft a Dental/Clinic Management Software | @lang('Home') :: ambitiousit.net</title>
+	<title>SkinGoals a Skin Care Clinic in Lahore| @lang('Home') :: codiro.co</title>
 	<!-- Font Awesome Icons -->
 	<link rel="stylesheet" href="{{ asset('assets/plugins/fontawesome-free/css/all.css') }}">
 	<!-- Template CSS -->
@@ -48,7 +48,7 @@
 				<div class="position-relative">
 					<!-- dialog itself, mfp-hide class is required to make dialog hidden -->
 					<div id="small-dialog" class="zoom-anim-dialog mfp-hide">
-						<iframe src="https://www.youtube-nocookie.com/embed/I5fxqp7zh1c?controls=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+						<iframe src="https://www.youtube.com/embed/K0NOcDghmls?controls=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 					</div>
 				</div>
 			</div>

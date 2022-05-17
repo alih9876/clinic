@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/images/favicon.ico') }}">
-        <title>@lang('Log in') | iDentSoft :: ambitiousit.net</title>
+        <title>@lang('Log in') | SkinGoals :: codiro.co</title>
 
         <!-- Google Font: Source Sans Pro -->
         <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback" />
@@ -27,7 +27,7 @@
             <!-- /.login-logo -->
             <div class="card card-outline card-primary">
                 <div class="card-header text-center">
-                    <a class="h1"><span class="identColor"><b>iDentSoft</b></span>clinic</a>
+                    <a class="h1"><span class="identColor"><b>SkinGoals</b></span>clinic</a>
                 </div>
                 <div class="card-body">
                     <p class="login-box-msg m-0 p-0">@lang('Sign in to start your session')</p>

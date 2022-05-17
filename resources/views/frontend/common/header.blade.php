@@ -29,7 +29,9 @@
     <!--/nav-->
     <nav class="navbar navbar-expand-lg navbar-light px-lg-0 py-0 px-3 stroke">
         <div class="container">
-            <a class="navbar-brand" href="{{ url('/') }}">{{ $ApplicationSetting->item_name ?? '' }}</a>
+            <a class="navbar-brand" href="{{ url('/') }}">
+                <img src="{{ asset('assets/images/'.$ApplicationSetting->logo) }}" width="150px">
+        </a>
             <button class="navbar-toggler collapsed" type="button" data-toggle="collapse"
                 data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
                 aria-label="Toggle navigation">
@@ -56,7 +58,7 @@
                     <li class="nav-item">
                         <a id="custom-header-nav-item" class="btn btn-primary" href="{{ url('/login') }}">@lang('Log in')</a>
                     </li>
-                    <li class="nav-item dropdown">
+                    <li class="nav-item dropdown" style="display: none">
                         @php
                             $locale = App::getLocale();
                         @endphp

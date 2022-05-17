@@ -36,7 +36,7 @@
                             <div class="text-center">
                                 <p class="text-right">@lang('Prescription ID') #{{ str_pad($prescription->id, 4, '0', STR_PAD_LEFT) }}<br></p>
                                 <h4>
-                                    <img src="{{ $company->company_logo }}" class="custom-wi-he" alt=""> {{ $company->company_name }}
+                                    <img src="{{ asset('assets/images/'.$ApplicationSetting->logo) }}" width="150px">
                                 </h4>
                                 <!-- info row -->
                                 <div class="row invoice-info">

@@ -9,7 +9,9 @@
             <div class="row footer-top">
                 <div class="col-lg-4 footer-grid_section_w3layouts pr-lg-5">
                     <h2 class="logo-2 mb-lg-4 mb-3">
-                        <a class="navbar-brand" href="index.html">{{ $ApplicationSetting->item_name ?? '' }}</a>
+                        <a class="navbar-brand" href="index.html">
+                            <img src="{{ asset('assets/images/'.$ApplicationSetting->logo) }}" width="200px">
+                        </a>
                     </h2>
                     <p>{{ $footers->bottomTagLine ?? '' }}</p>
                     <h4 class="sub-con-fo ad-info my-4">@lang('Catch on Social')</h4>
@@ -54,7 +56,7 @@
                             <div class="col-md-4 footer-grid_section_w3layouts">
                             </div>
                             <div class="col-md-4 footer-grid_section_w3layouts ">
-                                <h3 class="footer-title">@lang('Working Hours')</h3>
+                                <h3 class="footer-title">@lang('Clinic Hours')</h3>
                                 <ul class="wrk-schedule-block">
                                     <li>@lang('Monday')<span class="schedule-time">{{ $footers->monday_s ?? '' }}</span></li>
                                     <li>@lang('Tuesday')<span class="schedule-time">{{ $footers->tuesday_s ?? '' }}</span></li>
@@ -72,8 +74,8 @@
         </div>
     </div>
     <div class="cpy-right py-3">
-        <p class="text-center">Copyright © {{ date('Y') }} iDentSoft. All rights reserved | Developed by
-            <a href="https://ambitiousit.net" target="_blank"> ambitiousit.</a>
+        <p class="text-center">Copyright © {{ date('Y') }} SkinGoals. All rights reserved | Developed by
+            <a href="https://codiro.co" target="_blank"> ambitiousit.</a>
         </p>
     </div>
     <!-- move top -->

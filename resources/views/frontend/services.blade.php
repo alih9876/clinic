@@ -7,7 +7,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 	<link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.ico">
     <meta name="site-url" content="{{ url('/') }}">
-	<title>iDentSoft a Dental/Clinic Management Software | @lang('Services') :: ambitiousit.net</title>
+	<title>SkinGoals a Skin Care Clinic in Lahore| @lang('Home') :: codiro.co</title>
 	<!-- Font Awesome Icons -->
 	<link rel="stylesheet" href="{{ asset('assets/plugins/fontawesome-free/css/all.css') }}">
 	<!-- Template CSS -->
