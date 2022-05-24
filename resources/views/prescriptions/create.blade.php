@@ -60,13 +60,12 @@
                             <div class="form-group">
                                 <label for="user_id">@lang('Select appointment') <b class="ambitious-crimson">*</b></label>
                                 <select name="appointment_id" id="" class="form-control custom-width-100 select2 @error('appointment_id') is-invalid @enderror" required>
-                                    <option value="">--@lang('Select')--</option>
-                                    {{-- @foreach($patients as $appointment) {
-                                        <option value="{{ $appointment->id }}" @if($appointment->id == request()->appointment_id) selected @endif>{{ $appointment->id }}</option>
-                                    @endforeach --}}
+                                    {{-- <option value="">--@lang('Select')--</option> --}}
+                                   
+                                    {{-- <input type="text" id="" name="appointment_id" value="{{ old('heart_disease', $data->heart_disease ?? null) }}" class="form-control @error('heart_disease') is-invalid @enderror" placeholder="@lang('appointment_id')"> --}}
 
                                     @foreach ($data as $row)
-                                    <option value="{{$row->id}} ">{{$row->id}}</option>
+                                    <option value="{{$row->id}} ">{{$row->name}}</option>
                                         
                                     @endforeach
                                 </select>

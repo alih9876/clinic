@@ -22,8 +22,15 @@
         <div class="card">
             <div class="card-header">
                 <h3 class="card-title">@lang('Patient Appointment Info')</h3>
+                <div class="card-tools">
+      
+                <button id="doPrint" class="btn btn-default"><i class="fas fa-print float-right"></i> Print</button>
+
+                </div>
             </div>
             <div class="card-body">
+        
+            
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
@@ -81,20 +88,19 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-md-6">
+                    {{-- <div class="col-md-6">
                         <div class="form-group">
                             <label for="email">@lang('Email')</label>
                             <p>{{ $patientAppointment->user->email }}</p>
                         </div>
-                    </div>
+                    </div>  --}}
                     <div class="col-md-6">
                         <div class="form-group">
                             <label for="payment">@lang('Payment')</label>
                             <p>{{ $patientAppointment->payment }}</p>
                         </div>
                     </div>
-                </div>
-                <div class="row">
+               
                     <div class="col-md-6">
                         <div class="form-group">
                             <label for="status">@lang('Status')</label>
@@ -108,7 +114,8 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            
+        </div>
         </div>
     </div>
 </div>

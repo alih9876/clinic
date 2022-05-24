@@ -10,10 +10,14 @@ use App\Models\PatientAppointment;
 use App\Models\paid_payment;
 use App\Models\Prescription;
 use App\Models\User;
+use App\Models\company;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Spatie\Permission\Models\Role;
 use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Exports\appointmentExport;
+
 class PatientAppointmentController extends Controller
 {
     /**
@@ -21,13 +25,13 @@ class PatientAppointmentController extends Controller
      *
      * @return void
      */
-    function __construct()
-    {
-        $this->middleware('permission:patient-appointment-read|patient-appointment-create|patient-appointment-update|patient-appointment-delete', ['only' => ['index', 'show', 'getAppointmentDoctorWise']]);
-        $this->middleware('permission:patient-appointment-create', ['only' => ['create', 'store']]);
-        $this->middleware('permission:patient-appointment-update', ['only' => ['edit', 'update']]);
-        $this->middleware('permission:patient-appointment-delete', ['only' => ['destroy']]);
-    }
+    // function __construct()
+    // {
+    //     $this->middleware('permission:patient-appointment-read|patient-appointment-create|patient-appointment-update|patient-appointment-delete', ['only' => ['index', 'show', 'print', 'getAppointmentDoctorWise']]);
+    //     $this->middleware('permission:patient-appointment-create', ['only' => ['create', 'store']]);
+    //     $this->middleware('permission:patient-appointment-update', ['only' => ['edit', 'update']]);
+    //     $this->middleware('permission:patient-appointment-delete', ['only' => ['destroy']]);
+    // }
 
     /**
      * Display a listing of the resource.
@@ -36,6 +40,10 @@ class PatientAppointmentController extends Controller
      */
     public function index(Request $request)
     {
+
+        if ($request->export)
+            return $this->doExport($request);
+
         $patientAppointments = $this->filter($request)->paginate(10);
 
         if (auth()->user()->hasRole('Doctor'))
@@ -49,6 +57,12 @@ class PatientAppointmentController extends Controller
             $patients = User::role('Patient')->where('status', '1')->get(['id', 'name']);
 
         return view('patient-appointment.index', compact('patientAppointments', 'patients', 'doctors'));
+    }
+
+
+    private function doExport(Request $request)
+    {
+        return Excel::download(new appointmentExport($request), 'appointments.xlsx');
     }
 
     /**
@@ -130,7 +144,7 @@ class PatientAppointmentController extends Controller
         // $data->doctor_id=$req->doctor_id;
         // $data->appointment_date=$req->appointment_date->default(Carbon::now());
         // $data->problem=$req->problem;
-        $userData = $request->only([ 'name','email', 'blood_group','phone','gender','address']);
+        $userData = $request->only([ 'name', 'blood_group','phone','gender','address']);
         $userData['company_id'] = session('company_id');
         $userData['password'] = bcrypt($request->password);
 
@@ -197,19 +211,14 @@ class PatientAppointmentController extends Controller
     {
         $user = Prescription::where('appointment_id', $id)->first();
         if(isset($user)){
-            print('exist');
+            // print('exist');
             // {{ route('prescriptions.show', $prescription) }}
         return redirect()->route('prescriptions.show', $user);
 
         }
-        // dd($user);
-        // if ($user === null) {
-            
-        //     print('null');
-        //  }
          else{
             // print('null');
-        return redirect()->route('prescriptions.create');
+        return redirect()->route('prescriptions.create',$id);
              
          }
 // dd($blog);
@@ -239,7 +248,7 @@ class PatientAppointmentController extends Controller
         $request->validate([
             'company_id' => ['required', 'integer'],
             // 'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255'],
+            // 'email' => ['required', 'email', 'max:255'],
             'phone' => ['nullable', 'string', 'max:14']
         ]);
         $user = User::where('email', $request->email)->first();
@@ -289,8 +298,17 @@ class PatientAppointmentController extends Controller
         if ((auth()->user()->hasRole('Patient') && auth()->id() != $patientAppointment->user_id) || (auth()->user()->hasRole('Doctor') && auth()->id() != $patientAppointment->doctor_id))
             return redirect()->route('dashboard');
 
-            
+            // dd($patientAppointment);
         return view('patient-appointment.show', compact('patientAppointment'));
+    }
+
+    public function print($id)
+    {
+            $data = PatientAppointment::find($id);
+            // dd($data);
+            $company = Company::find($data->user->company_id);
+            $company->setSettings();
+        return view('patient-appointment.print', compact('data','company'));
     }
 
   
