@@ -34,7 +34,14 @@ $roleName = Auth::user()->getRoleNames();
                         <p>{{ __('Dashboard') }}</p>
                     </a>
                 </li>
-
+                @canany(['patient-appointment-read', 'patient-appointment-create', 'patient-appointment-update', 'patient-appointment-delete'])
+                <li class="nav-item">
+                    <a href="{{ route('patient-appointments.index') }}" class="nav-link @if($c == 'patient-appointments') active @endif">
+                        <i class="nav-icon fas fa-calendar-check"></i>
+                        <p>@lang('Patient Appointment')</p>
+                    </a>
+                </li>
+            @endcanany
                 @canany(['hospital-department-read', 'hospital-department-create', 'hospital-department-update', 'hospital-department-delete'])
                     <li class="nav-item">
                         <a href="{{ route('hospital-departments.index') }}" class="nav-link @if($c == 'hospital-departments') active @endif">
@@ -97,14 +104,14 @@ $roleName = Auth::user()->getRoleNames();
                         </a>
                     </li>
                 @endcanany
-                @canany(['patient-appointment-read', 'patient-appointment-create', 'patient-appointment-update', 'patient-appointment-delete'])
+                {{-- @canany(['patient-appointment-read', 'patient-appointment-create', 'patient-appointment-update', 'patient-appointment-delete'])
                     <li class="nav-item">
                         <a href="{{ route('patient-appointments.index') }}" class="nav-link @if($c == 'patient-appointments') active @endif">
                             <i class="nav-icon fas fa-calendar-check"></i>
                             <p>@lang('Patient Appointment')</p>
                         </a>
                     </li>
-                @endcanany
+                @endcanany --}}
                 @canany(['patient-case-studies-read', 'patient-case-studies-create', 'patient-case-studies-update', 'patient-case-studies-delete'])
                     <li class="nav-item">
                         <a href="{{ route('patient-case-studies.index') }}" class="nav-link @if($c == 'patient-case-studies') active @endif">

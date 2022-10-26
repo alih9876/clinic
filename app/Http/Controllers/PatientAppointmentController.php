@@ -60,6 +60,42 @@ class PatientAppointmentController extends Controller
     }
 
 
+    public function calendar(Request $request)
+    {
+        
+
+        // if($request->ajax())
+    	// {
+    	// 	$data = Event::whereDate('start', '>=', $request->start)
+        //                ->whereDate('end',   '<=', $request->end)
+        //                ->get(['id', 'title', 'start', 'end']);
+        //     return response()->json($data);
+    	// }
+
+
+        if($request->ajax())
+    	{
+        $appointments=  PatientAppointment::get();
+        $events = [];
+        foreach ($appointments as $appointment) {
+            $data[] = [
+                'id' =>$appointment->id,
+                'date' => $appointment->appointment_date,
+                'patient' => $appointment->patient->name,
+                'doctor' => $appointment->doctor->name,
+                ];
+          
+                return response()->json($data); 
+        }
+      }
+
+       
+
+        return view('patient-appointment.calendar');
+       
+    }
+
+
     private function doExport(Request $request)
     {
         return Excel::download(new appointmentExport($request), 'appointments.xlsx');
@@ -187,6 +223,13 @@ class PatientAppointmentController extends Controller
         
         $blog = PatientAppointment::findOrFail($id);
         // dd($blog);
+
+
+        // $blog = PatientAppointment::find($id);
+        $blog->status=1;
+        $blog->save();
+       
+       
          $data = new paid_payment;
          
          $data->payment=$blog->payment;

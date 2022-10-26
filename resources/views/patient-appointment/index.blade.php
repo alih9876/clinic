@@ -26,6 +26,8 @@
                 <div class="card-header">
                     <h3 class="card-title">@lang('Patient Appointment')</h3>
                     <div class="card-tools">
+                           
+                        <a type="text" name="date_from"  class="btn btn-primary  flatpickr"  href="{{ route('my-calendar') }}"><i class="fas fa-calendar"></i> @lang('Calendar')</a>
                         <a class="btn btn-primary" target="_blank" href="{{ route('patient-appointments.index') }}?export=1"><i class="fas fa-cloud-download-alt"></i> @lang('Export')</a>
                         <button class="btn btn-default" data-toggle="collapse" href="#filter"><i class="fas fa-filter"></i> @lang('Filter')</button>
                     </div>
@@ -104,7 +106,7 @@
                                         @endcan
                                         {{-- @if(  $patientAppointment = PatientAppointment::where('pid_user',$pid_user)->count()) --}}
 
-                                        @if ($patientAppointment->status==1)
+                                        @if ($patientAppointment->status==0)
                                         <a href="{{route('paidpayments', [ $patientAppointment->id])}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('Mark as paid')"><i class="fa fas fa-hand-holding-usd ambitious-padding-btn"></i></a>&nbsp;&nbsp;
                                         @endif
 

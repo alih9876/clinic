@@ -85,6 +85,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/print/{id}',[App\Http\Controllers\PatientAppointmentController::class, 'print'])->name('print');
 
     Route::get('/paidpayments/{id}',[App\Http\Controllers\PatientAppointmentController::class, 'paidpayment'])->name('paidpayments');
+    Route::get('/my-calendar',[App\Http\Controllers\PatientAppointmentController::class, 'calendar'])->name('my-calendar');
     Route::get('/check/{id}',[App\Http\Controllers\PatientAppointmentController::class, 'check_perscription'])->name('check');
 
     // Route::get('/indexpaidpayments',[App\Http\Controllers\PatientAppointmentController::class, 'index_paid_payment'])->name('indexpaidpayments');
