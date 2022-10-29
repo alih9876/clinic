@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Models\ApplicationSetting;
 use App\Mail\NewAppointment;
 use App\Mail\NewUserCredential;
 use App\Models\DoctorSchedule;
@@ -62,37 +62,45 @@ class PatientAppointmentController extends Controller
 
     public function calendar(Request $request)
     {
+    
+        $events = array();
+        $appointments=  PatientAppointment::all();
+
+        // DB::table('random_numbers')
+        // ->select('random_numbers.*',DB::raw('COUNT(number) as count'))
+        // ->groupBy('number')
+        // ->orderBy('count')
+        // ->get();
+
         
-
-        // if($request->ajax())
-    	// {
-    	// 	$data = Event::whereDate('start', '>=', $request->start)
-        //                ->whereDate('end',   '<=', $request->end)
-        //                ->get(['id', 'title', 'start', 'end']);
-        //     return response()->json($data);
-    	// }
-
-
-        if($request->ajax())
-    	{
-        $appointments=  PatientAppointment::get();
-        $events = [];
-        foreach ($appointments as $appointment) {
-            $data[] = [
+        foreach ($appointments as $key => $appointment) {
+            $eventsCount = 0;
+                $datta[] = $appointment->appointment_date ;
+            
+                     foreach ($datta as $key => $appoint) {
+                       if($appoint==$appointment->appointment_date){
+                        $eventsCount++;
+                }
+                     }
+              
+                 $data[] = [
+                // 'count' =>$eventsCount,
                 'id' =>$appointment->id,
-                'date' => $appointment->appointment_date,
-                'patient' => $appointment->patient->name,
-                'doctor' => $appointment->doctor->name,
+                'title' => $appointment->patient->name,
+                'start' => $appointment->appointment_date.' '.$appointment->start_time,
+                'end' => $appointment->appointment_date.' '.$appointment->end_time,
                 ];
+           
           
-                return response()->json($data); 
-        }
-      }
 
        
+     
+                
+         }
+    //    dd($data);
 
-        return view('patient-appointment.calendar');
-       
+        return view('patient-appointment.calendar',['data'=> $data]);
+
     }
 
 
@@ -199,10 +207,8 @@ class PatientAppointmentController extends Controller
             $user->assignRole([$role->id]);
             $user->companies()->attach(session('company_id'));
             $data['user_id'] = $user->id;
-
-            
             $appointment = PatientAppointment::create($data);
-            
+
             Mail::to($appointment->user->email)
             ->queue(new NewAppointment($appointment));
         });
@@ -340,21 +346,21 @@ class PatientAppointmentController extends Controller
     {
         if ((auth()->user()->hasRole('Patient') && auth()->id() != $patientAppointment->user_id) || (auth()->user()->hasRole('Doctor') && auth()->id() != $patientAppointment->doctor_id))
             return redirect()->route('dashboard');
-
-            // dd($patientAppointment);
-        return view('patient-appointment.show', compact('patientAppointment'));
+            $company = Company::find($patientAppointment->user->company_id);
+            $company->setSettings();
+            $data = ApplicationSetting::find(1);
+            // dd($data);
+        return view('patient-appointment.show', compact('patientAppointment','company','data'));
     }
 
     public function print($id)
     {
             $data = PatientAppointment::find($id);
-            // dd($data);
+
             $company = Company::find($data->user->company_id);
             $company->setSettings();
         return view('patient-appointment.print', compact('data','company'));
     }
-
-  
 
     public function delete_paid_payment(paid_payment $data){
         // dd("done");

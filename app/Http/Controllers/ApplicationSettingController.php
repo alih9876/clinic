@@ -88,6 +88,7 @@ class ApplicationSettingController extends Controller
             'company_email' => $request->company_email,
             'language' => $request->language,
             'time_zone' => $request->time_zone,
+            'logo' => $logo_text,
             'favicon' => $favicon,
         ]);
 

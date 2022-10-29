@@ -26,20 +26,16 @@ class DoctorReportController extends Controller
         ->toDateTimeString();
 $date_to = Carbon::parse($request->date_to)
         ->toDateTimeString();
-// $users = paid_payment::whereBetween('created_at',[$date_from,$date_to])->get();
 
-
-        
-    //    dd($users);
   
-
-
         $docs =  paid_payment::groupBy('doctor_id')
         ->whereBetween('created_at', [$date_from, $date_to])
         ->selectRaw('sum(payment) as sum, doctor_id')
         ->get();
+
+        dd($docs);
         return view('doctor-reports.index', compact('docs') );
-    }
+   }
 
 
    
