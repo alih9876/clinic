@@ -41,7 +41,7 @@ class AppServiceProvider extends ServiceProvider
             }
 
             $getLang = array (
-                'en' => 'English',
+                'en' => 'English',/*
                 'bn' => 'বাংলা',
                 'el' => 'Ελληνικά',
                 'pt' => 'Português',
@@ -53,7 +53,7 @@ class AppServiceProvider extends ServiceProvider
                 'vi' => 'Tiếng Việt',
                 'ru' => 'русский',
                 'tr' => 'Türkçe',
-                'ar' => 'عربي'
+                'ar' => 'عربي'*/
             );
 
             $flag = array(
