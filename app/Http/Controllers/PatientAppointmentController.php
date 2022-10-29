@@ -89,6 +89,7 @@ class PatientAppointmentController extends Controller
                 'title' => $appointment->patient->name,
                 'start' => $appointment->appointment_date.' '.$appointment->start_time,
                 'end' => $appointment->appointment_date.' '.$appointment->end_time,
+                'textColor' =>'#CBD5D4',
                 ];
            
           
@@ -344,6 +345,7 @@ class PatientAppointmentController extends Controller
      */
     public function show(PatientAppointment $patientAppointment)
     {
+       
         if ((auth()->user()->hasRole('Patient') && auth()->id() != $patientAppointment->user_id) || (auth()->user()->hasRole('Doctor') && auth()->id() != $patientAppointment->doctor_id))
             return redirect()->route('dashboard');
             $company = Company::find($patientAppointment->user->company_id);
@@ -352,6 +354,13 @@ class PatientAppointmentController extends Controller
             // dd($data);
         return view('patient-appointment.show', compact('patientAppointment','company','data'));
     }
+
+   public function showevent($id){
+
+    exit;
+   }
+
+   
 
     public function print($id)
     {

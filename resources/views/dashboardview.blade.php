@@ -128,6 +128,23 @@
     </div>
 
     <div class="row">
+        <div class="col-md-3 col-sm-6 col-12" >
+            <div class="info-box">
+                <a href="{{ route('my-calendar') }}">
+                <span class="info-box-icon bg-danger" style="height: 62px; "><i class="fas fa-calendar" style="background color: white"></i></span>
+
+                <div class="info-box-content">
+                    
+                    <span class="info-box-text text-dark">@lang('Calendar')</span></a>
+                    {{-- <span class="info-box-number">{{ $dashboardCounts['payments'] }}</span> --}}
+                </div>
+                <!-- /.info-box-content -->
+            </div>
+            <!-- /.info-box -->
+        </div>
+    </div>
+
+    {{-- <div class="row">
         <div class="col-md-12">
             <!-- BAR CHART -->
             <div class="card card-info">
@@ -143,9 +160,9 @@
             </div>
             <!-- /.card -->
         </div>
-    </div>
+    </div> --}}
 
-    <div class="row">
+    {{-- <div class="row">
         <div class="col-md-6">
             <!-- BAR CHART -->
             <div class="card card-info">
@@ -176,7 +193,7 @@
             </div>
             <!-- /.card -->
         </div>
-    </div>
+    </div> --}}
 
 @endsection
 

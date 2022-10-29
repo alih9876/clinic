@@ -152,11 +152,18 @@
                   });
 
                   alert("Total Appointment= "+eventsCount);
+        },
+        eventClick: function(event){
+        var id = event.id;
+        $.ajax({
+
+    url:"{{route('patient-appointments.show', '') }}" +'/'+ id,
+    method: "GET",
+    dataType:'json',
+      })
         }
         
-
        });
-
        
 })
     </script>
