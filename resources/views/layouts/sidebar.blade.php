@@ -9,6 +9,7 @@ $roleName = Auth::user()->getRoleNames();
         <img src="{{ asset('assets/images/logo.jpg') }}" alt="{{ $ApplicationSetting->item_name }}" id="custom-opacity-sidebar" class="brand-image">
         <span class="brand-text font-weight-light">{{ $ApplicationSetting->item_name }}</span>
     </a>
+
     <div class="sidebar">
         <?php
             if(Auth::user()->photo == NULL)
@@ -20,7 +21,7 @@ $roleName = Auth::user()->getRoleNames();
         ?>
         <div class="user-panel mt-3 pb-3 mb-3 d-flex">
             <div class="image">
-                <img src="{{ asset($photo) }}" class="img-circle elevation-2" alt="User Image">
+                <img src="{{ asset('/image/'.$photo) }}" class="img-circle elevation-2" alt="User Image">
             </div>
             <div class="info my-auto">
                 {{ Auth::user()->name }}

@@ -49,10 +49,12 @@
                     $photo = "assets/images/profile/male.png";
                 } else {
                     $photo = Auth::user()->photo;
+                    
                 }
             ?>
+            {{-- /image/{{$item['image']}} --}}
             <a class="nav-link dropdown-toggle profile-pic login_profile p-0" data-toggle="dropdown" href="#">
-                <img src="{{ asset($photo) }}" alt="user-img" width="36" class="img-circle">
+                <img src="{{ asset('/image/'.$photo) }}" alt="user-img" width="36" class="img-circle">
                 <b id="ambitious-user-name-id" class="hidden-xs">{{  strtok(Auth::user()->name, " ") }}</b>
                 <span class="caret"></span>
             </a>

@@ -10,7 +10,7 @@ use App\Models\PatientAppointment;
 use App\Models\paid_payment;
 use App\Models\Prescription;
 use App\Models\User;
-use App\Models\company;
+use App\Models\Company;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Spatie\Permission\Models\Role;
@@ -60,49 +60,7 @@ class PatientAppointmentController extends Controller
     }
 
 
-    public function calendar(Request $request)
-    {
     
-        $events = array();
-        $appointments=  PatientAppointment::all();
-
-        // DB::table('random_numbers')
-        // ->select('random_numbers.*',DB::raw('COUNT(number) as count'))
-        // ->groupBy('number')
-        // ->orderBy('count')
-        // ->get();
-
-        
-        foreach ($appointments as $key => $appointment) {
-            $eventsCount = 0;
-                $datta[] = $appointment->appointment_date ;
-            
-                     foreach ($datta as $key => $appoint) {
-                       if($appoint==$appointment->appointment_date){
-                        $eventsCount++;
-                }
-                     }
-              
-                 $data[] = [
-                // 'count' =>$eventsCount,
-                'id' =>$appointment->id,
-                'title' => $appointment->patient->name,
-                'start' => $appointment->appointment_date.' '.$appointment->start_time,
-                'end' => $appointment->appointment_date.' '.$appointment->end_time,
-                'textColor' =>'#CBD5D4',
-                ];
-           
-          
-
-       
-     
-                
-         }
-    //    dd($data);
-
-        return view('patient-appointment.calendar',['data'=> $data]);
-
-    }
 
 
     private function doExport(Request $request)

@@ -51,11 +51,18 @@ class ProfileController extends Controller
         $request->validate([
             'name' => 'required',
             'email' => 'required|email|unique:users,email,'.$id,
-            'photo' => ['nullable', 'image', 'mimes:png,jpg,jpeg']
+            'photo' => ['nullable', 'image', 'mimes:png,jpg,jpeg','max:2048']
         ]);
         $input = $request->only(['name','email']);
-        if($request->photo)
-            $input['photo'] = 'storage/' . $request->photo->store('profiles');
+        // if($request->photo)
+        //     $input['photo'] =  $request->photo->store('profiles');
+
+            if($image = $request->file('photo')){
+                $path= 'image';
+                $ImageName = date('YmdHis') . ".". $image->getclientOriginalExtension();
+                $image->move($path,$ImageName);
+                $input['photo']="$ImageName";
+            }
 
         $user = User::find($id);
         $user->update($input);
