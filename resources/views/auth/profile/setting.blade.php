@@ -56,8 +56,8 @@
                         <div class="form-group row">
                             <label class="col-md-3 ambitious-center"><h4>{{ __('Photo') }} </h4></label>
                             <div class="col-md-9">
-                                {{ __('Max Dimension: 200 x 200, Max Size: 100kb, Allowed format: png') }}
-                                <input id="photo" class="dropify" name="photo" value="{{ old('photo') }}" type="file" data-allowed-file-extensions="png jpg jpeg" data-max-file-size="100K"/><small id="name" class="form-text text-muted">{{ __('Leave Blank For Remain Unchanged') }}</small>
+                                {{ __('Max Dimension: 200 x 200, Max Size: 2Mb, Allowed format: png') }}
+                                <input id="photo" class="dropify" name="photo" value="{{ old('photo') }}" type="file" data-allowed-file-extensions="png jpg jpeg" data-max-file-size="2 Mb"/><small id="name" class="form-text text-muted">{{ __('Leave Blank For Remain Unchanged') }}</small>
                             </div>
                             @if ($errors->has('photo'))
                                 <div class="error ambitious-red">{{ $errors->first('photo') }}</div>

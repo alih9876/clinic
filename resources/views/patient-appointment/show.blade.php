@@ -125,9 +125,9 @@
                             <label for="status">@lang('Status')</label>
                             <p>
                                 @if($patientAppointment->status == 1)
-                                    <span class="badge badge-pill badge-success">@lang('Active')</span>
+                                    <span class="badge badge-pill badge-success">@lang('Paid')</span>
                                 @else
-                                    <span class="badge badge-pill badge-danger">@lang('Inactive')</span>
+                                    <span class="badge badge-pill badge-danger">@lang('Unpaid')</span>
                                 @endif
                             </p>
                         </div>

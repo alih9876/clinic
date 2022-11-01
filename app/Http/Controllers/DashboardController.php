@@ -46,7 +46,34 @@ class DashboardController extends Controller
         $currentYearDebitCredit = $this->currentYearDebitCredit();
         $overallDebitCredit = $this->overallDebitCredit();
 
-        return view('dashboardview', compact('dashboardCounts', 'monthlyDebitCredit', 'currentYearDebitCredit', 'overallDebitCredit'));
+
+        $events = array();
+        $appointments=  PatientAppointment::all(); 
+        foreach ($appointments as $key => $appointment) {
+            $eventsCount = 0;
+                $datta[] = $appointment->appointment_date ;
+            
+                     foreach ($datta as $key => $appoint) {
+                       if($appoint==$appointment->appointment_date){
+                        $eventsCount++;
+                }
+                     }
+              
+                 $data[] = [
+               
+                'id' =>$appointment->id,
+                'title' => $appointment->patient->name,
+                'start' => $appointment->appointment_date.' '.$appointment->start_time,
+                'end' => $appointment->appointment_date.' '.$appointment->end_time,
+                'textColor' =>'#CBD5D4',
+                ];
+           
+         }
+   
+
+
+
+        return view('dashboardview', compact('dashboardCounts', 'monthlyDebitCredit', 'currentYearDebitCredit', 'overallDebitCredit','data'));
     }
 
     /**
