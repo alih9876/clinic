@@ -351,13 +351,18 @@ class PatientAppointmentController extends Controller
             $company = Company::find($patientAppointment->user->company_id);
             $company->setSettings();
             $data = ApplicationSetting::find(1);
-            // dd($data);
+           
         return view('patient-appointment.show', compact('patientAppointment','company','data'));
     }
 
    public function showevent($id){
-
-    exit;
+    $patientAppointment = PatientAppointment::find($id);
+    $company = Company::find(1);
+    $company->setSettings();
+    $data = ApplicationSetting::find(1);
+    // dd($data);
+    // echo $patientAppointment, $company;
+    return view('patient-appointment.help', compact('patientAppointment','company','data'));
    }
 
    

@@ -74,6 +74,7 @@
                         <br />
                     
                         <div id="calendar"></div>
+                       
                     
                     </div>
                   
@@ -155,12 +156,16 @@
         },
         eventClick: function(event){
         var id = event.id;
-        $.ajax({
+        
+       
+ 
+    var url= "{{route('showevent', '') }}" +'/'+ id;
+    // method: "GET",
 
-    url:"{{route('patient-appointments.show', '') }}" +'/'+ id,
-    method: "GET",
-    dataType:'json',
-      })
+window.location.href=url;
+    
+   
+
         }
         
        });
