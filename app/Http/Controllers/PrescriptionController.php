@@ -84,6 +84,7 @@ class PrescriptionController extends Controller
     public function create(Request $request)
     {
         $patients = User::role('Patient')->where('status', '1')->get(['id', 'name']);
+        
         $patientCaseStudy = null;
         $data = PatientAppointment::all();
 

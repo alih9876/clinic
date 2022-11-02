@@ -31,7 +31,7 @@
                     <thead>
                         <tr>
                             <th>@lang('ID')</th>
-                            <th>@lang('Doctor Name')</th>
+                            <th>@lang('Doctor')</th>
                             <th>@lang('Weekday')</th>
                             <th>@lang('Visiting Time')</th>
                             <th>@lang('Status')</th>

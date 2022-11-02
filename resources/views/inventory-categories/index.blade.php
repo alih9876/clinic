@@ -30,7 +30,7 @@
                         <thead>
                             <tr>
                                 <th>@lang('ID')</th>
-                                <th>@lang('name')</th>
+                                <th>@lang('Name')</th>
                                 
                                 <th data-orderable="false">@lang('Actions')</th>
                             </tr>

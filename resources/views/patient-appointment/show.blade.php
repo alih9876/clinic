@@ -52,13 +52,13 @@
                 <div class="row">
                     <div class="col-md-4">
                         <div class="form-group">
-                            <label for="user_id">@lang('Patient Name')</label>
+                            <label for="user_id">@lang('Patient')</label>
                             <p>{{ $patientAppointment->user->name }}</p>
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="form-group">
-                            <label for="doctor_id">@lang('Doctor Name')</label>
+                            <label for="doctor_id">@lang('Doctor')</label>
                             <p>{{ $patientAppointment->doctor->name }}</p>
                         </div>
                     </div>
@@ -133,6 +133,8 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="row" style="height: 20px; border-style:double"></div>
             
         </div>
         </div>

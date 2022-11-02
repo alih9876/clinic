@@ -29,71 +29,67 @@
             <div class="card-body">
                
                 <div class="row">
-                    <div class="col-md-12">
+                    <div class="col-md-4">
                         <div class="form-group">
                             <label for="receiver_name">@lang('Payment')</label>
                             <p>{{ $paidPayment->payment }}</p>
                         </div>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-12">
+                    <div class="col-md-4">
                         <div class="form-group">
-                            <label for="account_name">@lang('Doctor_id')</label>
+                            <label for="account_name">@lang('Doctor')</label>
                             <p>{{ $paidPayment->doctor->name }}</p>
                         </div>
                     </div>
-                </div>
 
-                <div class="row">
-                    <div class="col-md-12">
+                    <div class="col-md-4">
                         <div class="form-group">
-                            <label for="account_name">@lang('appointment_id')</label>
+                            <label for="account_name">@lang('Appointment')</label>
                             <p>{{ $paidPayment->appointment_id }}</p>
                         </div>
                     </div>
                 </div>
+                
 
                 <div class="row">
-                    <div class="col-md-12">
+                    <div class="col-md-4">
                         <div class="form-group">
-                            <label for="account_name">@lang('patient name')</label>
+                            <label for="account_name">@lang('Patient')</label>
                             <p>{{ $paidPayment->user->name }}</p>
                         </div>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-12">
+
+                    <div class="col-md-4">
                         <div class="form-group">
-                            <label for="account_name">@lang('collected_by')</label>
+                            <label for="account_name">@lang('Collected By')</label>
                             <p>{{ $paidPayment->collected->name}}</p>
                         </div>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-12">
+
+                    <div class="col-md-4">
                         <div class="form-group">
-                            <label for="receiver_name">@lang('appointment_date')</label>
+                            <label for="receiver_name">@lang('Appointment Date')</label>
                             <p>{{ $paidPayment->appointment_ids->appointment_date }}</p>
                         </div>
                     </div>
                 </div>
+               
+               
                 <div class="row">
-                    <div class="col-md-12">
+                    <div class="col-md-4">
                         <div class="form-group">
-                            <label for="receiver_name">@lang('start time')</label>
+                            <label for="receiver_name">@lang('Start Time')</label>
                             <p>{{ $paidPayment->appointment_ids->start_time }}</p>
                         </div>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-12">
+                    <div class="col-md-4">
                         <div class="form-group">
-                            <label for="receiver_name">@lang('end_time')</label>
+                            <label for="receiver_name">@lang('End Time')</label>
                             <p>{{ $paidPayment->appointment_ids->end_time }}</p>
                         </div>
                     </div>
                 </div>
+                
               
               
             </div>

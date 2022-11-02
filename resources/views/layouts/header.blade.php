@@ -60,7 +60,7 @@
             </a>
             <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
                 <div class="dw-user-box">
-                    <div class="u-img"><img src="{{ asset($photo) }}" alt="user" /></div>
+                    <div class="u-img"><img src="{{ asset('/image/'.$photo) }}" alt="user" /></div>
                     <div class="u-text">
                         <h4>{{ Auth::user()->name }}</h4>
                         <p class="text-muted" class="custom-padding-bottom-5">{{ \Illuminate\Support\Str::limit(Auth::user()->email, 17) }}</p>

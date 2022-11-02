@@ -39,18 +39,42 @@ $roleName = Auth::user()->getRoleNames();
                 <li class="nav-item">
                     <a href="{{ route('patient-appointments.index') }}" class="nav-link @if($c == 'patient-appointments') active @endif">
                         <i class="nav-icon fas fa-calendar-check"></i>
-                        <p>@lang('Patient Appointment')</p>
+                        <p>@lang('Appointments')</p>
                     </a>
                 </li>
             @endcanany
-                @canany(['hospital-department-read', 'hospital-department-create', 'hospital-department-update', 'hospital-department-delete'])
-                    <li class="nav-item">
-                        <a href="{{ route('hospital-departments.index') }}" class="nav-link @if($c == 'hospital-departments') active @endif">
-                            <i class="nav-icon fas fa-bezier-curve"></i>
-                            <p>@lang('Hospital Departments')</p>
+
+
+            <li class="nav-item has-treeview @if($c == 'hospital-inventory' || $c == 'inventory-categories' || $c == 'inventory-allotment') menu-open @endif">
+                <a href="javascript:void(0)" class="nav-link @if($c == 'hospital-inventory' || $c == 'inventory-categories' || $c == 'inventory-allotment') active @endif">
+                    <i class="nav-icon fas fa-flask"></i>
+                    <p>
+                        @lang('Doctors')
+                        <i class="right fas fa-angle-left"></i>
+                    </p>
+                </a>
+                <ul class="nav nav-treeview">
+                   <li class="nav-item">
+                        <a href="{{ route('doctor-details.index') }}" class="nav-link @if($c == 'doctor-details') active @endif">
+                            <i class="nav-icon fas fa-user-md"></i>
+                            <p>@lang('Doctors List')</p>
                         </a>
                     </li>
-                @endcanany
+               
+
+                    <li class="nav-item">
+                        <a href="{{ route('doctor-schedules.index') }}" class="nav-link @if($c == 'doctor-schedules') active @endif">
+                            <i class="nav-icon fas fa-calendar-alt"></i>
+                            <p>@lang('Doctor Schedule')</p>
+                        </a>
+                    </li>
+           
+                </ul>
+            </li>
+
+
+
+             
                 <li class="nav-item has-treeview @if($c == 'hospital-inventory' || $c == 'inventory-categories' || $c == 'inventory-allotment') menu-open @endif">
                     <a href="javascript:void(0)" class="nav-link @if($c == 'hospital-inventory' || $c == 'inventory-categories' || $c == 'inventory-allotment') active @endif">
                         <i class="nav-icon fas fa-flask"></i>
@@ -63,64 +87,73 @@ $roleName = Auth::user()->getRoleNames();
                 <li class="nav-item">
                     <a href="{{ route('hospital-inventory.index') }}" class="nav-link @if($c == 'hospital-departments') active @endif">
                         <i class="nav-icon fas fa-bezier-curve"></i>
-                        <p>@lang('Hospital-Inventory')</p>
+                        <p>@lang('Hospital Inventory')</p>
                     </a>
                 </li>
 
                 <li class="nav-item">
                     <a href="{{ route('inventory-category.index') }}" class="nav-link @if($c == 'hospital-departments') active @endif">
                         <i class="nav-icon fas fa-bezier-curve"></i>
-                        <p>@lang('Inventory-category')</p>
+                        <p>@lang('Inventory Category')</p>
                     </a>
                 </li>
                 <li class="nav-item">
                     <a href="{{ route('inventory-allotment.index') }}" class="nav-link @if($c == 'hospital-departments') active @endif">
                         <i class="nav-icon fas fa-bezier-curve"></i>
-                        <p>@lang('Inventory-Allotment')</p>
+                        <p>@lang('Inventory Allotment')</p>
                     </a>
                 </li>
                     </ul>
                 </li>
-                @canany(['doctor-detail-read', 'doctor-detail-create', 'doctor-detail-update', 'doctor-detail-delete'])
-                    <li class="nav-item">
-                        <a href="{{ route('doctor-details.index') }}" class="nav-link @if($c == 'doctor-details') active @endif">
-                            <i class="nav-icon fas fa-user-md"></i>
-                            <p>@lang('Doctor')</p>
-                        </a>
-                    </li>
-                @endcanany
-                @canany(['patient-detail-read', 'patient-detail-create', 'patient-detail-update', 'patient-detail-delete'])
+                @canany(['hospital-department-read', 'hospital-department-create', 'hospital-department-update', 'hospital-department-delete'])
+                <li class="nav-item">
+                    <a href="{{ route('hospital-departments.index') }}" class="nav-link @if($c == 'hospital-departments') active @endif">
+                        <i class="nav-icon fas fa-bezier-curve"></i>
+                        <p>@lang('Departments')</p>
+                    </a>
+                </li>
+            @endcanany
+
+
+
+
+            <li class="nav-item has-treeview @if($c == 'hospital-inventory' || $c == 'inventory-categories' || $c == 'inventory-allotment') menu-open @endif">
+                <a href="javascript:void(0)" class="nav-link @if($c == 'hospital-inventory' || $c == 'inventory-categories' || $c == 'inventory-allotment') active @endif">
+                    <i class="nav-icon fas fa-flask"></i>
+                    <p>
+                        @lang('Patients')
+                        <i class="right fas fa-angle-left"></i>
+                    </p>
+                </a>
+                <ul class="nav nav-treeview">
+                    @canany(['patient-detail-read', 'patient-detail-create', 'patient-detail-update', 'patient-detail-delete'])
                     <li class="nav-item">
                         <a href="{{ route('patient-details.index') }}" class="nav-link @if($c == 'patient-details') active @endif">
                             <i class="nav-icon fas fa-user-injured"></i>
-                            <p>@lang('Patient')</p>
+                            <p>@lang('Patients List')</p>
                         </a>
                     </li>
                 @endcanany
-                @canany(['doctor-schedule-read', 'doctor-schedule-create', 'doctor-schedule-update', 'doctor-schedule-delete'])
-                    <li class="nav-item">
-                        <a href="{{ route('doctor-schedules.index') }}" class="nav-link @if($c == 'doctor-schedules') active @endif">
-                            <i class="nav-icon fas fa-calendar-alt"></i>
-                            <p>@lang('Doctor Schedule')</p>
-                        </a>
-                    </li>
-                @endcanany
-                {{-- @canany(['patient-appointment-read', 'patient-appointment-create', 'patient-appointment-update', 'patient-appointment-delete'])
-                    <li class="nav-item">
-                        <a href="{{ route('patient-appointments.index') }}" class="nav-link @if($c == 'patient-appointments') active @endif">
-                            <i class="nav-icon fas fa-calendar-check"></i>
-                            <p>@lang('Patient Appointment')</p>
-                        </a>
-                    </li>
-                @endcanany --}}
+               
+
                 @canany(['patient-case-studies-read', 'patient-case-studies-create', 'patient-case-studies-update', 'patient-case-studies-delete'])
-                    <li class="nav-item">
-                        <a href="{{ route('patient-case-studies.index') }}" class="nav-link @if($c == 'patient-case-studies') active @endif">
-                            <i class="nav-icon fas fa-file-alt"></i>
-                            <p>@lang('Patient Case Studies')</p>
-                        </a>
-                    </li>
-                @endcanany
+                <li class="nav-item">
+                    <a href="{{ route('patient-case-studies.index') }}" class="nav-link @if($c == 'patient-case-studies') active @endif">
+                        <i class="nav-icon fas fa-file-alt"></i>
+                        <p>@lang('Patient Case Studies')</p>
+                    </a>
+                </li>
+            @endcanany
+           
+                </ul>
+            </li>
+
+
+             
+             
+              
+               
+               
                 @canany(['prescription-read', 'prescription-create', 'prescription-update', 'prescription-delete'])
                     <li class="nav-item">
                         <a href="{{ route('prescriptions.index') }}" class="nav-link @if($c == 'prescriptions') active @endif">
@@ -129,14 +162,14 @@ $roleName = Auth::user()->getRoleNames();
                         </a>
                     </li>
                 @endcanany
-                @canany(['insurance-read', 'insurance-create', 'insurance-update', 'insurance-delete'])
+                {{-- @canany(['insurance-read', 'insurance-create', 'insurance-update', 'insurance-delete'])
                     <li class="nav-item">
                         <a href="{{ route('insurances.index') }}" class="nav-link @if($c == 'insurances') active @endif">
                             <i class="nav-icon fab fa-hire-a-helper"></i>
                             <p>@lang('Insurances')</p>
                         </a>
                     </li>
-                @endcanany
+                @endcanany --}}
 
                 @canany(['lab-report-read', 'lab-report-create', 'lab-report-update', 'lab-report-delete', 'lab-report-template-read', 'lab-report-template-create', 'lab-report-template-update', 'lab-report-template-delete'])
                     <li class="nav-item has-treeview @if($c == 'lab-reports' || $c == 'lab-report-templates') menu-open @endif">

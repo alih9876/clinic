@@ -11,8 +11,8 @@
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item">
-                            <a href="{{ route('inventory-allotment.index') }}">@lang('inventory allotment')</a></li>
-                        <li class="breadcrumb-item active">@lang('inventory allotment')</li>
+                            <a href="{{ route('inventory-allotment.index') }}">@lang('Inventory Allotment')</a></li>
+                        <li class="breadcrumb-item active">@lang('Inventory Allotment')</li>
                     </ol>
                 </div>
             </div>
@@ -22,7 +22,7 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header">
-                    <h3 class="card-title">@lang('inventory allotment')</h3>
+                    <h3 class="card-title">@lang('Inventory Allotment')</h3>
                     @can('hospital-department-update')
                         <div class="card-tools">
                             {{-- <a href="{{ route('hospital-inventory.edit', $hospitalInventorys) }}" class="btn btn-info">@lang('Edit')</a> --}}
@@ -32,50 +32,46 @@
                 <div class="card-body">
                    <div class="form-group">
                         <div class="row">
-                            <div class="col-md-12 description_padding_left">
-                                <label for="description" class="col-md-12 col-form-label">@lang('inventory_name')</label>
-                                <div class="col-md-12">
+                            <div class="col-md-6 description_padding_left">
+                                <label for="description" class="col-md-12 col-form-label">@lang('Inventory')</label>
+                                <div class="col-md-6">
                                     {!! $inventoryAllotment->inventory->name !!}
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <div class="row">
-                            <div class="col-md-12 description_padding_left">
-                                <label for="description" class="col-md-12 col-form-label">@lang('doctor_id')</label>
-                                <div class="col-md-12">
-                                    {!! $inventoryAllotment->doctor_id !!}
+                            <div class="col-md-6 description_padding_left">
+                                <label for="description" class="col-md-12 col-form-label">@lang('Doctor')</label>
+                                <div class="col-md-6">
+                                    {!! $inventoryAllotment->doctor->user->name !!}
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="form-group">
                         <div class="row">
-                            <div class="col-md-12">
-                                <label for="name">@lang('location')</label>
+                         
+                            <div class="col-md-6">
+                                <label for="name">@lang('Location')</label>
                                 <div class="form-group input-group mb-3">
                                     {!! $inventoryAllotment->location !!}
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <div class="row">
-                            <div class="col-md-12 description_padding_left">
-                                <label for="description" class="col-md-12 col-form-label">@lang('quantity')</label>
-                                <div class="col-md-12">
+                            <div class="col-md-6 description_padding_left">
+                                <label for="description" class="col-md-12 col-form-label">@lang('Quantity')</label>
+                                <div class="col-md-6">
                                     
                                     {!! $inventoryAllotment->quantity !!}
                                 </div>
                             </div>
+
                         </div>
                     </div>
+                   
+                  
                     <div class="form-group">
                         <div class="row">
-                            <div class="col-md-12 description_padding_left">
-                                <label for="description" class="col-md-12 col-form-label">@lang('date')</label>
-                                <div class="col-md-12">
+                            <div class="col-md-6 description_padding_left">
+                                <label for="description" class="col-md-12 col-form-label">@lang('Date')</label>
+                                <div class="col-md-6">
                                     {!! $inventoryAllotment->date !!}
                                 </div>
                             </div>

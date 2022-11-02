@@ -10,7 +10,7 @@
     <title>
         {{ $ApplicationSetting->item_short_name }}
         @if (isset($title) && !empty($title))
-            {{ " | ".$title }}
+            {{ " | ".$title }} 
         @endif
     </title>
     @include('thirdparty.css_back')
