@@ -61,7 +61,7 @@
             <div class="info-box">
                 <span class="info-box-icon bg-info"><i class="fas fa-bezier-curve"></i></span>
                 <div class="info-box-content">
-                    <span class="info-box-text">@lang('Department')</span>
+                    <span class="info-box-text">@lang('Departments')</span>
                     <span class="info-box-number">{{ $dashboardCounts['departments'] }}</span>
                 </div>
                 <!-- /.info-box-content -->
@@ -73,7 +73,7 @@
             <div class="info-box">
                 <span class="info-box-icon bg-success"><i class="fas fa-user-md"></i></span>
                 <div class="info-box-content">
-                    <span class="info-box-text">@lang('Doctor')</span>
+                    <span class="info-box-text">@lang('Doctors')</span>
                     <span class="info-box-number">{{ $dashboardCounts['doctors'] }}</span>
                 </div>
                 <!-- /.info-box-content -->
@@ -85,7 +85,7 @@
             <div class="info-box">
                 <span class="info-box-icon bg-warning"><i class="fas fa-user-injured"></i></span>
                 <div class="info-box-content">
-                    <span class="info-box-text">@lang('Patient')</span>
+                    <span class="info-box-text">@lang('Patients')</span>
                     <span class="info-box-number">{{ $dashboardCounts['patients'] }}</span>
                 </div>
                 <!-- /.info-box-content -->
@@ -98,7 +98,7 @@
                 <span class="info-box-icon bg-danger"><i class="fas fa-calendar-check"></i></span>
 
                 <div class="info-box-content">
-                    <span class="info-box-text">@lang('Patient Appointment')</span>
+                    <span class="info-box-text">@lang('Appointments')</span>
                     <span class="info-box-number">{{ $dashboardCounts['appointments'] }}</span>
                 </div>
                 <!-- /.info-box-content -->
@@ -125,7 +125,7 @@
             <div class="info-box">
                 <span class="info-box-icon bg-info"><i class="fas fa-pills"></i></span>
                 <div class="info-box-content">
-                    <span class="info-box-text">@lang('Prescription')</span>
+                    <span class="info-box-text">@lang('Prescriptions')</span>
                     <span class="info-box-number">{{ $dashboardCounts['prescriptions'] }}</span>
                 </div>
                 <!-- /.info-box-content -->
@@ -137,7 +137,7 @@
             <div class="info-box">
                 <span class="info-box-icon bg-danger"><i class="fas fa-file-invoice-dollar"></i></span>
                 <div class="info-box-content">
-                    <span class="info-box-text">@lang('Invoice')</span>
+                    <span class="info-box-text">@lang('Invoices')</span>
                     <span class="info-box-number">{{ $dashboardCounts['invoices'] }}</span>
                 </div>
                 <!-- /.info-box-content -->
@@ -150,7 +150,7 @@
                 <span class="info-box-icon bg-warning"><i class="fas fa-money-check"></i></span>
 
                 <div class="info-box-content">
-                    <span class="info-box-text">@lang('Payment')</span>
+                    <span class="info-box-text">@lang('Payments')</span>
                     <span class="info-box-number">{{ $dashboardCounts['payments'] }}</span>
                 </div>
                 <!-- /.info-box-content -->

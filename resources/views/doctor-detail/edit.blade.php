@@ -267,7 +267,7 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="doctor_share">@lang('doctor_share')</label>
+                                <label for="doctor_share">@lang('Doctor Share')</label>
                                 <div class="input-group mb-3">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fas fa-street-view"></i></span>
@@ -285,7 +285,7 @@
                     <div class="row">  
                         <div class="col-md-6">
                         <div class="form-group">
-                            <label for="doctor_fees">@lang('doctor_fees')</label>
+                            <label for="doctor_fees">@lang('Fees')</label>
                             <div class="input-group mb-3">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text"><i class="fas fa-street-view"></i></span>

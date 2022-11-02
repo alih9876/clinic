@@ -32,8 +32,8 @@
                             <tr>
                                 <th>@lang('ID')</th>
                                 <th>@lang('Name')</th>
-                                <th>@lang('quantity')</th>
-                                <th>@lang('category')</th>
+                                <th>@lang('Quantity')</th>
+                                <th>@lang('Category')</th>
                                 {{-- <th>@lang('location')</th> --}}
                                 {{-- <th>@lang('assignto')</th> --}}
 

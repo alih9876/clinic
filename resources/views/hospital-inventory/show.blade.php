@@ -43,7 +43,7 @@
                     <div class="form-group">
                         <div class="row">
                             <div class="col-md-12 description_padding_left">
-                                <label for="description" class="col-md-12 col-form-label">@lang('quantity')</label>
+                                <label for="description" class="col-md-12 col-form-label">@lang('Quantity')</label>
                                 <div class="col-md-12">
                                     {!! $hospitalInventory->quantity !!}
                                 </div>
@@ -53,9 +53,9 @@
                     <div class="form-group">
                         <div class="row">
                             <div class="col-md-12 description_padding_left">
-                                <label for="description" class="col-md-12 col-form-label">@lang('category_id')</label>
+                                <label for="description" class="col-md-12 col-form-label">@lang('Category')</label>
                                 <div class="col-md-12">
-                                    {!! $hospitalInventory->category_id !!}
+                                    {!! $hospitalInventory->category->name !!}
                                 </div>
                             </div>
                         </div>

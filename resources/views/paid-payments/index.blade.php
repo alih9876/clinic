@@ -75,13 +75,13 @@
                         <thead>
                             <tr>
                                 <th>@lang('ID')</th>
-                                <th>@lang('payment')</th>
-                                <th>@lang('Doctor name')</th>
-                                <th>@lang('Patient name')</th>
+                                <th>@lang('Payment')</th>
+                                <th>@lang('Doctor')</th>
+                                <th>@lang('Patient')</th>
                                
                                
-                                <th>@lang('appointment_id')</th>
-                                <th>@lang('collected_by')</th>
+                                <th>@lang('Appointment')</th>
+                                <th>@lang('Collected By')</th>
                                 
                                 <th>@lang('Actions')</th>
                             </tr>
@@ -95,7 +95,7 @@
                                     <td>{{ $payment->user->name}}</td>
                                   
 
-                                    <td>{{ $payment->appointment_id}}</td>
+                                    <td > <a class="text-dark" href="{{ route('patient-appointments.show', $payment->appointment_id) }}">{{ $payment->appointment_id}}</a></td>
                                     <td>{{ $payment->collected->name }}</td>
                                     
                                                                <td>

@@ -31,11 +31,11 @@
                             
                             <tr>
                                 <th>@lang('ID')</th>
-                                <th>@lang('Inventory_name')</th>
-                                <th>@lang('doctor_id')</th>
-                                <th>@lang('quantity')</th>
-                                <th>@lang('location')</th>
-                                <th>@lang('date')</th>
+                                <th>@lang('Inventory')</th>
+                                <th>@lang('Doctor')</th>
+                                <th>@lang('Quantity')</th>
+                                <th>@lang('Location')</th>
+                                <th>@lang('Date')</th>
                                 {{-- <th>@lang('assignto')</th> --}}
 
 

@@ -30,7 +30,7 @@
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label for="user_id">@lang('Doctor Name')</label>
+                            <label for="user_id">@lang('Doctor')</label>
                             <p>{{ $doctorSchedule->user->name }}</p>
                         </div>
                     </div>

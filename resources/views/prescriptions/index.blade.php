@@ -79,8 +79,8 @@
                         <thead>
                             <tr>
                                 <th>@lang('ID')</th>
-                                <th>@lang('Doctor Name')</th>
-                                <th>@lang('Patient Name')</th>
+                                <th>@lang('Doctor')</th>
+                                <th>@lang('Patient')</th>
                                 <th>@lang('Appointmant Id')</th>
                                 <th>@lang('Date')</th>
                                 <th data-orderable="false">@lang('Actions')</th>
