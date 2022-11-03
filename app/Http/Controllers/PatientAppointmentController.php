@@ -11,6 +11,7 @@ use App\Models\paid_payment;
 use App\Models\Prescription;
 use App\Models\User;
 use App\Models\Company;
+use App\Models\Currency;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Spatie\Permission\Models\Role;
@@ -168,6 +169,26 @@ class PatientAppointmentController extends Controller
             $data['user_id'] = $user->id;
             $appointment = PatientAppointment::create($data);
 
+            $item = PatientAppointment::all()->last();
+          if($item->status==1){
+
+            $data = new paid_payment;
+         
+            $data->payment=$item->payment;
+            $data->user_id=$item->user_id;
+   
+            $data->doctor_id=$item->doctor_id;
+            
+            $data->appointment_id=$item->id;
+           //  $data->appointment_date=$blog->appointment_date;
+   
+            $user = auth()->user();
+            $data->collected_by=$user->id;
+   // dd($user);
+           //  dd($data);
+            $data->save();
+          }
+            
             Mail::to($appointment->user->email)
             ->queue(new NewAppointment($appointment));
         });
@@ -180,7 +201,25 @@ class PatientAppointmentController extends Controller
     }
 
 
+public function calendar(){
+    $events = array();
+        $appointments=  PatientAppointment::all(); 
+       
+              foreach($appointments as $appointment){
+                 $data[] = [
+               
+                'id' =>$appointment->id,
+                'title' => $appointment->patient->name,
+                'start' => $appointment->appointment_date.' '.$appointment->start_time,
+                'end' => $appointment->appointment_date.' '.$appointment->end_time,
+                'textColor' =>'#CBD5D4',
+                ];
+            }
+         
 
+
+         return view('patient-appointment.calendar', compact('data'));
+}
 
 
     public function paidpayment($id)
@@ -309,8 +348,15 @@ class PatientAppointmentController extends Controller
             $company = Company::find($patientAppointment->user->company_id);
             $company->setSettings();
             $data = ApplicationSetting::find(1);
-           
-        return view('patient-appointment.show', compact('patientAppointment','company','data'));
+            $currency = Currency::where('enabled',1)->first();
+         
+            
+
+            // returns the time in 12h format
+            // $time= date('g:i A', strtotime( $patientAppointment->start_time)) ;
+          
+            
+        return view('patient-appointment.show', compact('patientAppointment','company','data','currency'));
     }
 
    public function showevent($id){

@@ -10,7 +10,7 @@ use App\Exports\ReportExport;
 use App\Models\InvoiceItem;
 use App\Models\Payment;
 use Carbon\Carbon;
-
+use App\Models\Currency;
 use Maatwebsite\Excel\Facades\Excel;
 
 class DoctorReportController extends Controller
@@ -21,7 +21,7 @@ class DoctorReportController extends Controller
     public function index(Request $request)
     {
         
-
+        $currency = Currency::where('enabled',1)->first();
         $date_from = Carbon::parse($request->date_from)
         ->toDateTimeString();
 $date_to = Carbon::parse($request->date_to)
@@ -33,8 +33,8 @@ $date_to = Carbon::parse($request->date_to)
         ->selectRaw('sum(payment) as sum, doctor_id')
         ->get();
 
-        dd($docs);
-        return view('doctor-reports.index', compact('docs') );
+        // dd($docs);
+        return view('doctor-reports.index', compact('docs','currency') );
    }
 
 

@@ -19,7 +19,7 @@
     <div class="col-12">
         <div class="card">
             <div class="card-header">
-                <h3 class="card-title">@lang('Paid Payment Info')</h3>
+                <h3 class="card-title">@lang('Patient Payment Info')</h3>
                 <div class="card-tools">
                     {{-- @can('payment-update')
                         <a href="{{ route('payments.edit', $paidPayment) }}" class="btn btn-info">@lang('Edit')</a>
@@ -32,7 +32,7 @@
                     <div class="col-md-4">
                         <div class="form-group">
                             <label for="receiver_name">@lang('Payment')</label>
-                            <p>{{ $paidPayment->payment }}</p>
+                            <p>{{$currency->symbol. ' '}}{{ $paidPayment->payment }}</p>
                         </div>
                     </div>
                     <div class="col-md-4">

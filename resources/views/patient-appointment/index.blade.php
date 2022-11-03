@@ -27,7 +27,7 @@
                     <h3 class="card-title">@lang('Patient Appointment')</h3>
                     <div class="card-tools">
                            
-                       
+                        {{-- <a href="{{ route('my-calendar') }}">cal</a> --}}
                         <a class="btn btn-primary" target="_blank" href="{{ route('patient-appointments.index') }}?export=1"><i class="fas fa-cloud-download-alt"></i> @lang('Export')</a>
                         <button class="btn btn-default" data-toggle="collapse" href="#filter"><i class="fas fa-filter"></i> @lang('Filter')</button>
                     </div>

@@ -23,7 +23,7 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header">
-                    <h3 class="card-title">@lang('Paid Payment List')</h3>
+                    <h3 class="card-title">@lang('Patient Payments List')</h3>
                     <div class="card-tools">
                         {{-- <a class="btn btn-primary" target="_blank" href="{{ route('payments.index') }}?export=1"><i class="fas fa-cloud-download-alt"></i> @lang('Export')</a> --}}
                         {{-- <button class="btn btn-default" data-toggle="collapse" href="#filter"><i class="fas fa-filter"></i> @lang('Filter')</button> --}}
@@ -90,7 +90,7 @@
                             @foreach ($paidpayments as $payment)
                                 <tr>
                                     <td>{{ $payment->id }}</td>
-                                    <td>{{ $payment->payment }}</td>
+                                    <td>{{$currency->symbol. ' '}}{{ $payment->payment }}</td>
                                     <td>{{ $payment->doctor->name}}</td>
                                     <td>{{ $payment->user->name}}</td>
                                   

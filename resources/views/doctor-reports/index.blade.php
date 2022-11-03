@@ -99,11 +99,11 @@
                                 {{-- <th>@lang('ID')</th> --}}
                                 {{-- <th>@lang('payment')</th> --}}
                                 <th>@lang('Doctor name')</th>
-                                <th>@lang('Doctor payments')</th>
+                                <th>@lang('Payments')</th>
                                
                                
-                                <th>@lang('Doctor share')</th>
-                                <th>@lang('share percentage')</th>
+                                <th>@lang('Doctor Share')</th>
+                                <th>@lang('Share Percentage')</th>
                                 
                                 {{-- <th>@lang('Actions')</th> --}}
                             </tr>
@@ -113,12 +113,12 @@
 
                                     <tr>
                                     <td>{{ $item->doctor->name }}</td>
-                                    <td>{{ $item->sum }}</td>
+                                    <td>{{$currency->symbol. ' '}}{{ $item->sum }}</td>
                                    
                                     
 
                                     
-                                          <td> {{ (($item->doctor->doctor_share /100 ) * $item->sum); }}</td>
+                                          <td> {{$currency->symbol. ' '}}{{ (($item->doctor->doctor_share /100 ) * $item->sum); }}</td>
                                           <td>{{ $item->doctor->doctor_share }}%</td>
                                    
                                    
