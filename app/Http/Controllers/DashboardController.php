@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Models\paid_payment;
 use App\Models\HospitalDepartment;
 use App\Models\Invoice;
 use App\Models\PatientAppointment;
@@ -9,6 +9,7 @@ use App\Models\PatientCaseStudy;
 use App\Models\Payment;
 use App\Models\Prescription;
 use App\Models\User;
+use App\Models\Currency;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -45,8 +46,8 @@ class DashboardController extends Controller
         $monthlyDebitCredit = $this->monthlyDebitCredit();
         $currentYearDebitCredit = $this->currentYearDebitCredit();
         $overallDebitCredit = $this->overallDebitCredit();
-
-
+        $sum = paid_payment::sum('payment');
+        $currency = Currency::where('enabled',1)->first();
         $events = array();
         $appointments=  PatientAppointment::all(); 
         foreach ($appointments as $key => $appointment) {
@@ -73,7 +74,7 @@ class DashboardController extends Controller
 
 
 
-        return view('dashboardview', compact('dashboardCounts', 'monthlyDebitCredit', 'currentYearDebitCredit', 'overallDebitCredit','data'));
+        return view('dashboardview', compact('dashboardCounts', 'monthlyDebitCredit', 'currentYearDebitCredit', 'overallDebitCredit','data','sum','currency'));
     }
 
     /**

@@ -8,6 +8,7 @@ use App\Models\DoctorDetail;
 use App\Models\HospitalDepartment;
 use Spatie\Permission\Models\Role;
 use Illuminate\Http\Request;
+use App\Models\Currency;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -151,7 +152,8 @@ class DoctorDetailController extends Controller
      */
     public function show(DoctorDetail $doctorDetail)
     {
-        return view('doctor-detail.show', compact('doctorDetail'));
+        $currency = Currency::where('enabled',1)->first();
+        return view('doctor-detail.show', compact('doctorDetail','currency'));
     }
 
     /**

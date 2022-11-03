@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Models\Currency;
 use Illuminate\Http\Request;
 use App\Models\paid_payment;
 use App\Models\PatientAppointment;
@@ -11,7 +11,8 @@ class PaidPaymentController extends Controller
     
                 $paidpayments = paid_payment::paginate(10);
                 $data = PatientAppointment::all();
-                return view('paid-payments.index',compact('paidpayments','data'));
+                $currency = Currency::where('enabled',1)->first();
+                return view('paid-payments.index',compact('paidpayments','data','currency'));
             }
 
             public function destroy(paid_payment $paidPayment)
@@ -23,9 +24,10 @@ class PaidPaymentController extends Controller
             public function show(paid_payment $paidPayment)
             {
                 $data = PatientAppointment::all();
+                $currency = Currency::where('enabled',1)->first();
                 // $item = paid_payment::all();
 
                 // dd($item);
-                return view('paid-payments.show', compact('paidPayment','data'));
+                return view('paid-payments.show', compact('paidPayment','data','currency'));
             }
 }

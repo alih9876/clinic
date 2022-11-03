@@ -87,7 +87,7 @@ $roleName = Auth::user()->getRoleNames();
                 <li class="nav-item">
                     <a href="{{ route('hospital-inventory.index') }}" class="nav-link @if($c == 'hospital-departments') active @endif">
                         <i class="nav-icon fas fa-bezier-curve"></i>
-                        <p>@lang('Hospital Inventory')</p>
+                        <p>@lang('Inventory List')</p>
                     </a>
                 </li>
 
@@ -238,7 +238,7 @@ $roleName = Auth::user()->getRoleNames();
                             <li class="nav-item">
                                 <a href="{{ route('paid-payment.index') }}" class="nav-link @if($c == 'paid-payment') active @endif ">
                                     <i class="fas fa-money-check"></i>
-                                    <p>@lang('paid_Payment')</p>
+                                    <p>@lang('Patient Payments')</p>
                                 </a>
                             </li>
                             @canany(['financial-report-read'])
@@ -398,14 +398,14 @@ $roleName = Auth::user()->getRoleNames();
                                     </a>
                                 </li>
                             @endcanany
-                            @canany(['tax-rate-read', 'tax-rate-create', 'tax-rate-update', 'tax-rate-delete'])
+                            {{-- @canany(['tax-rate-read', 'tax-rate-create', 'tax-rate-update', 'tax-rate-delete'])
                                 <li class="nav-item">
                                     <a href="{{ route('tax.index') }}" class="nav-link @if($c == 'tax') active @endif ">
                                         <i class="fas fa-percentage nav-icon"></i>
                                         <p>@lang('Tax Rates')</p>
                                     </a>
                                 </li>
-                            @endcanany
+                            @endcanany --}}
                         </ul>
                     </li>
                 @endcanany

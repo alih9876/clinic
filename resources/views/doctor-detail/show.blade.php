@@ -73,7 +73,7 @@
                     <div class="col-md-4">
                         <div class="form-group">
                             <label for="doctor_share">@lang('Doctor Share')</label>
-                            <p>{{ $doctorDetail->doctor_share }}</p>
+                            <p>{{ $doctorDetail->doctor_share }}%</p>
                         </div>
                     </div>
                    
@@ -128,7 +128,7 @@
                     <div class="col-md-4">
                         <div class="form-group">
                             <label for="doctor_share">@lang('Fees')</label>
-                            <p>{{ $doctorDetail->doctor_fees }}</p>
+                            <p>{{$currency->symbol. ' '}}{{ $doctorDetail->doctor_fees }}</p>
                         </div>
                     </div>
                     <div class="col-md-4">

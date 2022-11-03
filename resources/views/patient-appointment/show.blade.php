@@ -86,40 +86,13 @@
                     <div class="col-md-4">
                         <div class="form-group">
                             <label for="appointment_slot">@lang('Appointment Time')</label>
-                            <p>{{ $patientAppointment->start_time.' - '.$patientAppointment->end_time }}</p>
+                            <p>{{ date('g:i A', strtotime( $patientAppointment->start_time)) }}</p>
                         </div>
                     </div>
                 </div>
                
                 <div class="row">
-                    <div class="col-md-4">
-                        <div class="form-group">
-                            <label for="problem">@lang('Problem')</label>
-                            <p>{{ $patientAppointment->problem }}</p>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="form-group">
-                            <label for="problem">@lang('Address')</label>
-                            <p>{{ $patientAppointment->user->address }}</p>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="form-group">
-                            <label for="payment">@lang('Payment')</label>
-                            <p>{{ $patientAppointment->payment }}</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    {{-- <div class="col-md-6">
-                        <div class="form-group">
-                            <label for="email">@lang('Email')</label>
-                            <p>{{ $patientAppointment->user->email }}</p>
-                        </div>
-                    </div>  --}}
-                  
-               
+
                     <div class="col-md-4">
                         <div class="form-group">
                             <label for="status">@lang('Status')</label>
@@ -132,6 +105,35 @@
                             </p>
                         </div>
                     </div>
+                 
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="problem">@lang('Address')</label>
+                            <p>{{ $patientAppointment->user->address }}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="payment">@lang('Payment')</label>
+                            <p>{{$currency->symbol}}{{ $patientAppointment->payment }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    {{-- <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="email">@lang('Email')</label>
+                            <p>{{ $patientAppointment->user->email }}</p>
+                        </div>
+                    </div>  --}}
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label for="problem">@lang('Problem')</label>
+                            <p>{{ $patientAppointment->problem }}</p>
+                        </div>
+                    </div>
+               
+                  
                 </div>
 
                 <div class="row" style="height: 20px; border-style:double"></div>
