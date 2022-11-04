@@ -20,6 +20,11 @@
                 <div class="card-header">
                     <h3 class="card-title">@lang('Doctor Report')</h3>
                    
+                    <div class="card-tools">
+              
+                        <button id="doPrint" class="btn btn-default"><i class="fas fa-print float-right"></i> Print</button>
+        
+                        </div>
                     {{-- <div class="card-tools pl-2">
                         <button class="btn btn-default" data-toggle="collapse" href="#filter"><i class="fas fa-filter"></i> @lang('Filter')</button>
                     </div> --}}
@@ -93,6 +98,17 @@
                         </div>
                     </form>
                     <br>
+                    <div id="print-area">
+                    <div class="card-header ">
+
+                        <h3 class="card-title text-center" >@lang('Doctors Report')</h3>
+                        {{-- <div class="card-tools">
+              
+                        <button id="doPrint" class="btn btn-default"><i class="fas fa-print float-right"></i> Print</button>
+        
+                        </div> --}}
+                    </div>
+                   
                     <table class="table table-striped" id="laravel_datatable">
                         <thead>
                             <tr>
@@ -132,6 +148,7 @@
                            @endforeach
                         </tbody>
                     </table>
+                </div>
                     {{-- {{ $paidpayments->withQueryString()->links() }} --}}
                 </div>
                

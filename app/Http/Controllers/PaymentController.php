@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Exports\PaymentExport;
 use App\Models\AccountHeader;
 use App\Models\Payment;
+use App\Models\Currency;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -22,8 +23,8 @@ class PaymentController extends Controller
 
         $payments = $this->filter($request)->paginate(10);
         $accountHeaders = AccountHeader::where('status', '1')->get();
-
-        return view('payments.index', compact('payments', 'accountHeaders'));
+        $currency = Currency::where('enabled',1)->first();
+        return view('payments.index', compact('payments', 'accountHeaders','currency'));
     }
 
     /**
@@ -96,7 +97,8 @@ class PaymentController extends Controller
      */
     public function show(Payment $payment)
     {
-        return view('payments.show', compact('payment'));
+        $currency = Currency::where('enabled',1)->first();
+        return view('payments.show', compact('payment','currency'));
     }
 
     /**
