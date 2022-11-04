@@ -63,7 +63,7 @@
                     <div class="col-md-12">
                         <div class="form-group">
                             <label for="amount">@lang('Amount')</label>
-                            <p>{{ $payment->amount }}</p>
+                            <p>{{$currency->symbol}}{{ $payment->amount }}</p>
                         </div>
                     </div>
                 </div>

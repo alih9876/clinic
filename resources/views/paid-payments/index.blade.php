@@ -95,7 +95,7 @@
                                     <td>{{ $payment->user->name}}</td>
                                   
 
-                                    <td > <a class="text-dark" href="{{ route('patient-appointments.show', $payment->appointment_id) }}">{{ $payment->appointment_id}}</a></td>
+                                    <td> <a class="text-dark" href="{{ route('patient-appointments.show', $payment->appointment_id) }}">{{ $payment->appointment_id}}</a></td>
                                     <td>{{ $payment->collected->name }}</td>
                                     
                                                                <td>

@@ -20,14 +20,12 @@ class DoctorReportController extends Controller
 
     public function index(Request $request)
     {
-        
         $currency = Currency::where('enabled',1)->first();
         $date_from = Carbon::parse($request->date_from)
         ->toDateTimeString();
-$date_to = Carbon::parse($request->date_to)
+       $date_to = Carbon::parse($request->date_to)
         ->toDateTimeString();
-
-  
+        
         $docs =  paid_payment::groupBy('doctor_id')
         ->whereBetween('created_at', [$date_from, $date_to])
         ->selectRaw('sum(payment) as sum, doctor_id')
