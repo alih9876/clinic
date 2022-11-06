@@ -88,6 +88,7 @@
                         </thead>
                         <tbody>
                             @foreach ($prescriptions as $prescription)
+                            @if(isset($patientAppointment->user))
                                 <tr>
                                     <td>{{ $prescription->id }}</td>
                                     <td>{{ $prescription->doctor->name }}</td>
@@ -104,6 +105,7 @@
                                         @endcan
                                     </td>
                                 </tr>
+                                @endif
                             @endforeach
                         </tbody>
                     </table>
