@@ -90,6 +90,15 @@
                                 </div>
                             </div>
                             <div class="col-sm-2">
+                                <label>@lang('Doctor')</label>
+                                <select name="doctor_id" class="form-control select2" id="doctor_id" >
+                                    <option value="">--@lang('Select')--</option>
+                                    @foreach ($doctors as $doctor)
+                                        <option value="{{ $doctor->id }}" >{{ $doctor->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-sm-2">
                                 <div class="form-group">
                                     <label>&nbsp;</label>
                                     <button type="submit" class="btn btn-primary form-control">@lang('Submit')</button>
@@ -115,6 +124,7 @@
                                 {{-- <th>@lang('ID')</th> --}}
                                 {{-- <th>@lang('payment')</th> --}}
                                 <th>@lang('Doctor name')</th>
+                                <th>@lang('Appointments')</th>
                                 <th>@lang('Payments')</th>
                                
                                
@@ -125,15 +135,13 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($docs as $item)
+                         @foreach ($docs as $item)
 
                                     <tr>
                                     <td>{{ $item->doctor->name }}</td>
+                                    <td>{{ $item->total }}</td>
                                     <td>{{$currency->symbol. ' '}}{{ $item->sum }}</td>
                                    
-                                    
-
-                                    
                                           <td> {{$currency->symbol. ' '}}{{ (($item->doctor->doctor_share /100 ) * $item->sum); }}</td>
                                           <td>{{ $item->doctor->doctor_share }}%</td>
                                    
@@ -145,7 +153,7 @@
                                     
                                     </td>
                                 </tr>
-                           @endforeach
+                            @endforeach
                         </tbody>
                     </table>
                 </div>

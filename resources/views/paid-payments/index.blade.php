@@ -88,6 +88,7 @@
                         </thead>
                         <tbody>
                             @foreach ($paidpayments as $payment)
+                            @if(isset($payment->user))
                                 <tr>
                                     <td>{{ $payment->id }}</td>
                                     <td>{{$currency->symbol. ' '}}{{ $payment->payment }}</td>
@@ -109,6 +110,7 @@
 
                                     </td>
                                 </tr>
+                                @endif
                             @endforeach
                         </tbody>
                     </table>

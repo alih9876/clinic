@@ -69,6 +69,9 @@ class ApplicationSettingController extends Controller
             $logo_text_new_name = 'logo-text.png';
             $logo_text->move('assets/images/', $logo_text_new_name);
         }
+        else {
+            $logo_text = 'logotext.png';
+        }
 
         if($request->hasFile('favicon'))
         {
@@ -88,7 +91,7 @@ class ApplicationSettingController extends Controller
             'company_email' => $request->company_email,
             'language' => $request->language,
             'time_zone' => $request->time_zone,
-            'logo' => $logo_text,
+            // 'logo' => $request->$logo_text,
             'favicon' => $favicon,
         ]);
 

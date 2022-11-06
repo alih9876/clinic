@@ -68,7 +68,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label for="name">@lang('Category_id') <b class="ambitious-crimson"></b></label>
+                                    <label for="name">@lang('Category') <b class="ambitious-crimson"></b></label>
                                     <select name="category_id" id="category_id" class="form-control select2 custom-width-100 generate_report_template @error('patient_id') is-invalid @enderror" required>
                                         {{-- <option value="">--@lang('Select')--</option> --}}
                                        @foreach ($data as $row)
