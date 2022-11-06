@@ -29,7 +29,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label for="name">@lang('inventory_id') </b></label>
+                                    <label for="name">@lang('Inventory') </b></label>
 
                                     <select name="inventory_id" id="category_id" class="form-control select2 custom-width-100 generate_report_template @error('patient_id') is-invalid @enderror" required>
                                         {{-- <option value="">--@lang('Select')--</option> --}}
@@ -67,13 +67,14 @@
                             
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label for="name">@lang('doctor_id') </b></label>
+                                    <label for="name">@lang('Doctor') </b></label>
 
                                     <select name="doctor_id" id="doctor_id" class="form-control select2 custom-width-100 generate_report_template @error('patient_id') is-invalid @enderror" required>
                                       
                                        @foreach ($data as $row)
+                                       @if(isset($row->user))
                                        <option value="{{$row->id}} ">{{$row->user->name}}</option>
-                                           
+                                         @endif  
                                        @endforeach
                                        
                                     </select>
@@ -89,7 +90,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label for="name">@lang('quantity') </b></label>
+                                    <label for="name">@lang('Quantity') </b></label>
                                     <div class="form-group input-group mb-3">
                                         <div class="input-group-prepend">
                                             <span class="input-group-text"><i class="fas fa-signature"></i></span>
@@ -107,7 +108,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label for="name">@lang('location') <b class="ambitious-crimson">*</b></label>
+                                    <label for="name">@lang('Location') <b class="ambitious-crimson">*</b></label>
                                     <div class="form-group input-group mb-3">
                                         <div class="input-group-prepend">
                                             <span class="input-group-text"><i class="fas fa-signature"></i></span>

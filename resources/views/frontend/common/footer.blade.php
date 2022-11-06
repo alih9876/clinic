@@ -75,7 +75,7 @@
     </div>
     <div class="cpy-right py-3">
         <p class="text-center">Copyright © {{ date('Y') }} SkinGoals. All rights reserved | Developed by
-            <a href="https://codiro.co" target="_blank"> ambitiousit.</a>
+            <a href="https://codiro.co" target="_blank"> CODIRO Technologies.</a>
         </p>
     </div>
     <!-- move top -->

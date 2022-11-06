@@ -349,13 +349,6 @@ public function calendar(){
             $company->setSettings();
             $data = ApplicationSetting::find(1);
             $currency = Currency::where('enabled',1)->first();
-         
-            
-
-            // returns the time in 12h format
-            // $time= date('g:i A', strtotime( $patientAppointment->start_time)) ;
-          
-            
         return view('patient-appointment.show', compact('patientAppointment','company','data','currency'));
     }
 

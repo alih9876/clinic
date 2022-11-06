@@ -61,9 +61,10 @@ class DashboardController extends Controller
                      }
               
                  $data[] = [
-               
+                    
                 'id' =>$appointment->id,
-                'title' => $appointment->patient->name,
+               
+                'title' => isset( $appointment->patient->name),
                 'start' => $appointment->appointment_date.' '.$appointment->start_time,
                 'end' => $appointment->appointment_date.' '.$appointment->end_time,
                 'textColor' =>'#CBD5D4',

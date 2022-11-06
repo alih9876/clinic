@@ -33,7 +33,7 @@
 
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label for="name">@lang('inventory_name') <b class="ambitious-crimson"></b></label>
+                                    <label for="name">@lang('Inventory') <b class="ambitious-crimson"></b></label>
                                     <select name="inventory_id" id="category_id" class="form-control select2 custom-width-100 generate_report_template @error('patient_id') is-invalid @enderror" required>
                                         {{-- <option value="">--@lang('Select')--</option> --}}
                                        @foreach ($pick as $row)
@@ -45,7 +45,7 @@
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label for="name">@lang('doctor_id') <b class="ambitious-crimson"></b></label>
+                                    <label for="name">@lang('Doctor') <b class="ambitious-crimson"></b></label>
                                     <select name="doctor_id" id="category_id" class="form-control select2 custom-width-100 generate_report_template @error('patient_id') is-invalid @enderror" required>
                                         {{-- <option value="">--@lang('Select')--</option> --}}
                                        @foreach ($data as $row)
@@ -59,7 +59,7 @@
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label for="name">@lang('location') <b class="ambitious-crimson"></b></label>
+                                    <label for="name">@lang('Location') <b class="ambitious-crimson"></b></label>
                                     <div class="form-group input-group mb-3">
                                         <div class="input-group-prepend">
                                             <span class="input-group-text"><i class="fas fa-signature"></i></span>
