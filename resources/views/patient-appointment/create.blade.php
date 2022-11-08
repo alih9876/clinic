@@ -198,7 +198,7 @@
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="far fa-calendar-check"></i></span>
                                     </div>
-                                    <input type="text" name="appointment_date" id="appointment_date" class="form-control flatpickr @error('appointment_date') is-invalid @enderror" placeholder="@lang('Appointment Date')" value="<?php echo date('Y-m-d'); ?>">
+                                    <input type="text" name="appointment_date" id="appointment_date" class="form-control appointment_pickr @error('appointment_date') is-invalid @enderror" placeholder="@lang('Appointment Date')" value="<?php echo date('Y-m-d'); ?>">
                                     @error('appointment_date')
                                         <div class="invalid-feedback">
                                             {{ $message }}

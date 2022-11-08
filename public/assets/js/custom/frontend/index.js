@@ -105,6 +105,8 @@ $(document).ready(function () {
         enableTime: false
     });
 
+   
+
     $.get(siteUrl + '/api/doctor-list?lang='+locale, function(data, status){
         $('#doctor_id').html(data);
     });
@@ -118,6 +120,44 @@ $(document).ready(function () {
                 $('#appointment_slot').html(data);
             });
     });
+
+    $(document).on('change', '#doctor_id', function () {
+        "use strict";
+        let id = $(this).find(':selected').val();
+      
+         $.ajax({
+                  method: "GET",
+                  url: '/api/get-myschedule',
+                  data: {
+                      id: id,
+                  },
+      
+                  success: function (data) {
+      
+
+                    
+                        $(".flatpickr").flatpickr({
+                            "enable": [
+                             
+                        function(date) {
+                var alldays;
+                        if(alldays = jQuery.inArray(date.getDay(), data)!== -1){
+                      
+                            return (alldays);    
+                            
+                        }
+                      
+                        }
+                    
+                    ],
+                    
+                        });
+                
+                  }
+              });
+      })
+
+
 
     $(document).on('submit', '#appointmentForm', function(e) {
         e.preventDefault();

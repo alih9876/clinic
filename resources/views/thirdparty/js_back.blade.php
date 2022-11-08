@@ -55,6 +55,11 @@
             enableTime: false
         });
 
+
+        $(".appointment_pickr").flatpickr({
+            enableTime: false
+        });
+
         $(".flatpickr-pick-time").flatpickr({
             enableTime: true,
             noCalendar: true,

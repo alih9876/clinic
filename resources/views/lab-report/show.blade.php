@@ -76,14 +76,14 @@
                 <div class="row">
                     <div class="col-md-12">
                         @if(isset($labReport->photo))
-                            @foreach (json_decode($labReport->photo) as $pic)
-                                @if(pathinfo($pic, PATHINFO_EXTENSION) != "pdf")
+                            {{-- @foreach (json_decode($labReport->photo) as $pic) --}}
+                                @if(pathinfo($labReport->photo, PATHINFO_EXTENSION) != "pdf")
                                     <a data-magnify="gallery" data-caption="Report"
-                                        href="{{ asset('storage/'.$pic) }}">
-                                        <img id="custom-mw-heo" class="rounded" src="{{ asset('storage/'.$pic) }}" alt="">
+                                        href="{{ asset('/image/'.$labReport->photo) }}">
+                                        <img id="custom-mw-heo" class="rounded" src="{{ asset('/image/'.$labReport->photo) }}" alt="">
                                     </a>
                                 @endif
-                            @endforeach
+                            {{-- @endforeach --}}
                         @endif
                     </div>
                 </div>
@@ -91,13 +91,13 @@
                 <div class="row">
                     <div class="col-md-12">
                         @if(isset($labReport->photo))
-                            @foreach (json_decode($labReport->photo) as $pic)
-                                @if(pathinfo($pic, PATHINFO_EXTENSION) == "pdf")
-                                    <a class="my_card" href="{{ asset('storage/'.$pic) }}" target="_blank">
+                            {{-- @foreach (json_decode($labReport->photo) as $pic) --}}
+                                @if(pathinfo($labReport->photo, PATHINFO_EXTENSION) == "pdf")
+                                    <a class="my_card" href="{{ asset('/image/'.$labReport->photo) }}" >
                                         <i class="fas fa-file-pdf fa-7x" class="custom-padding-10"></i>
                                     </a>
                                 @endif
-                            @endforeach
+                            {{-- @endforeach --}}
                         @endif
                     </div>
                 </div>
