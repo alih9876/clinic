@@ -115,11 +115,64 @@ class PatientAppointmentController extends Controller
         $schedule = [];
         if ($doctor)
             $schedule = $doctor->doctorSchedules()->where('weekday', $weekday)->where('status', '1')->first();
-
+            
         $slots = '<option value="">' . __('Appointment Not Found') . '</option>';
         if ($schedule)
             $slots = $this->makeSlots($request, $schedule);
         return response()->json($slots, 200);
+    }
+
+
+
+
+
+
+    public function getSchedulee(Request $request)
+    {
+        if ($request->lang)
+        app()->setLocale($request->lang);
+
+        // dd(1);
+        // exit;
+        $request->validate([
+            'id' => ['required', 'integer', 'exists:users,id'],
+        ]);
+       
+        $doctor = User::role('Doctor')->where('id', $request->id)->where('status', '1')->first();
+    
+    
+        $schedule = [];
+
+        $days = array();
+        if ($doctor)
+            $schedule = $doctor->doctorSchedules()->where('status', '1')->get();
+            
+                   if ($schedule)
+           
+            foreach($schedule as $day){
+    if($day->weekday =='Sunday')
+     $day->weekday = 0;
+     elseif($day->weekday =='Monday')
+     $day->weekday = 1;
+     elseif($day->weekday =='Tuesday')
+     $day->weekday = 2;
+     elseif($day->weekday =='Wednesday')
+     $day->weekday = 3;
+     elseif($day->weekday =='Thursday')
+     $day->weekday = 4;
+     elseif($day->weekday =='Friday')
+     $day->weekday = 5;
+     elseif($day->weekday =='Saturday')
+     $day->weekday = 6;
+     
+            
+
+                array_push($days,$day->weekday);
+            }
+        //    dd($days);
+        //    exit;
+        
+        return response()->json($days);
     }
 
     /**

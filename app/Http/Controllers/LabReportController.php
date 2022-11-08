@@ -134,14 +134,23 @@ class LabReportController extends Controller
         $this->validation($request);
         $data = $request->only(['date','patient_id','doctor_id','lab_report_template_id','report']);
         $data['company_id'] = session('company_id');
-        if ($request->photo) {
-            $photos = [];
-            foreach ($request->photo as $reportPicure) {
-                $photos[] = $reportPicure->store('user-images');
-            }
-            $myfiles = json_encode($photos);
-            $data['photo'] = $myfiles;
+        // if ($request->photo) {
+        //     $photos = [];
+        //     foreach ($request->photo as $reportPicure) {
+        //         $photos[] = $reportPicure->store('user-images');
+        //     }
+        //     $myfiles = json_encode($photos);
+        //     $data['photo'] = $myfiles;
+        // }
+
+        if($image = $request->file('photo')){
+            $path= 'image';
+            $ImageName = date('YmdHis') . ".". $image->getclientOriginalExtension();
+            $image->move($path,$ImageName);
+            $data['photo']="$ImageName";
         }
+
+
         DB::transaction(function () use ($data) {
             LabReport::create($data);
         });

@@ -116,7 +116,7 @@
                             <label for="photo" class="col-md-12 col-form-label dropzone"><h4>{{ __('Photo') }}</h4></label>
                             <div class="col-md-12">
                                 <div class="fallback">
-                                    <input id="photo" class="dropify" name="photo[]" value="{{ old('photo') }}" type="file" data-allowed-file-extensions="pdf png jpg jpeg" data-max-file-size="1024K" multiple/>
+                                    <input id="photo" class="dropify" name="photo" value="{{ old('photo') }}" type="file" data-allowed-file-extensions="pdf png jpg jpeg" data-max-file-size="1024K" />
                                 </div>
                             </div>
                             @error('photo')

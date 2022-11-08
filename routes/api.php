@@ -21,3 +21,5 @@ use Illuminate\Support\Facades\Route;
 Route::get('/doctor-list', [App\Http\Controllers\DoctorDetailController::class, 'getDoctorList']);
 Route::get('/doctor-schedules', [App\Http\Controllers\PatientAppointmentController::class, 'getScheduleDoctorWise']);
 Route::get('/book-schedules', [App\Http\Controllers\PatientAppointmentController::class, 'bookAppointment']);
+Route::get('/get-myschedule', [App\Http\Controllers\PatientAppointmentController::class, 'getSchedulee'])->name('get-myschedule');
+   

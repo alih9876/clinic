@@ -75,7 +75,8 @@
 							<select name="doctor_id" id="doctor_id" class="form-control" required>
 							</select>
 							<div class="form-group">
-								<input type="text" name="appointment_date" id="appointment_date" class="form-control flatpickr" placeholder="@lang('Appointment Date')*" required>
+								<input type="text" name="appointment_date" id="appointment_date" class="form-control flatpickr " placeholder="@lang('Appointment Date')*"  value="<?php echo date('Y-m-d'); ?>" >
+								{{-- <input type="text" name="appointment_date" id="appointment_date" class="form-control flatpickr" placeholder="@lang('Appointment Date')*" required> --}}
 							</div>
 							<div class="form-group">
 								<select id="appointment_slot" name="appointment_slot" class="form-control" required>
