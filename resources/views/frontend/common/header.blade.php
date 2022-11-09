@@ -8,7 +8,7 @@
             <div class="row">
                 <div class="top-left col-lg-6">
                     <ul class="accounts">
-                        <li class="top_li"><span class="far fa-map"></span> <a href="#">{{ $headers->topAddress ?? '' }}</a>
+                        <li class="top_li"><span class="far fa-map"></span> <a href="https://goo.gl/maps/YZ8fwy974mvQeYzM8" target="_blank">{{ $headers->topAddress ?? '' }}</a>
                         </li>
                         <li class="top_li mr-lg-0"><span class="far fa-envelope"></span> <a
                                 href="mailto:{{ $headers->topEmail ?? '' }}" class="mail"> {{ $headers->topEmail ?? '' }}</a>
