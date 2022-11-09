@@ -241,7 +241,7 @@ class UserController extends Controller
         $request->validate([
             'name' => 'required',
             'email' => 'required|email|unique:users,email,'.$user->id,
-            'password' => 'same:password_confirmation',
+            // 'password' => 'same:password_confirmation',
             'status' => 'required',
             'role_for' => 'required',
             'photo' => ['nullable', 'image', 'mimes:png,jpg,jpeg']
