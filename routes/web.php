@@ -37,8 +37,9 @@ Route::get('/', function () {
     try {
         DB::connection()->getPdo();
         if (!Schema::hasTable('application_settings'))
-            return redirect('/install');
+            // return redirect('/install');
     } catch (\Exception $e) {
+        print_r($e);
         return redirect('/install');
     }
 
