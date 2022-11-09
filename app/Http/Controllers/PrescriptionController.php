@@ -102,8 +102,8 @@ class PrescriptionController extends Controller
      */
     public function store(Request $request)
     {
-        if (!auth()->user()->hasRole('Doctor'))
-            return redirect()->route('prescriptions.index')->with('error', trans('Only Doctor Can Create Prescription'));
+        // if (!auth()->user()->hasRole('Doctor'))
+            // return redirect()->route('prescriptions.index')->with('error', trans('Only Doctor Can Create Prescription'));
 
         $this->validation($request);
 
