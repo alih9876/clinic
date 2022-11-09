@@ -48,7 +48,7 @@
 				<div class="position-relative">
 					<!-- dialog itself, mfp-hide class is required to make dialog hidden -->
 					<div id="small-dialog" class="zoom-anim-dialog mfp-hide">
-						<iframe src="https://www.youtube.com/embed/K0NOcDghmls?controls=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+						<!-- <iframe src="https://www.youtube.com/embed/K0NOcDghmls?controls=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe> -->
 					</div>
 				</div>
 			</div>
