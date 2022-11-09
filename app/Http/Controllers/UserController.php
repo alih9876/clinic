@@ -267,7 +267,7 @@ class UserController extends Controller
         $input['name'] = $request->name;
         $input['email'] = $request->email;
         if (!empty($request->password)) {
-            $input['password'] = bcrypt($input['password']);
+            $input['password'] = bcrypt($request->password);
         } else {
             $input['password'] = $password;
         }
