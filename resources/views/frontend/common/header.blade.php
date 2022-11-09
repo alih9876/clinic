@@ -55,9 +55,11 @@
                         <a class="nav-link" href="{{ url('/contact') }}">@lang('Contact')</a>
                     </li>
 
+                    {{-- 
                     <li class="nav-item">
                         <a id="custom-header-nav-item" class="btn btn-primary" href="{{ url('/login') }}">@lang('Log in')</a>
                     </li>
+                    --}} 
                     <li class="nav-item dropdown" style="display: none">
                         @php
                             $locale = App::getLocale();
