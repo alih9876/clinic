@@ -111,7 +111,7 @@
                             
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row" style="border-bottom: 1px solid;">
                         {{-- <div class="col-md-6">
                             <div class="form-group">
                                 <label for="email">@lang('Email')</label>
@@ -128,15 +128,13 @@
 
                     </div>
 
-                    <div class="row" style="height: 20px; border-style:double"></div>
-
                     <div class="col-md-12 " style="margin-bottom: 50rem;">
                         <div class="form-group">
                             <label for="problem" style="font-size: 16px">@lang('Treatment')</label>                  
                         </div>
                     </div>
 
-                    <div class="col-md-12" style="position: absolute; bottom: 200px;">
+                    <div class="col-md-12" style="position: absolute; bottom: 150px; border:1px solid; height: 150px; width: 95%">
                         <div class="form-group">
                             <label for="problem" style="font-size: 16px">@lang('Remarks')</label>                  
                         </div>
@@ -147,12 +145,12 @@
                              <div class="col-sm-6">
                                 <div class="form-group">
                                 <label for="payment">@lang('Payment')</label>
-                                <p>{{$currency->symbol}}{{ $patientAppointment->payment }}</p>
+                                <p style="font-size: 20px">{{$currency->symbol}}{{ $patientAppointment->payment }}</p>
                             </div>
                             </div>
                             <div class="col-sm-6">
                                <label for="status">@lang('Status')</label>
-                                <p>
+                                <p style="font-size: 20px">
                                     @if($patientAppointment->status == 1)
                                     <span class="badge badge-pill badge-success">@lang('Paid')</span>
                                     @else

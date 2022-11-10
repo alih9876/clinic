@@ -97,7 +97,9 @@
 
                             <div class="row">
                                 <div class="col-md-6 offset-md-6">
+                                    @if($invoice->insurance)
                                     <p class="lead">@lang('Insurance'): {{ $invoice->insurance->name ?? 'N/A' }}</p>
+                                    @endif
                                     <div class="table-responsive">
                                         <table class="table">
                                             <tbody>
@@ -105,14 +107,16 @@
                                                     <th>@lang('Total')</th>
                                                     <td>{{ $invoice->total }}</td>
                                                 </tr>
+                                                @if($invoice->total_discount > 0)
                                                 <tr>
                                                     <th>@lang('Discount') ({{ $invoice->discount_percentage }}%)</th>
                                                     <td>{{ $invoice->total_discount }}</td>
                                                 </tr>
-                                                <tr>
+                                                @endif
+                                                <!-- <tr>
                                                     <th>@lang('Vat') ({{ $invoice->vat_percentage }}%)</th>
                                                     <td>{{ $invoice->total_vat }}</td>
-                                                </tr>
+                                                </tr> -->
                                                 <tr>
                                                     <th>@lang('Grand Total')</th>
                                                     <td>{{ $invoice->grand_total }}</td>

@@ -144,12 +144,12 @@
                              <div class="col-sm-6">
                                 <div class="form-group">
                                 <label for="payment">@lang('Payment')</label>
-                                <p>{{$currency->symbol}}{{ $patientAppointment->payment }}</p>
+                                <p  style="font-size: 25px">{{$currency->symbol}}{{ $patientAppointment->payment }}</p>
                             </div>
                             </div>
                             <div class="col-sm-6">
                                <label for="status">@lang('Status')</label>
-                                <p>
+                                <p  style="font-size: 25px">
                                     @if($patientAppointment->status == 1)
                                     <span class="badge badge-pill badge-success">@lang('Paid')</span>
                                     @else
