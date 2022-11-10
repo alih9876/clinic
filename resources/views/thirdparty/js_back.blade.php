@@ -57,7 +57,13 @@
 
 
         $(".appointment_pickr").flatpickr({
-            enableTime: false
+            enableTime: false,
+            dateFormat: "d-m-Y",
+        });
+
+        $(".followup_pickr").flatpickr({
+            enableTime: false,
+            dateFormat: "d-m-Y",
         });
 
         $(".flatpickr-pick-time").flatpickr({

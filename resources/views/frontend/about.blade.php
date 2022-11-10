@@ -98,7 +98,7 @@
 	</section>
 	<!--//team-sec-->
 	<!-- grids -->
-	<section class="grids-1 py-5">
+	<section class="grids-1 py-5" style="">
 		<div class="grids py-lg-5">
 			<div class="container">
 				<h6 class="sub-title" style="color: black;">@lang('We care your smile')</h6>

@@ -61,7 +61,7 @@ class InvoiceController extends Controller
     {
         $accountHeaders = AccountHeader::where('type', 'Debit')->where('status', '1')->get();
         $insurances = Insurance::where('status', '1')->get();
-        $patients = User::role('Patient')->where('company_id', session('company_id'))->where('status', '1')->get(['id', 'name']);
+        $patients = User::role('Patient')->where('company_id', session('company_id'))->get(['id', 'name']);
         return view('invoices.create', compact('accountHeaders', 'insurances', 'patients'));
     }
 

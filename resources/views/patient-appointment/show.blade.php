@@ -53,19 +53,19 @@
                     <div class="col-md-4">
                         <div class="form-group">
                             <label for="user_id">@lang('Patient')</label>
-                            <p>{{ $patientAppointment->user->name }}</p>
+                            <p>{{ isset($patientAppointment->user) ? $patientAppointment->user->name : "" }}</p>
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="form-group">
                             <label for="doctor_id">@lang('Doctor')</label>
-                            <p>{{ $patientAppointment->doctor->name }}</p>
+                            <p>{{ isset($patientAppointment->doctor) ? $patientAppointment->doctor->name : '' }}</p>
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="form-group">
                             <label for="Phone">@lang('Phone')</label>
-                            <p>{{ $patientAppointment->user->phone }}</p>
+                            <p>{{ isset($patientAppointment->user) ? $patientAppointment->user->phone : '' }}</p>
                         </div>
                     </div>
                 </div>
