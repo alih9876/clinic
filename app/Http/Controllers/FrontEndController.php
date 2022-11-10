@@ -238,14 +238,14 @@ class FrontEndController extends Controller
     public function aboutValidation(Request $request)
     {
         return $request->validate([
-            'aboutAnnualCheck' => ['required', 'string', 'max:500'],
+            /*'aboutAnnualCheck' => ['required', 'string', 'max:500'],
             'aboutWorkHeart' => ['required', 'string', 'max:500'],
-            'aboutHelpHand' => ['required', 'string', 'max:500'],
-            'aboutWhyChooseUs' => ['required', 'string', 'max:500'],
-            'aboutOurTeam' => ['required', 'string', 'max:500'],
-            'teams' => ['required', 'array', 'size:3'],
-            'teamPost' => ['required', 'array', 'size:3'],
-            'images' => ['required', 'array', 'size:3'],
+            'aboutHelpHand' => ['required', 'string', 'max:500'],*/
+            'aboutWhyChooseUs' => ['required', 'string'],
+            'aboutOurTeam' => ['required', 'string' ],
+            'teams' => ['required', 'array' ],
+            'teamPost' => ['required', 'array'],
+            'images' => ['required', 'array' ],
             'image_files' => ['nullable', 'array'],
             'image_files.*' => ['image', 'mimes:jpg,jpeg,png']
         ]);

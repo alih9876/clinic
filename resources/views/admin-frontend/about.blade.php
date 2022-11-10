@@ -31,7 +31,7 @@
                                 <div class="form-group">
                                     <label class="col-md-12 col-form-label">@lang('Annual Check-ups') <b class="ambitious-crimson">*</b></label>
                                     <div class="col-md-12">
-                                        <textarea class="form-control @error('aboutAnnualCheck') is-invalid @enderror" name="aboutAnnualCheck" rows="4" required>{{ old('aboutAnnualCheck', $contents->aboutAnnualCheck) }}</textarea>
+                                        <textarea class="form-control @error('aboutAnnualCheck') is-invalid @enderror" name="aboutAnnualCheck" rows="4" >{{ old('aboutAnnualCheck', isset($contents->aboutAnnualCheck) ? $contents->aboutAnnualCheck : '' )}}</textarea>
                                         @error('aboutAnnualCheck')
                                             <div class="invalid-feedback">
                                                 {{ $message }}
@@ -44,7 +44,7 @@
                                 <div class="form-group">
                                     <label class="col-md-12 col-form-label">@lang('Work with Hearts') <b class="ambitious-crimson">*</b></label>
                                     <div class="col-md-12">
-                                        <textarea class="form-control @error('aboutWorkHeart') is-invalid @enderror" name="aboutWorkHeart" rows="4" required>{{ old('aboutWorkHeart', $contents->aboutWorkHeart) }}</textarea>
+                                        <textarea class="form-control @error('aboutWorkHeart') is-invalid @enderror" name="aboutWorkHeart" rows="4" >{{ old('aboutWorkHeart', isset($contents->aboutWorkHeart) ? $contents->aboutWorkHeart : '' ) }}</textarea>
                                         @error('aboutWorkHeart')
                                             <div class="invalid-feedback">
                                                 {{ $message }}
@@ -57,7 +57,7 @@
                                 <div class="form-group">
                                     <label class="col-md-12 col-form-label">@lang('Help at Hand') <b class="ambitious-crimson">*</b></label>
                                     <div class="col-md-12">
-                                        <textarea class="form-control @error('aboutHelpHand') is-invalid @enderror" name="aboutHelpHand" rows="4" required>{{ old('aboutHelpHand', $contents->aboutHelpHand) }}</textarea>
+                                        <textarea class="form-control @error('aboutHelpHand') is-invalid @enderror" name="aboutHelpHand" rows="4" >{{ old('aboutHelpHand',isset($contents->aboutHelpHand) ? $contents->aboutHelpHand : '' ) }}</textarea>
                                         @error('aboutHelpHand')
                                             <div class="invalid-feedback">
                                                 {{ $message }}
@@ -76,7 +76,7 @@
                                 <div class="form-group">
                                     <label class="col-md-12 col-form-label">@lang('Description') <b class="ambitious-crimson">*</b></label>
                                     <div class="col-md-12">
-                                        <textarea class="form-control @error('aboutWhyChooseUs') is-invalid @enderror" name="aboutWhyChooseUs" required>{{ old('aboutWhyChooseUs', $contents->aboutWhyChooseUs) }}</textarea>
+                                        <textarea class="form-control @error('aboutWhyChooseUs') is-invalid @enderror" name="aboutWhyChooseUs" >{{ old('aboutWhyChooseUs', $contents->aboutWhyChooseUs) }}</textarea>
                                         @error('aboutWhyChooseUs')
                                             <div class="invalid-feedback">
                                                 {{ $message }}
@@ -95,7 +95,7 @@
                                 <div class="form-group">
                                     <label class="col-md-12 col-form-label">@lang('Description') <b class="ambitious-crimson">*</b></label>
                                     <div class="col-md-12">
-                                        <textarea class="form-control @error('aboutOurTeam') is-invalid @enderror" name="aboutOurTeam" rows="4" required>{{ old('aboutOurTeam', $contents->aboutOurTeam) }}</textarea>
+                                        <textarea class="form-control @error('aboutOurTeam') is-invalid @enderror" name="aboutOurTeam" rows="4" >{{ old('aboutOurTeam', $contents->aboutOurTeam) }}</textarea>
                                         @error('aboutOurTeam')
                                             <div class="invalid-feedback">
                                                 {{ $message }}
@@ -133,10 +133,10 @@
                                                     <input type="file" class="custom-padding-three" name="image_files[]">
                                                 </td>
                                                 <td>
-                                                    <input type="text" class="form-control" name="teams[]" value="{{ $contents->teams[$i] }}" required>
+                                                    <input type="text" class="form-control" name="teams[]" value="{{ $contents->teams[$i] }}" >
                                                 </td>
                                                 <td>
-                                                    <input type="text" class="form-control" name="teamPost[]" value="{{ $contents->teamPost[$i] }}" required>
+                                                    <input type="text" class="form-control" name="teamPost[]" value="{{ $contents->teamPost[$i] }}" >
                                                 </td>
                                             </tr>
                                         @endforeach
