@@ -105,8 +105,6 @@
                                         <a href="{{ route('patient-appointments.show', $patientAppointment) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp;
                                         {{-- <a href="{{ route('print', [ $patientAppointment->id]) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('print')"><i class="fa fa-print ambitious-padding-btn"></i></a>&nbsp;&nbsp; --}}
 
-                                            <a href="{{ route('patient-appointments.edit', $patientAppointment) }}" data-href="{{ route('patient-appointments.edit', $patientAppointment) }}" class="btn btn-info btn-outline btn-circle btn-lg" title="@lang('Edit')"><i class="fa fa-pencil ambitious-padding-btn"></i></a>
-
                                         @can('doctor-schedule-delete')
                                             <a href="#" data-href="{{ route('patient-appointments.destroy', $patientAppointment) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="modal" data-target="#myModal" title="@lang('Delete')"><i class="fa fa-trash ambitious-padding-btn"></i></a>
                                         @endcan
