@@ -130,8 +130,8 @@
                                 <th>@lang('Unpaid')</th>
                                 <th>@lang('Doctor Share')</th>
                                 <th>@lang('Share Percentage')</th>
-                                
-                                {{-- <th>@lang('Actions')</th> --}}
+                                {{-- <th data-orderable="false">@lang('Actions')</th> --}}
+                                <th>@lang('Actions')</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -141,20 +141,21 @@
                                     <td>{{ $item->doctor->name }}</td>
                                     <td>{{ $item->total }}</td>
                                     <td>{{$currency->symbol. ' '}}{{ $item->sum }}</td>
-                                    {{-- @foreach ($paid as $paidd)
-                                    <td>{{ $paidd->paid }}</td>
-                                    @endforeach
-                                    @foreach ($unpaid as $unpaidd)
-                                    <td>{{ $unpaidd->unpaid }}</td>
-                                    @endforeach --}}
+                                   
+                                    <td>{{ $item->paid }}</td>
+                                   
+                                   
+                                    <td>{{ $item->unpaid }}</td>
+                                   
                                           <td> {{$currency->symbol. ' '}}{{ (($item->doctor->doctor_share /100 ) * $item->sum); }}</td>
                                           <td>{{ $item->doctor->doctor_share }}%</td>
                                    
                                    
                                 
                                     <td>
-                                        {{-- <a href="{{ route('paid-payment.show', $payment) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp; --}}
+                                        <a href="#" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp;
                                          {{-- <a href="#" data-href="{{ route('paid-payment.destroy',$payment) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="modal" data-target="#myModal" title="@lang('Delete')"><i class="fa fa-trash ambitious-padding-btn"></i></a> --}}
+                                         <a href="{{route('paymentstodoctors', [ $item->doctor_id])}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('Mark as paid')"><i class="fa fas fa-hand-holding-usd ambitious-padding-btn"></i></a>&nbsp;&nbsp;
                                     
                                     </td>
                                 </tr>

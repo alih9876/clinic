@@ -238,6 +238,8 @@ class PatientAppointmentController extends Controller
             $user = auth()->user();
             $data->collected_by=$user->id;
             $data->status = 0;
+            $data->paid=0;
+         $data->unpaid=$blog->payment;
    // dd($user);
            //  dd($data);
             $data->save();
@@ -301,6 +303,8 @@ public function calendar(){
          $user = auth()->user();
          $data->collected_by=$user->id;
          $data->status=0;
+         $data->paid=0;
+         $data->unpaid=$blog->payment;
 // dd($user);
         //  dd($data);
          $data->save();

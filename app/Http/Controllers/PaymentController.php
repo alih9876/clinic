@@ -6,6 +6,7 @@ use App\Exports\PaymentExport;
 use App\Models\AccountHeader;
 use App\Models\Payment;
 use App\Models\Currency;
+use App\Models\paid_payment;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -84,9 +85,62 @@ class PaymentController extends Controller
         $accountHeader = AccountHeader::find($request->account_name);
         $data['account_name'] = $accountHeader->name;
         $data['account_type'] = $accountHeader->type;
+        
         $data['company_id'] = session('company_id');
         Payment::create($data);
         return redirect()->route('payments.index')->with('success', trans('Payment Added Successfully'));
+    }
+
+
+
+    public function paymentstodoctors($id)
+    {
+        
+        $blog = paid_payment::where('doctor_id',$id)->get();
+     foreach($blog as $pay){
+        $pay->status=1;
+        $pay->paid=$pay->payment;
+        $pay->unpaid=0;
+        $pay->save();
+    }
+       
+         $data = new Payment;
+
+         $accountHeader = AccountHeader::find(1);
+
+
+         $data->account_name=$accountHeader->name;
+         $data->account_type=$accountHeader->type;
+
+         $data->company_id=session('company_id');
+         
+         $data->receiver_id=$id;
+         $data->amount=$id;
+        
+         $data->payment_date=date('Y-m-d');
+
+         $blog2 = paid_payment::where('doctor_id',$id)->first();
+
+         $data->receiver_name=$blog2->doctor->name;
+
+         $totalpayments =  paid_payment::groupBy('doctor_id')
+        ->where('doctor_id', $id)
+        ->selectRaw('sum(paid) as paid, doctor_id')
+        ->first();
+
+        $data->amount=$totalpayments->paid;
+
+        //  dd($totalpayments->paid);
+
+        //  $user = auth()->user();
+        //  $data->collected_by=$user->id;
+        //  $data->status=0;
+        //  $data->paid=0;
+        //  $data->unpaid=$blog->payment;
+
+         $data->save();
+        return redirect()->route('patient-appointments.index')->with('success', trans('Paid payment Created Successfully'));
+        
     }
 
     /**
