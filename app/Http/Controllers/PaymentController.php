@@ -91,19 +91,57 @@ class PaymentController extends Controller
         return redirect()->route('payments.index')->with('success', trans('Payment Added Successfully'));
     }
 
+   
+
+
+    public function paymentsview($id)
+    {
+        
+        $payments = paid_payment::where('doctor_id',$id)->get();
+    //  foreach($blog as $pay){
+    //     $pay->status=1;
+    //     $pay->paid=$pay->payment;
+    //     $pay->unpaid=0;
+    //     $pay->save();
+    // }
+       
+    //      $data = new Payment;
+
+    //      $accountHeader = AccountHeader::find(1);
+
+
+    //      $data->account_name=$accountHeader->name;
+    //      $data->account_type=$accountHeader->type;
+
+    //      $data->company_id=session('company_id');
+         
+    //      $data->receiver_id=$id;
+    //      $data->amount=$id;
+        
+    //      $data->payment_date=date('Y-m-d');
+
+    //      $blog2 = paid_payment::where('doctor_id',$id)->first();
+
+    //      $data->receiver_name=$blog2->doctor->name;
+
+    //      $totalpayments =  paid_payment::groupBy('doctor_id')
+    //     ->where('doctor_id', $id)
+    //     ->selectRaw('sum(paid) as paid, doctor_id')
+    //     ->first();
+
+       
+
+    //      $data->save();
+        // return redirect()->route('patient-appointments.index')->with('success', trans('Paid payment Created Successfully'));
+        return view('doctor-reports.show', compact('payments')); 
+    }
+    
 
 
     public function paymentstodoctors($id)
     {
         
         $blog = paid_payment::where('doctor_id',$id)->get();
-     foreach($blog as $pay){
-        $pay->status=1;
-        $pay->paid=$pay->payment;
-        $pay->unpaid=0;
-        $pay->save();
-    }
-       
          $data = new Payment;
 
          $accountHeader = AccountHeader::find(1);
@@ -115,7 +153,7 @@ class PaymentController extends Controller
          $data->company_id=session('company_id');
          
          $data->receiver_id=$id;
-         $data->amount=$id;
+        
         
          $data->payment_date=date('Y-m-d');
 
@@ -125,12 +163,53 @@ class PaymentController extends Controller
 
          $totalpayments =  paid_payment::groupBy('doctor_id')
         ->where('doctor_id', $id)
-        ->selectRaw('sum(paid) as paid, doctor_id')
+        ->selectRaw('sum(unpaid) as unpaid, doctor_id')
         ->first();
 
-        $data->amount=$totalpayments->paid;
 
-        //  dd($totalpayments->paid);
+        $data->amount=$totalpayments->unpaid;
+
+
+         $data->save();
+
+         foreach($blog as $pay){
+            $pay->status=1;
+            $pay->paid=$pay->payment;
+            $pay->unpaid=0;
+            $pay->save();
+        }
+
+        return redirect()->back()->with('success', trans('Group Payments Created Successfully'));
+        // return redirect()->route('patient-appointments.index')->with('success', trans('Paid payment Created Successfully'));
+        
+    }
+
+
+    public function singlepayments($id)
+    {
+       
+        $blog = paid_payment::where('id',$id)->first();
+        $blog->status=1;
+        $blog->paid=$blog->payment;
+        $blog->unpaid=0;
+        $blog->save();
+        
+
+         $data = new Payment;
+
+         $accountHeader = AccountHeader::find(1);
+         $data->account_name=$accountHeader->name;
+         $data->account_type=$accountHeader->type;
+         $data->company_id=session('company_id');
+         $data->receiver_id=$blog->doctor_id;
+      
+    //      $data->amount=$id;
+         $data->payment_date=date('Y-m-d');
+         $data->receiver_name=$blog->doctor->name;
+        $data->amount=$blog->paid;
+        // $data->amount=(($blog->doctor->doctor_share /100 ) * $blog->payment);
+
+        // dd( $data);
 
         //  $user = auth()->user();
         //  $data->collected_by=$user->id;
@@ -139,9 +218,15 @@ class PaymentController extends Controller
         //  $data->unpaid=$blog->payment;
 
          $data->save();
-        return redirect()->route('patient-appointments.index')->with('success', trans('Paid payment Created Successfully'));
+
+
+
+         
+
+        return redirect()->back()->with('success', trans('Individual Payment Created Successfully'));
         
     }
+
 
     /**
      * Display the specified resource.
