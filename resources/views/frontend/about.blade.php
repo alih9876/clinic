@@ -80,9 +80,14 @@
 										<img src="{{ asset($contents->images[$i] ?? 'assets/images/placeholder.jpg') }}" alt="" class="img-fluid team-image" />
 									</a>
 								</div>
+								<!-- <div class="column">
+									<h3 class="name-pos"><a href="#url">{{ $contents->teams[$i] ?? '' }}</a></h3>
+									<p>{{ $contents->teamPost[$i] ?? '' }}</p>
+								</div> -->
 								<div class="column">
 									<h3 class="name-pos"><a href="#url">{{ $contents->teams[$i] ?? '' }}</a></h3>
 									<p>{{ $contents->teamPost[$i] ?? '' }}</p>
+									<p>{{ $contents->teamDesc[$i] ?? '' }}</p>
 								</div>
 							</div>
 						</div>

@@ -101,6 +101,8 @@ class FrontEndController extends Controller
         }
         unset($data['image_files']);
 
+        // dd($data);
+
         $frontEnd->update(['content' => json_encode($data)]);
 
         return redirect()->route('front-ends.index')->with('success', trans('Page updated successcully !!'));
@@ -245,6 +247,7 @@ class FrontEndController extends Controller
             'aboutOurTeam' => ['required', 'string' ],
             'teams' => ['required', 'array' ],
             'teamPost' => ['required', 'array'],
+            'teamDesc' => ['required', 'array'],
             'images' => ['required', 'array' ],
             'image_files' => ['nullable', 'array'],
             'image_files.*' => ['image', 'mimes:jpg,jpeg,png']

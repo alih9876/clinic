@@ -138,6 +138,10 @@
                                                 <td>
                                                     <input type="text" class="form-control" name="teamPost[]" value="{{ $contents->teamPost[$i] }}" >
                                                 </td>
+                                                <td>
+                                                    <textarea class="form-control" name="teamDesc[]" value="{{ isset($contents->teamDesc[$i]) ? $contents->teamDesc[$i] : ''}}" >
+                                                        </textarea>
+                                                </td>
                                             </tr>
                                         @endforeach
                                     </tbody>
