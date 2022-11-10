@@ -29,22 +29,22 @@
                     </div>
                 </div>
                 <div id="print-area" style="position: relative;" class="card-body">
-                    <div class="text-center">
+                    <div class="text-center" style="text-align:center;">
                         <p class="text-right">@lang('Appointment ID') #{{ str_pad($patientAppointment->id, 4, '0', STR_PAD_LEFT) }}<br></p>
                         <h4>
                             <img src="{{ asset('assets/images/'.$data->logo) }}" width="150px">
                         </h4>
                         <!-- info row -->
-                        <div class="row invoice-info">
-                            <div class="col-md-12 invoice-col">
-                                <address>
+                        <div class="row invoice-info text-center" style="width: 100%;text-align:center;">
+                            <div class="col-md-12 invoice-col text-center"  style="width: 100%;text-align:center;">
+                                <address style="text-align: center;">
                                     {!! str_replace(["script"], ["noscript"], $company->company_address) !!}
                                     @lang('Email'): {{ $company->company_email }}<br>
                                     @if ($company->company_phone)
                                     @lang('Phone'): {{ $company->company_phone }}
                                     @endif
                                 </address>
-                                <p>Date: {{ $patientAppointment->appointment_date }} {{ date('h:i A', strtotime( $patientAppointment->start_time)) }}</p>
+                                <p style="text-align: center;">Date: {{ $patientAppointment->appointment_date }} {{ date('h:i A', strtotime( $patientAppointment->start_time)) }}</p>
                                 @if(!empty($patientAppointment->followup_date))
                                 @lang('Followup Date'): {{ !empty($patientAppointment->followup_date) ?  date("d-m-Y", strtotime($patientAppointment->followup_date)) : '' }}
                                 @endif
@@ -52,49 +52,52 @@
                         </div>
                         <!-- /.row -->
                     </div>
-
-                    <div class="row">
-                        <div class="col-md-3">
-                            <div class="form-group">
+                    <style type="text/css">
+                        .wd-33{
+                            width: 33.33%;
+                        }
+                    </style>
+                    <div style="display: inline-flex; width: 100%;">
+                        <div class="wd-33"><div class="form-group">
                                 <label for="user_id">@lang('Patient')</label>
                                 <p>{{ isset($patientAppointment->user) ? $patientAppointment->user->name : "" }}</p>
-                            </div>
-                        </div>
-                        <div class="col-md-3">
-                            <div class="form-group">
+                            </div> </div>
+                        <div class="wd-33"> <div class="form-group">
                                 <label for="doctor_id">@lang('Doctor')</label>
                                 <p>{{ isset($patientAppointment->doctor) ? $patientAppointment->doctor->name : '' }}</p>
                             </div>
                         </div>
-                        <div class="col-md-3">
-                            <div class="form-group">
+                        <div class="wd-33"> <div class="form-group">
                                 <label for="Phone">@lang('Phone')</label>
                                 <p>{{ isset($patientAppointment->user) ? $patientAppointment->user->phone : '' }}</p>
-                            </div>
-                        </div>
-                        <div class="col-md-3">
+                            </div> </div>
+                        <div class="wd-33"> 
                             <div class="form-group">
                                 <label for="doctor_id">@lang('Gender')</label>
                                 <p>{{ $patientAppointment->user->gender }}</p>
                             </div>
+                        </div>
+                        
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-3">
+                            
+                        </div>
+                        <div class="col-md-3">
+                            
+                        </div>
+                        <div class="col-md-3">
+                            
+                        </div>
+                        <div class="col-md-3">
+                            
                         </div>
                     </div>
 
 
                     <div class="row">
 
-                        <div class="col-md-4">
-                            <div class="form-group">
-                                <label for="status">@lang('Status')</label>
-                                <p>
-                                    @if($patientAppointment->status == 1)
-                                    <span class="badge badge-pill badge-success">@lang('Paid')</span>
-                                    @else
-                                    <span class="badge badge-pill badge-danger">@lang('Unpaid')</span>
-                                    @endif
-                                </p>
-                            </div>
-                        </div>
 
                         @if(!empty($patientAppointment->user->address))
                         <div class="col-md-4">
@@ -127,15 +130,15 @@
 
                     <div class="row" style="height: 20px; border-style:double"></div>
 
-                    <div class="col-md-12 " style="margin-bottom: 10rem;">
+                    <div class="col-md-12 " style="margin-bottom: 50rem;">
                         <div class="form-group">
-                            <label for="problem">@lang('Treatment')</label>                  
+                            <label for="problem" style="font-size: 16px">@lang('Treatment')</label>                  
                         </div>
                     </div>
 
-                    <div class="col-md-12" style="margin-bottom: 13rem;">
+                    <div class="col-md-12" style="position: absolute; bottom: 200px;">
                         <div class="form-group">
-                            <label for="problem">@lang('Remarks')</label>                  
+                            <label for="problem" style="font-size: 16px">@lang('Remarks')</label>                  
                         </div>
                     </div>
 
