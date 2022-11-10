@@ -216,7 +216,7 @@
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="far fa-calendar-check"></i></span>
                                     </div>
-                                    <input type="text" name="followup_date" id="followup_date" class="form-control followup_pickr @error('followup_date') is-invalid @enderror" placeholder="@lang('Appointment Date')" value="">
+                                    <input type="text" name="followup_date" id="followup_date" class="form-control followup_pickr @error('followup_date') is-invalid @enderror" placeholder="@lang('Followup Date')" value="">
                                     @error('followup_date')
                                         <div class="invalid-feedback">
                                             {{ $message }}
