@@ -41,6 +41,19 @@ class DoctorReportController extends Controller
         ->whereBetween('created_at', [$date_from, $date_to])
         ->where('doctor_id', $doctor)
         ->selectRaw('sum(payment) as sum, doctor_id')
+
+        ->where([
+            ['doctor_id', '=', $doctor],
+            ['status', '=', 0]
+        ])
+       
+        ->selectRaw('sum(payment) as unpaid, doctor_id')
+        // ->where([
+        //     ['doctor_id', '=', $doctor],
+        //     ['status', '=', 1]
+        // ])
+       
+        // ->selectRaw('sum(payment) as paid, doctor_id')
         ->selectRaw('COUNT(doctor_id) as total')
         ->get();
         }
@@ -48,11 +61,24 @@ class DoctorReportController extends Controller
         $docs =  paid_payment::groupBy('doctor_id')
         ->whereBetween('created_at', [$date_from, $date_to])
         ->selectRaw('sum(payment) as sum, doctor_id')
+        // ->where('status', 1)
+        // ->selectRaw('sum(payment) as paid, doctor_id')
         ->selectRaw('COUNT(doctor_id) as total')
         ->get();
+        
+        $unpaid =  paid_payment::groupBy('doctor_id')
+        ->whereBetween('created_at', [$date_from, $date_to])
+        ->where('status', 0)
+        ->selectRaw('sum(payment) as unpaid, doctor_id')
+        ->get();
+        $paid =  paid_payment::groupBy('doctor_id')
+        ->whereBetween('created_at', [$date_from, $date_to])
+        ->where('status', 1)
+        ->selectRaw('sum(payment) as paid, doctor_id')
+        ->get();
     }
-
-        // dd($docs);
+    
+   
         return view('doctor-reports.index', compact('docs','currency','doctors') );
    }
 

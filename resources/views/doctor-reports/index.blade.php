@@ -126,8 +126,8 @@
                                 <th>@lang('Doctor name')</th>
                                 <th>@lang('Appointments')</th>
                                 <th>@lang('Payments')</th>
-                               
-                               
+                                <th>@lang('Paid')</th>
+                                <th>@lang('Unpaid')</th>
                                 <th>@lang('Doctor Share')</th>
                                 <th>@lang('Share Percentage')</th>
                                 
@@ -141,7 +141,12 @@
                                     <td>{{ $item->doctor->name }}</td>
                                     <td>{{ $item->total }}</td>
                                     <td>{{$currency->symbol. ' '}}{{ $item->sum }}</td>
-                                   
+                                    {{-- @foreach ($paid as $paidd)
+                                    <td>{{ $paidd->paid }}</td>
+                                    @endforeach
+                                    @foreach ($unpaid as $unpaidd)
+                                    <td>{{ $unpaidd->unpaid }}</td>
+                                    @endforeach --}}
                                           <td> {{$currency->symbol. ' '}}{{ (($item->doctor->doctor_share /100 ) * $item->sum); }}</td>
                                           <td>{{ $item->doctor->doctor_share }}%</td>
                                    
