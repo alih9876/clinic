@@ -184,6 +184,7 @@ class PatientAppointmentController extends Controller
     {
         $item=  DoctorDetail::all();
         $doctors = User::role('Doctor')->where('status', '1')->get(['id', 'name']);
+    
         $patients = User::role('Patient')->where('status', '1')->get(['id', 'name']);
         return view('patient-appointment.create', compact('doctors', 'patients','item'));
     }

@@ -38,7 +38,7 @@
                                 <label for="user_id">@lang('Select Patient') <b class="ambitious-crimson">*</b></label>
                                 <select name="user_id" id="user_id" class="form-control custom-width-100 select2 @error('user_id') is-invalid @enderror" required>
                                     <option value="">--@lang('Select')--</option>
-                                    @foreach($patients as $patient) {
+                                    @foreach($patients as $patient)
                                         <option value="{{ $patient->id }}" @if($patient->id == old('user_id')) selected @endif>{{ $patient->id.'. '.$patient->name }}</option>
                                     @endforeach
                                 </select>
@@ -51,14 +51,14 @@
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label for="insurance_id">@lang('Select Insurance')</label>
-                                <select name="insurance_id" id="insurance_id" class="form-control custom-width-100 select2 @error('insurance_id') is-invalid @enderror">
+                                <label for="doctor_id">@lang('Select Doctor')</label>
+                                <select name="doctor_id" id="doctor_id" class="form-control custom-width-100 select2 @error('doctor_id') is-invalid @enderror">
                                     <option value="">--@lang('Select')--</option>
-                                    @foreach($insurances as $insurance) {
-                                        <option value="{{ $insurance->id }}" @if($insurance->id == old('insurance_id')) selected @endif>{{ $insurance->id.'. '.$insurance->name }}</option>
+                                    @foreach($doctors as $doctor)
+                                        <option value="{{ $doctor->id }}" @if($doctor->id == old('doctor_id')) selected @endif>{{ $doctor->id.'. '.$doctor->name }}</option>
                                     @endforeach
                                 </select>
-                                @error('insurance_id')
+                                @error('doctor_id')
                                     <div class="invalid-feedback">
                                         {{ $message }}
                                     </div>
@@ -91,7 +91,7 @@
                                             <th scope="col" class="custom-white-space">@lang('Add / Remove')</th>
                                         </tr>
                                     </thead>
-                                    <tbody>
+                                    {{-- <tbody>
                                         @if (old('account_name'))
                                             @foreach (old('account_name') as $key => $value)
                                                 <tr>
@@ -122,19 +122,22 @@
                                                 </tr>
                                             @endforeach
                                         @endif
-                                    </tbody>
+                                    </tbody> --}}
                                     <tbody id="invoice">
                                         <tr>
                                             <td>
-                                                <select name="account_name[]" class="form-control select2" required>
-                                                    <option value="">--@lang('Select')--</option>
-                                                    @foreach ($accountHeaders as $accountHeader)
-                                                        <option value="{{ $accountHeader->name }}">{{ $accountHeader->name }}</option>
-                                                    @endforeach
+                                                <select  id="district_responsible_employee_id_{{$key}}" name="account_name[]" class="form-control account_name" required>
+                                                    <option value="">Select</option>
+                                                    <option value="0">Procedures</option>
+                                                    <option value="1">Inventories</option>
                                                 </select>
                                             </td>
                                             <td>
-                                                <textarea name="description[]" class="form-control" rows="1" placeholder="@lang('Description')"></textarea>
+                                                <select name="mutiple_ids[]" class="form-control multiple_ids" required>
+                                                    <option value="">Select</option>
+                                                    {{-- <option value="0">Procedures</option>
+                                                    <option value="1">Inventories</option> --}}
+                                                </select>
                                             </td>
                                             <td>
                                                 <input type="number" step=".01" name="quantity[]" class="form-control quantity" value="" placeholder="@lang('Quantity')" required>

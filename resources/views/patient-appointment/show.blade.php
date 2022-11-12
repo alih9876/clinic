@@ -176,7 +176,11 @@
                     <div class="col-md-4">
                         <div class="form-group">
                             <label for="doctor_id">@lang('Doctor')</label>
+                            @if($patientAppointment->doctor !=null)
                             <p>{{ $patientAppointment->doctor->name }}</p>
+                            @else
+                            <p>{{""}}</p>
+                            @endif
                         </div>
                     </div>
                     <div class="col-md-4">

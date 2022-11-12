@@ -10,6 +10,27 @@ $(document).ready(function () {
         $('#invoice').append(invoice);
     });
 
+    $(document).on('change', '.account_name', function () {
+       let id= $(this).parent().parent().find('.account_name').val(); 
+       $.ajax({
+        type: "POST",
+        dataType:'JSON',
+        headers: {
+               'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+           },
+        url: '/get-data',
+        data:{id:id},
+       
+        success: function (response) {
+            alert(response.html);
+            $(this).parent().parent().parent().find('.multiple_ids').html(response.html);
+            // $('#zone_id').html(response.html);
+           //  $('#na_id').html(response.html2);
+        }  
+    });  
+    });
+
+
     $(document).on('click', '.m-remove', function () {
         $(this).parent().parent().remove();
     });

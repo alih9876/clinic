@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\AccountHeader;
 use App\Models\Company;
 use App\Models\Insurance;
+use App\Models\Procedure;
+use App\Models\HospitalInventory;
 use App\Models\Invoice;
 use App\Models\InvoiceItem;
 use App\Models\User;
@@ -15,6 +17,38 @@ use Session;
 
 class InvoiceController extends Controller
 {
+
+    public function getData(Request $request){
+        $id=$request->id;
+        if($id == '0'){
+            $html='<option value="">'.__("Select").'</option>';
+            $procedure = Procedure::all();
+            foreach( $procedure as $p){
+            $html.='<option value="'.$p->id.'">'.$p->name.'</option>';
+            }
+            $output = array(
+                'html' =>  $html,
+            );
+            return response()->json($output);
+          
+        }
+        else{
+            $html='<option value="">'.__("Select").'</option>';
+            $inventory = HospitalInventory::all();
+            foreach( $inventory as $i){
+                $html.='<option value="'.$i->id.'">'.$i->name.'</option>';
+                }
+                $output = array(
+                    'html' =>  $html,
+                );
+                return response()->json($output);
+            // dd($html);
+            // exit;
+        }
+
+        // dd($id);
+        // exit;
+    }
     /**
      * Display a listing of the resource.
      *
@@ -61,8 +95,11 @@ class InvoiceController extends Controller
     {
         $accountHeaders = AccountHeader::where('type', 'Debit')->where('status', '1')->get();
         $insurances = Insurance::where('status', '1')->get();
+        $doctors = User::role('Doctor')->where('status', '1')->get(['id', 'name']);
+        // dd( $doctors);
+        // exit;
         $patients = User::role('Patient')->where('company_id', session('company_id'))->get(['id', 'name']);
-        return view('invoices.create', compact('accountHeaders', 'insurances', 'patients'));
+        return view('invoices.create', compact('accountHeaders', 'insurances', 'patients','doctors'));
     }
 
     /**
