@@ -21,7 +21,7 @@ class CreateProceduresTable extends Migration
             $table->foreign('uom_id')->references('id')->on('uoms')->onDelete('cascade');
             
             $table->biginteger('category_id')->unsigned();
-            $table->foreign('category_id')->references('id')->on('procedure_categorys')->onDelete('cascade');
+            $table->foreign('category_id')->references('id')->on('procedure_categories')->onDelete('cascade');
             $table->timestamps();
         });
     }

@@ -62,7 +62,7 @@
                                 </div>
                             </div>
                         </div>
-
+                      
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
@@ -81,6 +81,20 @@
                                 </div>
                             </div>
                         </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                        <label for="price">Unit of Measurement:</label>
+                        @if($data->uom != null)
+                        <h4>{{$data->uom->name}}</h4>
+                        @else
+                        <h4>{{"Not Set"}}</h4>
+                        @endif
+                        </div>
+                    </div>
+                </div>
+
 
                         <div class="row">
                             <div class="col-md-12">

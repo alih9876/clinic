@@ -15,6 +15,7 @@ class HospitalInventory extends Model
         'category_id',
         'type',
         'cost',
+        'uom_id',
         'price'
     ];
 
@@ -28,6 +29,10 @@ class HospitalInventory extends Model
         return $this->hasMany(Stock::class);
     }
 
+    public function uom()
+    {
+        return $this->belongsTo(Uom::class);
+    }
 
     public function category()
     {

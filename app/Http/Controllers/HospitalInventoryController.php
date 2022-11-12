@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 use App\Models\HospitalInventory;
 use App\Models\InventoryCategory;
+use App\Models\Uom;
 
 
 use Illuminate\Http\Request;
@@ -46,8 +47,9 @@ class HospitalInventoryController extends Controller
     public function create()
     {
         $data = InventoryCategory::all();
+        $Uom = Uom::all();
 
-        return view('hospital-inventory.create', ['data'=>$data]);
+        return view('hospital-inventory.create', ['data'=>$data,'Uom' => $Uom]);
     }
 
     /**
@@ -67,6 +69,7 @@ class HospitalInventoryController extends Controller
         $data['cost'] = 0;
         $data['price'] = 0;
         $data['type'] = $request->in_type;
+        $data['uom_id'] = $request->uom_id;
         // dd($data);
         // exit;
         HospitalInventory::create($data);
@@ -94,9 +97,10 @@ class HospitalInventoryController extends Controller
     public function edit(HospitalInventory $hospitalInventory)
     {
         $data = InventoryCategory::all();
+        $Uom = Uom::all();
        
 
-        return view('hospital-inventory.edit',compact('hospitalInventory','data'));
+        return view('hospital-inventory.edit',compact('hospitalInventory','data','Uom'));
     }
 
     /**
@@ -115,6 +119,7 @@ class HospitalInventoryController extends Controller
         $data['cost'] = 0;
         $data['price'] = 0;
         $data['type'] = $request->in_type;
+        $data['uom_id'] = $request->uom_id;
         // dd( $data);
         // exit;
         $hospitalInventory->update($data);

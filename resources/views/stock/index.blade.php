@@ -23,7 +23,7 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header">
-                    <h3>Stock List</h3>
+                    <h3>Stock List/{{$data->name}}</h3>
                 </div>
                 <div class="card-body">
                     <table class="table table-striped" id="laravel_datatable">
@@ -35,7 +35,7 @@
                                 <th>Price</th>
                                 <th>Cost</th>
                                 <th>Sale Price</th>
-                                <th>Inventory</th>
+                                {{-- <th>Inventory</th> --}}
                                 <th>Date</th>
                                 {{-- <th>@lang('location')</th> --}}
                                 {{-- <th>@lang('assignto')</th> --}}
@@ -54,9 +54,9 @@
                                     <td>{{ $stock->price }}</td>
                                     <td>{{ $stock->cost }}</td>
                                     <td>{{ $stock->sale_price }}</td>
-                                    @if ( $stock->inventory != null)
+                                    {{-- @if ( $stock->inventory != null)
                                     <td>{{ $stock->inventory->name }}</td>
-                                    @endif
+                                    @endif --}}
                                     <td>{{ $stock->date }}</td>
                                    
                                     <td>

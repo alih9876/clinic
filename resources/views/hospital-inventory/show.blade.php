@@ -64,6 +64,18 @@
                     <div class="form-group">
                         <div class="row">
                             <div class="col-md-12 description_padding_left">
+                                <label for="description" class="col-md-12 col-form-label">Unit Of Measurement</label>
+                                <div class="col-md-12">
+                                    {!! $hospitalInventory->uom->name !!}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-12 description_padding_left">
                                 <label for="description" class="col-md-12 col-form-label">@lang('Category')</label>
                                 <div class="col-md-12">
                                     {!! $hospitalInventory->category->name !!}

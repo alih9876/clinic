@@ -17,16 +17,18 @@ class StocksController extends Controller
 
     public function index($inventory_id)
     {
-       $stocks = Stock::paginate(10);
+    //    $stocks = Stock::paginate(10);
+       $stocks = Stock::where('inventory_id',$inventory_id)->get();
+       $data = HospitalInventory::where('id',$inventory_id)->first();
        
-       
-       return view('stock.index',compact('stocks','inventory_id'));
+       return view('stock.index',compact('stocks','inventory_id','data'));
    }
 
    public function create($inventory_id)
    {
-       $data = HospitalInventory::where('id',$inventory_id)->get();
-
+      
+    //    $data = HospitalInventory::where('id',$inventory_id)->get();
+       $data = HospitalInventory::where('id',$inventory_id)->first();
        return view('stock.create', ['data'=>$data,'inventory_id' => $inventory_id]);
    }
 
@@ -64,7 +66,8 @@ class StocksController extends Controller
    {
     // dd($inventory_id);
     // exit;
-       $data = HospitalInventory::where('id',$inventory_id)->get();
+    //    $data = HospitalInventory::where('id',$inventory_id)->get();
+       $data = HospitalInventory::where('id',$inventory_id)->first();
     //    $stock= Stock::where('id',$id)->get();
        $stock= Stock::where('id',$id)->first();
        return view('stock.edit',compact('stock','data','id','inventory_id'));

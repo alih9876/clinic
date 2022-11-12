@@ -13,7 +13,7 @@
                     <button type="button" class="btn btn-default" data-dismiss="modal">@lang('Close')</button>
                     <form class="btn-ok" action="" method="post">
                         @csrf
-                        {{-- @method('post') --}}
+                        @method('DELETE')
                         <button type="submit" class="btn btn-danger">@lang('Delete')</button>
                     </form>
                 </div>

@@ -17,4 +17,10 @@ class Uom extends Model
     public function procedures(){
         return $this->hasMany(Procedure::class);
     }
+
+    public function inventories()
+     {
+         return $this->hasMany(HospitalInventory::class);
+     }
+
 }

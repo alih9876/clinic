@@ -33,6 +33,7 @@
                                 <th>@lang('ID')</th>
                                 <th>@lang('Name')</th>
                                 <th>Type</th>
+                                <th>Unit Of Measurement</th>
                                 <th>@lang('Quantity')</th>
                                 <th>@lang('Category')</th>
                                 {{-- <th>@lang('location')</th> --}}
@@ -50,6 +51,11 @@
                                     <td>{{ $Inventory->id }}</td>
                                     <td>{{ $Inventory->name }}</td>
                                     <td>{{ $Inventory->type }}</td>
+                                    @if ( $Inventory->uom != null)
+                                    <td>{{ $Inventory->uom->name }}</td>
+                                    @else
+                                    <td>{{""}}</td>
+                                    @endif
                                     <td><a href="{{ route('stock.index',$Inventory->id)}}"><?php echo ucwords($Inventory->quantity) ; ?></a></td>
                                     <td>{{ $Inventory->category->name }}</td>
                                     <td>
