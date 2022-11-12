@@ -142,10 +142,10 @@
                                     <td>{{ $item->total }}</td>
                                     <td>{{$currency->symbol. ' '}}{{ $item->sum }}</td>
                                    
-                                    <td>{{ $item->paid }}</td>
+                                    <td>{{$currency->symbol. ' '}}{{ $item->paid }}</td>
                                    
                                    
-                                    <td>{{ $item->unpaid }}</td>
+                                    <td>{{$currency->symbol. ' '}}{{ (($item->doctor->doctor_share /100 ) * $item->unpaid); }}</td>
                                    
                                           <td> {{$currency->symbol. ' '}}{{ (($item->doctor->doctor_share /100 ) * $item->sum); }}</td>
                                           <td>{{ $item->doctor->doctor_share }}%</td>

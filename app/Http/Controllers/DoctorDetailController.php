@@ -179,7 +179,7 @@ class DoctorDetailController extends Controller
     {
         $this->validation($request, $doctorDetail->user_id);
 
-        $userData = $request->only(['name', 'email', 'phone', 'address', 'gender', 'blood_group', 'status']);
+        $userData = $request->only(['name', 'email', 'phone', 'address', 'gender', 'blood_group', 'status','doctor_share']);
 
         if ($request->password)
             $userData['password'] = bcrypt($request->password);

@@ -166,16 +166,26 @@ class PaymentController extends Controller
         ->selectRaw('sum(unpaid) as unpaid, doctor_id')
         ->first();
 
+        $actualpayment = $totalpayments->unpaid;
 
-        $data->amount=$totalpayments->unpaid;
+        $share = paid_payment::where('doctor_id',$id)->first();
+        $d_share = (($share->doctor->doctor_share /100 ) * $actualpayment); 
+// dd($d_share);
+// exit;
+        $data->amount=$d_share;
 
 
          $data->save();
 
          foreach($blog as $pay){
             $pay->status=1;
-            $pay->paid=$pay->payment;
+            $pay_share = (($share->doctor->doctor_share /100 ) * $pay->payment); 
+
+            $pay->paid=$pay_share;
             $pay->unpaid=0;
+
+            // dd($pay);
+            // exit;
             $pay->save();
         }
 
@@ -190,7 +200,9 @@ class PaymentController extends Controller
        
         $blog = paid_payment::where('id',$id)->first();
         $blog->status=1;
-        $blog->paid=$blog->payment;
+// dd($blog);
+        $pay_share = (($blog->doctor->doctor_share /100 ) * $blog->payment);
+        $blog->paid=$pay_share;
         $blog->unpaid=0;
         $blog->save();
         

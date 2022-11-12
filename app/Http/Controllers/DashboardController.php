@@ -32,7 +32,33 @@ class DashboardController extends Controller
         if (auth()->user()->hasRole('Super Admin'))
             return $this->adminDashboard();
         else
-            return view('dashboards.common-dashboard');
+
+        $events = array();
+        $appointments=  PatientAppointment::all(); 
+        foreach ($appointments as $key => $appointment) {
+            $eventsCount = 0;
+                $datta[] = $appointment->appointment_date ;
+            
+                     foreach ($datta as $key => $appoint) {
+                       if($appoint==$appointment->appointment_date){
+                        $eventsCount++;
+                }
+                     }
+              
+                 $data[] = [
+                    
+                'id' =>$appointment->id,
+               
+                'title' => isset( $appointment->patient->name),
+                'start' => $appointment->appointment_date.' '.$appointment->start_time,
+                'end' => $appointment->appointment_date.' '.$appointment->end_time,
+                'textColor' =>'#CBD5D4',
+                ];
+           
+         }
+
+
+            return view('dashboards.common-dashboard',compact('data'));
     }
 
     /**

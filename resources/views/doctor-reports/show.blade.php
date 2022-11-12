@@ -56,9 +56,9 @@
                                 <th>@lang('Doctor name')</th>
                                 <th>@lang('Appointments')</th>
                                 <th>@lang('Payments')</th>
-                                <th>@lang('paid')</th>
+                                {{-- <th>@lang('paid')</th> --}}
                                 {{-- <th>@lang('Paid')</th> --}}
-                                <th>@lang('Unpaid')</th>
+                                {{-- <th>@lang('Unpaid')</th> --}}
                                 <th>@lang('Doctor Share')</th>
                                 <th>@lang('Share Percentage')</th>
                                 <th>@lang('Status')</th>
@@ -74,9 +74,9 @@
                                     <td>{{ $item->appointment_id }}</td>
                                     <td>{{ $item->payment }}</td>
                                     {{-- @if ($item->status == '1') --}}
-                                    <td>{{ $item->paid }}</td>
+                                    {{-- <td>{{ $item->paid }}</td> --}}
                                     {{-- @endif --}}
-                                    <td>{{ $item->unpaid }}</td>
+                                    {{-- <td>{{ $item->unpaid }}</td> --}}
                                     <td>{{ (($item->doctor->doctor_share /100 ) * $item->payment); }}</td>
                                     <td>{{ $item->doctor->doctor_share }}%</td>
                                     @if ($item->status == '1')

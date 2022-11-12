@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use App\Http\Controller\HospitalInventoryController;
 use App\Http\Controller\PaidPaymentController;
+use App\Http\Controller\UomController;
 
 
 use App\Http\Controller\PatientAppointmentController;
@@ -44,6 +45,36 @@ Route::get('/', function () {
 
     return view('frontend.index', ['contents' => json_decode(FrontEnd::find(1)->content)]);
 });
+
+Route::get('uom-index', [App\Http\Controllers\UomController::class, 'index'])->name('uom-index');
+Route::get('uom-create', [App\Http\Controllers\UomController::class, 'create'])->name('uom-create');
+Route::post('uom-store', [App\Http\Controllers\UomController::class, 'store'])->name('uom-store');
+Route::get('uom-edit/{id}', [App\Http\Controllers\UomController::class, 'edit'])->name('uom-edit');
+Route::post('uom-update/{id}', [App\Http\Controllers\UomController::class, 'update'])->name('uom-updatee');
+Route::post('uom-delete/{id}', [App\Http\Controllers\UomController::class, 'delete'])->name('uom-delete');
+
+
+// category  procedurecategory
+Route::get('procedurecategory-index', [App\Http\Controllers\ProcedureCategoryController::class, 'index'])->name('procedurecategory-index');
+Route::get('procedurecategory-create', [App\Http\Controllers\ProcedureCategoryController::class, 'create'])->name('procedurecategory-create');
+Route::post('procedurecategory-store', [App\Http\Controllers\ProcedureCategoryController::class, 'store'])->name('procedurecategory-store');
+Route::get('procedurecategory-edit/{id}', [App\Http\Controllers\ProcedureCategoryController::class, 'edit'])->name('procedurecategory-edit');
+Route::post('procedurecategory-update/{id}', [App\Http\Controllers\ProcedureCategoryController::class, 'update'])->name('procedurecategory-updatee');
+Route::post('procedurecategory-delete/{id}', [App\Http\Controllers\ProcedureCategoryController::class, 'delete'])->name('procedurecategory-delete');
+
+
+
+// procedure 
+
+
+Route::get('procedure-index', [App\Http\Controllers\ProcedureController::class, 'index'])->name('procedure-index');
+Route::get('procedure-create', [App\Http\Controllers\ProcedureController::class, 'create'])->name('procedure-create');
+Route::post('procedure-store', [App\Http\Controllers\ProcedureController::class, 'store'])->name('procedure-store');
+Route::get('procedure-edit/{id}', [App\Http\Controllers\ProcedureController::class, 'edit'])->name('procedure-edit');
+Route::post('procedure-update/{id}', [App\Http\Controllers\ProcedureController::class, 'update'])->name('procedure-updatee');
+Route::post('procedure-delete/{id}', [App\Http\Controllers\ProcedureController::class, 'delete'])->name('procedure-delete');
+
+
 
 Route::get('/about', function () {
     return view('frontend.about', ['contents' => json_decode(FrontEnd::find(2)->content)]);

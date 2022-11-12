@@ -45,6 +45,8 @@
                         </thead>
                         <tbody>
                             @foreach ($inventoryallotments as $Inventory)
+                            @if($Inventory->inventory != null)
+                            @if($Inventory->doctor != null)
                                 <tr>
                                     <td>{{ $Inventory->id }}</td>
                                     <td>{{ $Inventory->inventory->name}}</td>
@@ -63,6 +65,8 @@
                                        @endcan
                                     </td>
                                 </tr>
+                                @endif
+                                @endif
                             @endforeach
                         </tbody>
                     </table>

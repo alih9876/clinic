@@ -44,10 +44,12 @@
                         </thead>
                         <tbody>
                             @foreach ($hospitalInventorys as $Inventory)
+                            @if($Inventory->category != null)
                                 <tr>
                                     <td>{{ $Inventory->id }}</td>
                                     <td>{{ $Inventory->name }}</td>
                                     <td>{{ $Inventory->quantity }}</td>
+
                                     <td>{{ $Inventory->category->name }}</td>
                                     <td>
                                         <a href="{{ route('hospital-inventory.show', $Inventory) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp;
@@ -59,6 +61,7 @@
                                        @endcan
                                     </td>
                                 </tr>
+                                @endif
                             @endforeach
                         </tbody>
                     </table>

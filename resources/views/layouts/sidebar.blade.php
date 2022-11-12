@@ -14,7 +14,7 @@ $roleName = Auth::user()->getRoleNames();
         <?php
             if(Auth::user()->photo == NULL)
             {
-                $photo = "assets/images/profile/male.png";
+                $photo = "male.png";
             } else {
                 $photo = Auth::user()->photo;
             }
@@ -74,6 +74,9 @@ $roleName = Auth::user()->getRoleNames();
 
 
 
+
+
+
              
                 <li class="nav-item has-treeview @if($c == 'hospital-inventory' || $c == 'inventory-categories' || $c == 'inventory-allotment') menu-open @endif">
                     <a href="javascript:void(0)" class="nav-link @if($c == 'hospital-inventory' || $c == 'inventory-categories' || $c == 'inventory-allotment') active @endif">
@@ -105,6 +108,51 @@ $roleName = Auth::user()->getRoleNames();
                 </li>
                     </ul>
                 </li>
+
+                <li class="nav-item">
+                    <a href="{{ route('uom-index') }}" class="nav-link @if($c == 'uom-index') active @endif">
+                        <i class="nav-icon fas fa-user-md"></i>
+                        <p>@lang('UOM')</p>
+                    </a>
+                </li>
+
+
+
+
+{{-- uommmmmmmmmmm --}}
+
+<li class="nav-item has-treeview @if($c == 'procedure-index' || $c == 'procedurecategory-index') menu-open @endif">
+    <a href="javascript:void(0)" class="nav-link @if($c == 'procedure-index' || $c == 'procedurecategory-index' || $c == 'inventory-allotment') active @endif">
+        <i class="nav-icon fas fa-flask"></i>
+        <p>
+            @lang('Procedure')
+            <i class="right fas fa-angle-left"></i>
+        </p>
+    </a>
+    <ul class="nav nav-treeview">
+        <li class="nav-item">
+            <a href="{{ route('procedure-index') }}" class="nav-link @if($c == 'procedure-index') active @endif">
+                <i class="nav-icon fas fa-calendar-alt"></i>
+                <p>@lang('Procedure List')</p>
+            </a>
+        </li>
+   
+
+        <li class="nav-item">
+            <a href="{{ route('procedurecategory-index') }}" class="nav-link @if($c == 'procedurecategory-index') active @endif">
+                <i class="nav-icon fas fa-calendar-alt"></i>
+                <p>@lang('Procedure Category')</p>
+            </a>
+        </li>
+
+     
+
+    </ul>
+</li>
+
+
+
+
                 @canany(['hospital-department-read', 'hospital-department-create', 'hospital-department-update', 'hospital-department-delete'])
                 <li class="nav-item">
                     <a href="{{ route('hospital-departments.index') }}" class="nav-link @if($c == 'hospital-departments') active @endif">
