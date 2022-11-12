@@ -38,50 +38,13 @@
 		<div class="content-4-main py-5">
 			<div class="container py-lg-5">
 				<div class="content-info-in row">
-					<div class="content-right col-lg-6 pl-lg-4">
-						<div class="row content4-right-grids mb-lg-5 mb-4">
-							<div class="col-md-2 content4-right-icon">
-								<div class="content4-icon">
-									<span class="fab fa-linode"></span>
-								</div>
-							</div>
-							<div class="col-md-10 content4-right-info">
-								<h6><a href="#">@lang('Annual Check-ups')</a></h6>
-								<p>{{ $contents->aboutAnnualCheck ?? '' }}</p>
-							</div>
-						</div>
-						<div class="row content4-right-grids mb-lg-5 mb-4">
-							<div class="col-md-2 content4-right-icon">
-								<div class="content4-icon">
-									<span class="fas fa-heartbeat"></span>
-								</div>
-							</div>
-							<div class="col-md-10 content4-right-info">
-								<h6><a href="#">
-                                    @lang('Work with Hearts')</a></h6>
-								<p>{{ $contents->aboutWorkHeart ?? '' }}</p>
-							</div>
-						</div>
-						<div class="row content4-right-grids mb-lg-5 mb-4">
-							<div class="col-md-2 content4-right-icon">
-								<div class="content4-icon">
-									<span class="fas fa-handshake-o"></span>
-								</div>
-							</div>
-							<div class="col-md-10 content4-right-info">
-								<h6><a href="#">
-                                    @lang('Help at Hand')</a></h6>
-								<p>{{ $contents->aboutHelpHand ?? '' }}</p>
-							</div>
-						</div>
-					</div>
-					<div class="content-left col-lg-6 pl-lg-4">
-						<h6 class="sub-title">
+					<div class="content-left col-lg-12 pl-lg-12">
+						<h6 class="sub-title" style="color: black;">
 							@lang('Who we are')</h6>
 						<h3 class="hny-title">
 							@lang('Why Choose Us')</h3>
 						<p>{{ $contents->aboutWhyChooseUs ?? '' }}</p>
-						<img src="assets/images/ab2.jpg" class="img-fluid mt-3" alt="">
+						<!-- <img src="assets/images/ab2.jpg" class="img-fluid mt-3" alt=""> -->
 					</div>
 				</div>
 			</div>
@@ -93,11 +56,11 @@
 		<div class="team py-5">
 			<div class="container py-lg-5">
 				<div class="row team-row">
-					<div class="col-lg-3 col-md-6 team-left">
+					<div class="col-lg-12 col-md-12 team-left">
 						<div class="title-content text-left">
-							<h6 class="sub-title">@lang('Expert Doctors')</h6>
+							<h6 class="sub-title" style="color: black;">@lang('Expert Doctors')</h6>
 							<h3 class="hny-title">@lang('Our Team')</h3>
-							<p>{{ $contents->aboutOurTeam ?? '' }}</p>
+							<p style="color: black;">{{ $contents->aboutOurTeam ?? '' }}</p>
 						</div>
 					</div>
 					<!-- end team member -->
@@ -110,16 +73,21 @@
 							if (empty($contents->teams[$i]) || empty($contents->teamPost[$i]))
 								continue;
 						@endphp
-						<div class="col-lg-3 col-md-6 team-wrap">
+						<div class="col-lg-6 col-md-6 team-wrap">
 							<div class="team-info text-left">
 								<div class="column position-relative">
 									<a href="#url">
 										<img src="{{ asset($contents->images[$i] ?? 'assets/images/placeholder.jpg') }}" alt="" class="img-fluid team-image" />
 									</a>
 								</div>
+								<!-- <div class="column">
+									<h3 class="name-pos"><a href="#url">{{ $contents->teams[$i] ?? '' }}</a></h3>
+									<p>{{ $contents->teamPost[$i] ?? '' }}</p>
+								</div> -->
 								<div class="column">
 									<h3 class="name-pos"><a href="#url">{{ $contents->teams[$i] ?? '' }}</a></h3>
 									<p>{{ $contents->teamPost[$i] ?? '' }}</p>
+									<p>{{ $contents->teamDesc[$i] ?? '' }}</p>
 								</div>
 							</div>
 						</div>
@@ -130,10 +98,10 @@
 	</section>
 	<!--//team-sec-->
 	<!-- grids -->
-	<section class="grids-1 py-5">
+	<section class="grids-1 py-5" style="">
 		<div class="grids py-lg-5">
 			<div class="container">
-				<h6 class="sub-title">@lang('We care your smile')</h6>
+				<h6 class="sub-title" style="color: black;">@lang('We care your smile')</h6>
 				<h3 class="hny-title">@lang('Featured Services')
 				</h3>
 				<div class="row text-center mt-lg-5 mt-4">

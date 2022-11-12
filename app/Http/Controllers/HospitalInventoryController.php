@@ -60,8 +60,15 @@ class HospitalInventoryController extends Controller
     {
         // $this->validation($request);
 
-        $data = $request->only(['name', 'quantity', 'category_id']);
+        $data = $request->only(['name','category_id']);
+    
         $data['company_id'] = session('company_id');
+        $data['quantity'] = 0;
+        $data['cost'] = 0;
+        $data['price'] = 0;
+        $data['type'] = $request->in_type;
+        // dd($data);
+        // exit;
         HospitalInventory::create($data);
 
         return redirect()->route('hospital-inventory.index')->with('success', trans('inventory Created Successfully'));
@@ -103,7 +110,13 @@ class HospitalInventoryController extends Controller
     {
         $this->validation($request, $hospitalInventory->id);
         // $data = $request->all();
-        $data = $request->only(['name', 'quantity', 'category_id']);
+        $data = $request->only(['name', 'category_id']);
+        // $data['quantity'] = 0;
+        $data['cost'] = 0;
+        $data['price'] = 0;
+        $data['type'] = $request->in_type;
+        // dd( $data);
+        // exit;
         $hospitalInventory->update($data);
         return redirect()->route('hospital-inventory.index')->with('success', trans('Inventory Updated Successfully'));
     }

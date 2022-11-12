@@ -67,7 +67,7 @@
 		</div>
 	</div>
 	<!-- // services block2 -->
-	<section class="features-4">
+	<section class="features-4" style="display: none">
 		<div class="features4-block py-5">
 			<div class="container py-lg-5">
 				<div class="title-content text-left mb-lg-5 mt-4">

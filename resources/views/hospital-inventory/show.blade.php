@@ -53,6 +53,17 @@
                     <div class="form-group">
                         <div class="row">
                             <div class="col-md-12 description_padding_left">
+                                <label for="description" class="col-md-12 col-form-label">Type</label>
+                                <div class="col-md-12">
+                                    {!! $hospitalInventory->type !!}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-12 description_padding_left">
                                 <label for="description" class="col-md-12 col-form-label">@lang('Category')</label>
                                 <div class="col-md-12">
                                     {!! $hospitalInventory->category->name !!}

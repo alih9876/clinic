@@ -95,9 +95,9 @@
                             @if(isset($patientAppointment->patient))
                                 <tr>
                                     <td>{{ $patientAppointment->id }}</td>
-                                    <td>{{ $patientAppointment->doctor->name }}</td>
+                                    <td>{{ isset($patientAppointment->doctor) ? $patientAppointment->doctor->name : '' }}</td>
                                     
-                                    <td>{{$patientAppointment->patient->name}}</td>
+                                    <td>{{ isset($patientAppointment->patient) ? $patientAppointment->patient->name : ''}}</td>
                                     
                                     <td>{{ date($companySettings->date_format, strtotime($patientAppointment->appointment_date)) }}</td>
                                     <td>{{ $patientAppointment->start_time . ' - ' . $patientAppointment->end_time }}</td>

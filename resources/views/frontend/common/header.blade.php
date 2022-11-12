@@ -8,7 +8,7 @@
             <div class="row">
                 <div class="top-left col-lg-6">
                     <ul class="accounts">
-                        <li class="top_li"><span class="far fa-map"></span> <a href="#">{{ $headers->topAddress ?? '' }}</a>
+                        <li class="top_li"><span class="far fa-map"></span> <a href="https://goo.gl/maps/YZ8fwy974mvQeYzM8" target="_blank">{{ $headers->topAddress ?? '' }}</a>
                         </li>
                         <li class="top_li mr-lg-0"><span class="far fa-envelope"></span> <a
                                 href="mailto:{{ $headers->topEmail ?? '' }}" class="mail"> {{ $headers->topEmail ?? '' }}</a>
@@ -55,9 +55,11 @@
                         <a class="nav-link" href="{{ url('/contact') }}">@lang('Contact')</a>
                     </li>
 
+                    {{-- 
                     <li class="nav-item">
                         <a id="custom-header-nav-item" class="btn btn-primary" href="{{ url('/login') }}">@lang('Log in')</a>
                     </li>
+                    --}} 
                     <li class="nav-item dropdown" style="display: none">
                         @php
                             $locale = App::getLocale();

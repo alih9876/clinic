@@ -21,6 +21,12 @@ class Invoice extends Model
         'due'
     ];
 
+    public function inventoryconsumes()
+    {
+        return $this->hasMany(InventoryConsume::class);
+    }
+
+    
     public function user()
     {
         return $this->belongsTo(User::class);

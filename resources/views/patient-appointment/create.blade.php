@@ -211,6 +211,24 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
+                                <label for="appointment_date">@lang('Followup Date') <b class="ambitious-crimson">*</b></label>
+                                <div class="input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="far fa-calendar-check"></i></span>
+                                    </div>
+                                    <input type="text" name="followup_date" id="followup_date" class="form-control followup_pickr @error('followup_date') is-invalid @enderror" placeholder="@lang('Followup Date')" value="">
+                                    @error('followup_date')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
                                 <label for="appointment_slot">@lang('Available Appointment Slots') <b class="ambitious-crimson">*</b></label>
                                 <div class="form-group input-group mb-3">
                                     <div class="input-group-prepend">
