@@ -50,7 +50,6 @@ class DashboardController extends Controller
         $currency = Currency::where('enabled',1)->first();
         $events = array();
         $appointments=  PatientAppointment::all(); 
-        $data = array();
         foreach ($appointments as $key => $appointment) {
             $eventsCount = 0;
                 $datta[] = $appointment->appointment_date ;
