@@ -74,6 +74,13 @@ Route::post('/install',[
 
 
 Route::group(['middleware' => ['auth']], function() {
+
+    Route::get('/stock/index/{inventory_id}',[App\Http\Controllers\StocksController::class, 'index'])->name('stock.index');
+    Route::get('/stock/create/{inventory_id}',[App\Http\Controllers\StocksController::class, 'create'])->name('stock.create');
+    Route::post('/stock/store/{inventory_id}',[App\Http\Controllers\StocksController::class, 'store'])->name('stock.store');
+    Route::get('/stock/edit/{id}/{inventory_id}',[App\Http\Controllers\StocksController::class, 'edit'])->name('stock.edit');
+    Route::post('/stock/update/{id}/{inventory_id}',[App\Http\Controllers\StocksController::class, 'update'])->name('stock.update');
+    Route::post('/stock/destroy/{id}/{inventory_id}',[App\Http\Controllers\StocksController::class, 'destroy'])->name('stock.destroy');
     Route::get('/company/companyAccountSwitch', [
         'uses' => 'App\Http\Controllers\CompanyController@companyAccountSwitch',
         'as' => 'company.companyAccountSwitch'

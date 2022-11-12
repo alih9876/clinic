@@ -12,8 +12,23 @@ class HospitalInventory extends Model
         // 'company_id',
         'name',
         'quantity',
-        'category_id'
+        'category_id',
+        'type',
+        'cost',
+        'price'
     ];
+
+    public function inventoryconsumes()
+    {
+        return $this->hasMany(InventoryConsume::class);
+    }
+
+    public function stocks()
+    {
+        return $this->hasMany(Stock::class);
+    }
+
+
     public function category()
     {
         return $this->belongsTo(InventoryCategory::class);

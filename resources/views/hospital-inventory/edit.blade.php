@@ -50,18 +50,16 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label for="name">@lang('Quantity') <b class="ambitious-crimson"></b></label>
-                                    <div class="form-group input-group mb-3">
-                                        <div class="input-group-prepend">
-                                            <span class="input-group-text"><i class="fas fa-signature"></i></span>
-                                        </div>
-                                        <input type="text" id="name" name="quantity" value="{{ old('name', $hospitalInventory->quantity) }}" class="form-control @error('name') is-invalid @enderror" placeholder="@lang('Inventory Name')" required>
-                                        @error('name')
-                                            <div class="invalid-feedback">
-                                                {{ $message }}
-                                            </div>
-                                        @enderror
-                                    </div>
+                                    <label for="name">Type <b class="ambitious-crimson">*</b></label>
+                                    <select name="in_type" id="in_type" class="form-control custom-width-100 generate_report_template @error('in_type') is-invalid @enderror" required>
+                                        <option value="">Select Inventory Type</option>
+                                     
+                                       <option @if($hospitalInventory->type=="Fixed") selected @endif value="Fixed">Fixed</option>
+                                       <option @if($hospitalInventory->type=="Consumable") selected @endif value="Consumable">Consumable</option>
+                                     
+                                       
+                                    </select>
+                                   
                                 </div>
                             </div>
                         </div>
