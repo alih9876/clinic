@@ -1,6 +1,7 @@
 $(document).ready(function () {
 
-//    $('#multiple2_ids_'+dataId).hide();
+   $('.procedure_id').hide();
+   $('.in_id').hide();
     "use strict";
     let invoice = $('#invoice').html();
 
@@ -49,14 +50,22 @@ $(document).ready(function () {
 
                   success: function (response) {
                       if(response){
-                      $('.multiple_ids_'+dataId).html(response.html);
-                      alert("1")
-                    //   $('#multiple2_ids_'+dataId).hide();
+                        if(response.check == '1'){
+                      $('.in_id_'+dataId).html(response.html);
+                      $('.in_id_'+dataId).show();
+                      $('.procedure_id_'+dataId).hide();
                       $('#check').val(response.check);
+                        }
+                        else{
+                        $('.procedure_id_'+dataId).html(response.html);  
+                        $('.procedure_id_'+dataId).show();   
+                        $('.in_id_'+dataId).hide();  
+                        $('#check').val(response.check); 
+                        }
                       }else{
-                        $('.multiple_ids_'+dataId).html('');
+                        $('.in_id_'+dataId).html('');
+                        $('.procedure_id_'+dataId).html('');
                         $('#check').val('');
-                    // $('.executive_zone_id_'+dataId).val('');
                       }
                  
                }  
@@ -64,7 +73,36 @@ $(document).ready(function () {
   });
 
 
-  $(document).on('change', '.multiple_ids', function(e){
+  $(document).on('change', '.in_id', function(e){
+    // e.preventDefault();
+  var id=$(this).val();
+  var dataId = $(this).data('id');
+  var check = $('#check').val();
+//   alert(check);
+  $.ajax({
+               type: "POST",
+               dataType: "JSON",
+               headers: {
+                  'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+              },
+              url: '/get-price',
+              data:{id:id,check:check},
+
+              success: function (response) {
+                  if(response){
+                  $('.price_'+dataId).val(response.price);
+                //   $('.executive_zone_id_'+dataId).val(response.zone);
+                  }else{
+                    $('.price_'+dataId).val('');
+                // $('.executive_zone_id_'+dataId).val('');
+                  }
+             
+           }  
+       }); 
+});
+
+
+  $(document).on('change', '.procedure_id', function(e){
     // e.preventDefault();
   var id=$(this).val();
   var dataId = $(this).data('id');
