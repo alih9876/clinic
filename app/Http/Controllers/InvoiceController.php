@@ -217,35 +217,45 @@ class InvoiceController extends Controller
     public function store(Request $request)
     {
         $this->validation($request);
-      
+      $check= 0;
         DB::transaction(function () use ($request) {
-            $invoice = Invoice::create([
-                'company_id' => session('company_id'),
-                'user_id' => (int)$request->user_id,
-                'doctor_id' => (int)$request->doctor_id,
-                'invoice_date' => Carbon::parse($request->invoice_date)
-            ]);
+            // $invoice = Invoice::create([
+            //     'company_id' => session('company_id'),
+            //     'user_id' => (int)$request->user_id,
+            //     'doctor_id' => (int)$request->doctor_id,
+            //     'invoice_date' => Carbon::parse($request->invoice_date)
+            // ]);
 
-            $check=$this->storeInvoice($request, $invoice);
+          
+           $this->storeInvoice($request);
           
         });
-     
-
-     
+       
+      
+        return redirect()->route('invoices.index')->with('success', trans('Invoice Added Successfully'));
+      
+       
     }
 
 
-    private function storeInvoice(Request $request, Invoice $invoice)
+    private function storeInvoice(Request $request)
     {
+    
+   
       
-
-        DB::transaction(function () use ($request, $invoice) {
+        DB::transaction(function () use ($request) {
             $invoiceItems = [];
             $inventories = [];
             $total = 0;
           
             foreach ($request->account_name as $key => $value) {
                 if($value == "Procedures"){
+                    $invoice = Invoice::create([
+                        'company_id' => session('company_id'),
+                        'user_id' => (int)$request->user_id,
+                        'doctor_id' => (int)$request->doctor_id,
+                        'invoice_date' => Carbon::parse($request->invoice_date)
+                    ]);
                 $itemTotal = round(($request->quantity[$key] * $request->price[$key]), 2);
                 $invoiceItems = [
                     'company_id' => session('company_id'),
@@ -289,7 +299,7 @@ class InvoiceController extends Controller
                 'paid' => round($request->paid, 2),
                 'due' => round(($grandTotal - $request->paid), 2)
             ]);
-         return redirect()->route('invoices.index')->with('success', trans('Invoice Added Successfully'));
+          
         }
         else if($value == "Inventories"){
             $stock = 0;
@@ -300,7 +310,12 @@ class InvoiceController extends Controller
           }
           if($inventoryconsume == null){
             if($stock >= $request->quantity[$key]){
-             
+                $invoice = Invoice::create([
+                    'company_id' => session('company_id'),
+                    'user_id' => (int)$request->user_id,
+                    'doctor_id' => (int)$request->doctor_id,
+                    'invoice_date' => Carbon::parse($request->invoice_date)
+                ]);
             $itemTotal = round(($request->quantity[$key] * $request->price[$key]), 2);
          $inventories = [
              'user_id' =>auth()->user()->id,
@@ -313,17 +328,41 @@ class InvoiceController extends Controller
             'created_at' => now(),
             'updated_at' => now()
         ];
-        // dd($inventories);
-        // exit;
+
+        $total += $itemTotal;
+       
         InventoryConsume::insert($inventories); 
-        return redirect()->route('invoices.index')->with('success', trans('Invoice Added Successfully'));
+
+        $grandTotal = round($total, 2);
+        $totalDiscount = round($request->total_discount, 2);
+        if ($request->discount_percentage > 0)
+            $totalDiscount = ($request->discount_percentage / 100) * $total;
+        $grandTotal -= round($totalDiscount, 2);
+
+        $totalVat = round($request->total_vat, 2);
+        if ($request->vat_percentage > 0)
+            $totalVat = ($request->vat_percentage / 100) * $grandTotal;
+        $grandTotal += round($totalVat, 2);
+
+        $invoice->update([
+            'doctor_id' => $request->doctor_id,
+            'total' => round($total, 2),
+            'discount_percentage' => round($request->discount_percentage, 2),
+            'total_discount' => round($totalDiscount, 2),
+            'vat_percentage' => round($request->vat_percentage, 2),
+            'total_vat' => round($totalVat, 2),
+            'grand_total' => round($grandTotal, 2),
+            'paid' => round($request->paid, 2),
+            'due' => round(($grandTotal - $request->paid), 2)
+        ]);
+
      }
      else{
-        return redirect()->back()->withError('Consumes exceeds stocks of inventory');
+    // return redirect()->route('invoices.index')->with('error', trans('Consumes exceeds stocks of inventory'));
+        return redirect()->back()->withError('Consumes exceeds stocks of some inventories');
      }
     }
     else if($inventoryconsume != null){
-      
         $old_consume =0;
         $itemTotal = round(($request->quantity[$key] * $request->price[$key]), 2);
         $inventory_consume = InventoryConsume::where('inventory_id',(int)$request->in_id[$key])->get();
@@ -338,8 +377,12 @@ class InvoiceController extends Controller
         // $grand_total= $old_total + $itemTotal;
         // $grand_total= $old_total *  $total_consumes;
         if($stock >= $total_consumes){
-            dd("1");
-        exit;
+            $invoice = Invoice::create([
+                'company_id' => session('company_id'),
+                'user_id' => (int)$request->user_id,
+                'doctor_id' => (int)$request->doctor_id,
+                'invoice_date' => Carbon::parse($request->invoice_date)
+            ]);
             $in_data = [
                 'user_id' =>auth()->user()->id,
                'invoice_id' => $invoice->id,
@@ -354,13 +397,38 @@ class InvoiceController extends Controller
         //    dd(  $grand_total);
         //    exit;
         InventoryConsume::insert( $in_data); 
-        return redirect()->route('invoices.index')->with('success', trans('Invoice Added Successfully'));
+
+        $total += $itemTotal;
+       
+        InventoryConsume::insert($inventories); 
+
+        $grandTotal = round($total, 2);
+        $totalDiscount = round($request->total_discount, 2);
+        if ($request->discount_percentage > 0)
+            $totalDiscount = ($request->discount_percentage / 100) * $total;
+        $grandTotal -= round($totalDiscount, 2);
+
+        $totalVat = round($request->total_vat, 2);
+        if ($request->vat_percentage > 0)
+            $totalVat = ($request->vat_percentage / 100) * $grandTotal;
+        $grandTotal += round($totalVat, 2);
+
+        $invoice->update([
+            'doctor_id' => $request->doctor_id,
+            'total' => round($total, 2),
+            'discount_percentage' => round($request->discount_percentage, 2),
+            'total_discount' => round($totalDiscount, 2),
+            'vat_percentage' => round($request->vat_percentage, 2),
+            'total_vat' => round($totalVat, 2),
+            'grand_total' => round($grandTotal, 2),
+            'paid' => round($request->paid, 2),
+            'due' => round(($grandTotal - $request->paid), 2)
+        ]);
         }
         else{
-          
-            // return view('invoices.create')->with('error', trans('Consumes exceeds stocks of inventory'));
-            // return redirect()->route('invoices.create')->with('error', trans('Consumes exceeds stocks of inventory'));
-            return redirect()->back()->with(0);
+            // return redirect()->route('invoices.index')->with('error', trans('Consumes exceeds stocks of inventory'));
+            return redirect()->back()->withError('Consumes exceeds stocks of inventories');
+            // return redirect()->route('invoices.index')->with('success', trans('Invoice Added Successfully'));
         }
     }
         }
