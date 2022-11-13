@@ -93,6 +93,7 @@
                             
                             @foreach ($patientAppointments as $patientAppointment)
                             @if(isset($patientAppointment->patient))
+                            
                                 <tr>
                                     <td>{{ $patientAppointment->id }}</td>
                                     <td>{{ isset($patientAppointment->doctor) ? $patientAppointment->doctor->name : '' }}</td>

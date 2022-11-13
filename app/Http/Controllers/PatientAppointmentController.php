@@ -226,24 +226,23 @@ class PatientAppointmentController extends Controller
             $item = PatientAppointment::all()->last();
           if($item->status==1){
 
-            $data = new paid_payment;
+            $dat = new paid_payment;
          
-            $data->payment=$item->payment;
-            $data->user_id=$item->user_id;
+            $dat->payment=$item->payment;
+            $dat->user_id=$item->user_id;
    
-            $data->doctor_id=$item->doctor_id;
+            $dat->doctor_id=$item->doctor_id;
             
-            $data->appointment_id=$item->id;
-           //  $data->appointment_date=$blog->appointment_date;
-   
+            $dat->appointment_id=$item->id;
             $user = auth()->user();
-            $data->collected_by=$user->id;
-            $data->status = 0;
-            $data->paid=0;
-         $data->unpaid=$blog->payment;
-   // dd($user);
-           //  dd($data);
-            $data->save();
+            $dat->collected_by=$user->id;
+            $dat->status = 0;
+            $dat->paid=0;
+         $dat->unpaid=$item->payment;
+            // dd($dat);  
+         
+ 
+            $dat->save();
           }
             
             Mail::to($appointment->user->email)
@@ -406,7 +405,10 @@ public function calendar(){
         if ((auth()->user()->hasRole('Patient') && auth()->id() != $patientAppointment->user_id) || (auth()->user()->hasRole('Doctor') && auth()->id() != $patientAppointment->doctor_id))
             return redirect()->route('dashboard');
             $company = Company::find($patientAppointment->user->company_id);
+           
+            if($company != null){
             $company->setSettings();
+            }
             $data = ApplicationSetting::find(1);
             $currency = Currency::where('enabled',1)->first();
         return view('patient-appointment.show', compact('patientAppointment','company','data','currency'));

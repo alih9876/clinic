@@ -12,7 +12,7 @@
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item">
                             <a href="{{ route('hospital-inventory.index') }}">@lang('Hospital inventory')</a></li>
-                        <li class="breadcrumb-item active">@lang('Department Info')</li>
+                        <li class="breadcrumb-item active">@lang('inventory Info')</li>
                     </ol>
                 </div>
             </div>
@@ -22,7 +22,7 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header">
-                    <h3 class="card-title">@lang('Department Info')</h3>
+                    <h3 class="card-title">@lang('Inventory Info')</h3>
                     @can('hospital-department-update')
                         <div class="card-tools">
                             {{-- <a href="{{ route('hospital-inventory.edit', $hospitalInventorys) }}" class="btn btn-info">@lang('Edit')</a> --}}

@@ -10,8 +10,8 @@
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item">
-                            <a href="{{ route('hospital-departments.index') }}">@lang('procedurecategory ')</a></li>
-                        <li class="breadcrumb-item active">@lang('procedurecategory Create')</li>
+                            <a href="{{ route('hospital-departments.index') }}">@lang('Procedure ')</a></li>
+                        <li class="breadcrumb-item active">@lang('Procedure Create')</li>
                     </ol>
                 </div>
             </div>
@@ -21,7 +21,7 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header">
-                    <h3 class="card-title">@lang('Add Procedure Category')</h3>
+                    <h3 class="card-title">@lang('Add Procedure')</h3>
                 </div>
                 <div class="card-body">
                     <form id="departmentForm" class="form-material form-horizontal" action="{{ route('procedure-store') }}" method="POST" enctype="multipart/form-data">
@@ -34,7 +34,7 @@
                                         <div class="input-group-prepend">
                                             <span class="input-group-text"><i class="fas fa-signature"></i></span>
                                         </div>
-                                        <input type="text" id="name" name="name" value="{{ old('name') }}" class="form-control @error('name') is-invalid @enderror" placeholder="@lang('Category Name')" required>
+                                        <input type="text" id="name" name="name" value="{{ old('name') }}" class="form-control @error('name') is-invalid @enderror" placeholder="@lang('Procedure Name')" required>
                                         @error('name')
                                             <div class="invalid-feedback">
                                                 {{ $message }}
@@ -69,8 +69,8 @@
                             <div class="form-group">
                                 <label for="name">@lang('UOM')<b class="ambitious-crimson">*</b></label>
 
-                                <select name="uom_id" id="uom_id" class="form-control select2 custom-width-100 generate_report_template @error('uom_id') is-invalid @enderror" required>
-                                    {{-- <option value="">--@lang('Select')--</option> --}}
+                                <select name="uom_id" id="uom_id" class="form-control  custom-width-100 generate_report_template @error('uom_id') is-invalid @enderror" required>
+                                    <option value="">--@lang('Select UOM')--</option>
                                    @foreach ($Uom as $row)
                                    <option value="{{$row->id}} ">{{$row->name}}</option>
                                        
@@ -90,8 +90,8 @@
                             <div class="form-group">
                                 <label for="name">@lang('Category') <b class="ambitious-crimson">*</b></label>
 
-                                <select name="category_id" id="category_id" class="form-control select2 custom-width-100 generate_report_template @error('category_id') is-invalid @enderror" required>
-                                    {{-- <option value="">--@lang('Select')--</option> --}}
+                                <select name="category_id" id="category_id" class="form-control  custom-width-100 generate_report_template @error('category_id') is-invalid @enderror" required>
+                                    <option value="">--@lang('Select Category')--</option>
                                    @foreach ($procedureCategory as $row)
                                    <option value="{{$row->id}} ">{{$row->name}}</option>
                                        

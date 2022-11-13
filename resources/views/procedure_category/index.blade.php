@@ -60,5 +60,5 @@
             </div>
         </div>
     </div>
-@include('layouts.delete_modal')
+    @include('layouts.uom_delete_modal')
 @endsection

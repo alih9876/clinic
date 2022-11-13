@@ -109,12 +109,7 @@ $roleName = Auth::user()->getRoleNames();
                     </ul>
                 </li>
 
-                <li class="nav-item">
-                    <a href="{{ route('uom-index') }}" class="nav-link @if($c == 'uom-index') active @endif">
-                        <i class="nav-icon fas fa-user-md"></i>
-                        <p>@lang('UOM')</p>
-                    </a>
-                </li>
+              
 
 
 
@@ -406,6 +401,13 @@ $roleName = Auth::user()->getRoleNames();
                                     </a>
                                 </li>
                             @endcanany
+
+                            <li class="nav-item">
+                                <a href="{{ route('uom-index') }}" class="nav-link @if($c == 'uom-index') active @endif">
+                                    <i class="nav-icon fas fa-user-md"></i>
+                                    <p>@lang('UOM')</p>
+                                </a>
+                            </li>
                             @canany(['user-read', 'user-create', 'user-update', 'user-delete'])
                                 <li class="nav-item">
                                     <a href="{{ route('users.index') }}" class="nav-link @if($c == 'users') active @endif ">

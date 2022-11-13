@@ -10,8 +10,8 @@
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item">
-                            <a href="{{ route('inventory-category.index') }}">@lang('Hospital Departments')</a></li>
-                        <li class="breadcrumb-item active">@lang('Edit Department')</li>
+                            <a href="{{ route('procedurecategory-index') }}">@lang('Procedure Category')</a></li>
+                        <li class="breadcrumb-item active">@lang('Edit Procedure Category')</li>
                     </ol>
                 </div>
             </div>

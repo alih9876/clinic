@@ -23,7 +23,7 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header">
-                    <h3>@lang('inventory-category list')</h3>
+                    <h3>@lang('Inventory Category List')</h3>
                 </div>
                 <div class="card-body">
                     <table class="table table-striped" id="laravel_datatable">
