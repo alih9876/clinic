@@ -28,7 +28,7 @@
 
                     </div>
                 </div>
-                <div id="print-area" style="position: relative;" class="card-body">
+                <div id="print-area"  class="card-body">
                     <div class="text-center" style="text-align:center;">
                         <p class="text-right">@lang('Appointment ID') #{{ str_pad($patientAppointment->id, 4, '0', STR_PAD_LEFT) }}<br></p>
                         <h4>
@@ -52,131 +52,26 @@
                         </div>
                         <!-- /.row -->
                     </div>
-                    <style type="text/css">
-                        .wd-33{
-                            width: 33.33%;
-                        }
-                    </style>
-                    <div style="display: inline-flex; width: 100%;">
-                        <div class="wd-33"><div class="form-group">
-                                <label for="user_id">@lang('Patient')</label>
-                                <p>{{ isset($patientAppointment->user) ? $patientAppointment->user->name : "" }}</p>
-                            </div> </div>
-                        <div class="wd-33"> <div class="form-group">
-                                <label for="doctor_id">@lang('Doctor')</label>
-                                <p>{{ isset($patientAppointment->doctor) ? $patientAppointment->doctor->name : '' }}</p>
-                            </div>
-                        </div>
-                        <div class="wd-33"> <div class="form-group">
-                                <label for="Phone">@lang('Phone')</label>
-                                <p>{{ isset($patientAppointment->user) ? $patientAppointment->user->phone : '' }}</p>
-                            </div> </div>
-                        <div class="wd-33"> 
-                            <div class="form-group">
-                                <label for="doctor_id">@lang('Gender')</label>
-                                <p>{{ $patientAppointment->user->gender }}</p>
-                            </div>
-                        </div>
-                        
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-3">
-                            
-                        </div>
-                        <div class="col-md-3">
-                            
-                        </div>
-                        <div class="col-md-3">
-                            
-                        </div>
-                        <div class="col-md-3">
-                            
-                        </div>
-                    </div>
+                  
+                    
 
 
-                    <div class="row">
+        
+                    
 
-
-                        @if(!empty($patientAppointment->user->address))
-                        <div class="col-md-4">
-                            <div class="form-group">
-                                <label for="problem">@lang('Address')</label>
-                                <p>{{ $patientAppointment->user->address }}</p>
-                            </div>
-                        </div>
-                        @endif
-                        <div class="col-md-4">
-                            
-                        </div>
-                    </div>
-                    <div class="row" style="border-bottom: 1px solid;">
-                        {{-- <div class="col-md-6">
-                            <div class="form-group">
-                                <label for="email">@lang('Email')</label>
-                                <p>{{ $patientAppointment->user->email }}</p>
-                            </div>
-                        </div>  --}}
-                        <div class="col-md-12">
-                            <div class="form-group">
-                                <label for="problem">@lang('Problem')</label>
-                                <p>{{ $patientAppointment->problem }}</p>
-                            </div>
-                        </div>
-
-
-                    </div>
-
-                    <div class="col-md-12 " style="margin-bottom: 50rem;">
-                        <div class="form-group">
-                            <label for="problem" style="font-size: 16px">@lang('Treatment')</label>                  
-                        </div>
-                    </div>
-
-                    <div class="col-md-12" style="position: absolute; bottom: 150px; border:1px solid; height: 150px; width: 95%">
-                        <div class="form-group">
-                            <label for="problem" style="font-size: 16px">@lang('Remarks')</label>                  
-                        </div>
-                    </div>
-
-
-                        <div class="row" style="border-top: 1px solid black; position: absolute; bottom: 0;">
-                             <div class="col-sm-6">
-                                <div class="form-group">
-                                <label for="payment">@lang('Payment')</label>
-                                <p style="font-size: 20px">{{$currency->symbol}}{{ $patientAppointment->payment }}</p>
-                            </div>
-                            </div>
-                            <div class="col-sm-6">
-                               <label for="status">@lang('Status')</label>
-                                <p style="font-size: 20px">
-                                    @if($patientAppointment->status == 1)
-                                    <span class="badge badge-pill badge-success">@lang('Paid')</span>
-                                    @else
-                                    <span class="badge badge-pill badge-danger">@lang('Unpaid')</span>
-                                    @endif
-                                </p> 
-                            </div>
-                           
-                            <div class="form-group">
-                                
-                            </div>
-                        </div>
-
-                </div>
+                
             
                 <div class="row">
                     <div class="col-md-4">
                         <div class="form-group">
                             <label for="user_id">@lang('Patient')</label>
-                            <p>{{ $patientAppointment->user->name }}</p>
+                            <p>{{ isset($patientAppointment->patient) ? $patientAppointment->patient->name : ''}}</p>
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="form-group">
                             <label for="doctor_id">@lang('Doctor')</label>
-                            <p>{{ $patientAppointment->doctor->name }}</p>
+                            <p>{{ isset($patientAppointment->doctor) ? $patientAppointment->doctor->name : '' }}</p>
                         </div>
                     </div>
                     <div class="col-md-4">
@@ -237,6 +132,16 @@
                     </div>
                 </div>
                 <div class="row">
+                    @if(!empty($patientAppointment->user->address))
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="problem">@lang('Address')</label>
+                            <p>{{ $patientAppointment->user->address }}</p>
+                        </div>
+                    </div>
+                    @endif
+                </div>
+                <div class="row">
                     {{-- <div class="col-md-6">
                         <div class="form-group">
                             <label for="email">@lang('Email')</label>
@@ -258,5 +163,5 @@
         </div>
         </div>
     </div>
-
+    </div>
     @endsection

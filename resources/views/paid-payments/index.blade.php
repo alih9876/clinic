@@ -89,6 +89,7 @@
                         <tbody>
                             @foreach ($paidpayments as $payment)
                             @if(isset($payment->user))
+                            @if(isset($payment->doctor))
                                 <tr>
                                     <td>{{ $payment->id }}</td>
                                     <td>{{$currency->symbol. ' '}}{{ $payment->payment }}</td>
@@ -96,7 +97,7 @@
                                     <td>{{ $payment->user->name}}</td>
                                   
 
-                                    <td> <a class="text-dark" href="{{ route('patient-appointments.show', $payment->appointment_id) }}">{{ $payment->appointment_id}}</a></td>
+                                    <td> <a class="" href="{{ route('patient-appointments.show', $payment->appointment_id) }}">{{ $payment->appointment_id}}</a></td>
                                     <td>{{ $payment->collected->name }}</td>
                                     
                                                                <td>
@@ -110,6 +111,7 @@
 
                                     </td>
                                 </tr>
+                                @endif
                                 @endif
                             @endforeach
                         </tbody>

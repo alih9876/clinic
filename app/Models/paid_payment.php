@@ -14,7 +14,10 @@ class paid_payment extends Model
         'appointment_id',
         // 'appointment_date',
         'payment',
-        'collected_by'
+        'collected_by',
+        'status',
+        'paid',
+        'unpaid',
     ];
     public function appointment_ids()
     {

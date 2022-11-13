@@ -10,8 +10,8 @@
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item">
-                            <a href="{{ route('inventory-category.index') }}">@lang('Hospital Departments')</a></li>
-                        <li class="breadcrumb-item active">@lang('Edit Department')</li>
+                            <a href="{{ route('procedure-index') }}">@lang('Procedure')</a></li>
+                        <li class="breadcrumb-item active">@lang('Edit Procedure')</li>
                     </ol>
                 </div>
             </div>
@@ -21,7 +21,7 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header">
-                    <h3 class="card-title">@lang('Edit Category')</h3>
+                    <h3 class="card-title">@lang('Edit Procedure')</h3>
                 </div>
                 <div class="card-body">
                     <form  class="form-material form-horizontal" action="{{route('procedure-updatee',$data->id)}}" method="POST" enctype="multipart/form-data">

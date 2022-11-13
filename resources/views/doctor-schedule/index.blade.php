@@ -40,6 +40,7 @@
                     </thead>
                     <tbody>
                         @foreach ($doctorSchedules as $doctorSchedule)
+                        @if($doctorSchedule->user)
                             <tr>
                                 <td>{{ $doctorSchedule->id }}</td>
                                 <td>{{ $doctorSchedule->user->name }}</td>
@@ -62,6 +63,7 @@
                                     @endcan
                                 </td>
                             </tr>
+                            @endif
                         @endforeach
                     </tbody>
                 </table>

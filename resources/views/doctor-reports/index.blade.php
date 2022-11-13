@@ -136,7 +136,7 @@
                         </thead>
                         <tbody>
                          @foreach ($docs as $item)
-
+                         @if($item->doctor)
                                     <tr>
                                     <td>{{ $item->doctor->name }}</td>
                                     <td>{{ $item->total }}</td>
@@ -156,7 +156,7 @@
                                         <a href="{{route('paymentsview', [ $item->doctor_id])}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp;
                                          {{-- <a href="#" data-href="{{ route('paid-payment.destroy',$payment) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="modal" data-target="#myModal" title="@lang('Delete')"><i class="fa fa-trash ambitious-padding-btn"></i></a> --}}
                                          @if ($item->unpaid == '0')
-                                         <a href="#"  data-toggle="tooltip" title="DONE">DONE</a>
+                                         {{-- <a href="#"  data-toggle="tooltip" title="DONE">DONE</a> --}}
                                         @else
                                         <a href="{{route('paymentstodoctors', [ $item->doctor_id])}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('Mark as paid')"><i class="fa fas fa-hand-holding-usd ambitious-padding-btn"></i></a>&nbsp;&nbsp;
                                          @endif
@@ -164,6 +164,7 @@
                                     
                                     </td>
                                 </tr>
+                                @endif
                             @endforeach
                         </tbody>
                     </table>
