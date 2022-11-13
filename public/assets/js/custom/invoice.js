@@ -1,4 +1,6 @@
 $(document).ready(function () {
+
+//    $('#multiple2_ids_'+dataId).hide();
     "use strict";
     let invoice = $('#invoice').html();
 
@@ -10,25 +12,87 @@ $(document).ready(function () {
         $('#invoice').append(invoice);
     });
 
-    $(document).on('change', '.account_name', function () {
-       let id= $(this).parent().parent().find('.account_name').val(); 
-       $.ajax({
-        type: "POST",
-        dataType:'JSON',
-        headers: {
-               'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-           },
-        url: '/get-data',
-        data:{id:id},
+    // $(document).on('change', '.account_name', function () {
+    //    let id= $(this).parent().parent().find('.account_name').val(); 
+    //    $.ajax({
+    //     type: "POST",
+    //     dataType:'JSON',
+    //     headers: {
+    //            'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+    //        },
+    //     url: '/get-data',
+    //     data:{id:id},
        
-        success: function (response) {
-            alert(response.html);
-            $(this).parent().parent().parent().find('.multiple_ids').html(response.html);
-            // $('#zone_id').html(response.html);
-           //  $('#na_id').html(response.html2);
-        }  
-    });  
-    });
+    //     success: function (response) {
+    //         // alert(response);
+    //         $('.multiple_ids').html(response.html);
+    //         // $('#zone_id').html(response.html);
+    //        //  $('#na_id').html(response.html2);
+    //     }  
+    // });  
+    // });
+
+
+    $(document).on('change', '.account_name', function(e){
+        // e.preventDefault();
+      var id=$(this).val();
+      var dataId = $(this).data('id');
+    //   alert(dataId);
+      $.ajax({
+                   type: "POST",
+                   dataType: "JSON",
+                   headers: {
+                      'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                  },
+                  url: '/get-data',
+                  data:{id:id},
+
+                  success: function (response) {
+                      if(response){
+                      $('.multiple_ids_'+dataId).html(response.html);
+                      alert("1")
+                    //   $('#multiple2_ids_'+dataId).hide();
+                      $('#check').val(response.check);
+                      }else{
+                        $('.multiple_ids_'+dataId).html('');
+                        $('#check').val('');
+                    // $('.executive_zone_id_'+dataId).val('');
+                      }
+                 
+               }  
+           }); 
+  });
+
+
+  $(document).on('change', '.multiple_ids', function(e){
+    // e.preventDefault();
+  var id=$(this).val();
+  var dataId = $(this).data('id');
+  var check = $('#check').val();
+//   alert(check);
+  $.ajax({
+               type: "POST",
+               dataType: "JSON",
+               headers: {
+                  'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+              },
+              url: '/get-price',
+              data:{id:id,check:check},
+
+              success: function (response) {
+                  if(response){
+                  $('.price_'+dataId).val(response.price);
+                //   $('.executive_zone_id_'+dataId).val(response.zone);
+                  }else{
+                    $('.price_'+dataId).val('');
+                // $('.executive_zone_id_'+dataId).val('');
+                  }
+             
+           }  
+       }); 
+});
+
+
 
 
     $(document).on('click', '.m-remove', function () {

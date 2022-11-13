@@ -84,7 +84,8 @@
                                     <thead>
                                         <tr>
                                             <th scope="col" class="custom-th-width-20">@lang('Account Name')</th>
-                                            <th scope="col" class="custom-th-width-25">@lang('Description')</th>
+                                            <th scope="col" class="custom-th-width-25">Procedures</th>
+                                            <th scope="col" class="custom-th-width-25">Inventories</th>
                                             <th scope="col">@lang('Quantity')</th>
                                             <th scope="col" class="custom-th-width-15">@lang('Price')</th>
                                             <th scope="col" class="custom-th-width-15">@lang('Sub Total')</th>
@@ -126,27 +127,38 @@
                                     <tbody id="invoice">
                                         <tr>
                                             <td>
-                                                <select  id="district_responsible_employee_id_{{$key}}" name="account_name[]" class="form-control account_name" required>
+                                                <select  id="account_name_0" data-id="0" name="account_name[]" class="form-control account_name" required>
                                                     <option value="">Select</option>
                                                     <option value="0">Procedures</option>
                                                     <option value="1">Inventories</option>
                                                 </select>
                                             </td>
                                             <td>
-                                                <select name="mutiple_ids[]" class="form-control multiple_ids" required>
+                                                {{-- <input  id="check" type="hidden"  name="check" class="form-control check" value=""> --}}
+                                                <select id="procedure_id_0" data-id="0" name="procedure_id[]" class="form-control procedure_id procedure_id_0" required>
                                                     <option value="">Select</option>
                                                     {{-- <option value="0">Procedures</option>
                                                     <option value="1">Inventories</option> --}}
                                                 </select>
+                                                
                                             </td>
                                             <td>
-                                                <input type="number" step=".01" name="quantity[]" class="form-control quantity" value="" placeholder="@lang('Quantity')" required>
+                                                {{-- <input  id="check" type="hidden"  name="check" class="form-control check" value=""> --}}
+                                                <select id="in_id_0" data-id="0" name="in_id[]" class="form-control in_id in_id_0" required>
+                                                    <option value="">Select</option>
+                                                    {{-- <option value="0">Procedures</option>
+                                                    <option value="1">Inventories</option> --}}
+                                                </select>
+                                                
                                             </td>
                                             <td>
-                                                <input type="number" step=".01" name="price[]" class="form-control price" value="" placeholder="@lang('Price')" required>
+                                                <input id="quantity_0" type="number" step=".01" name="quantity[]" class="form-control quantity" value="" placeholder="@lang('Quantity')" required>
                                             </td>
                                             <td>
-                                                <input type="number" step=".01" name="sub_total[]" class="form-control sub_total" value="0.00" placeholder="@lang('Sub Total')" readonly>
+                                                <input id="price_0" type="number" step=".01" name="price[]" class="form-control price price_0" value="" placeholder="@lang('Price')" required>
+                                            </td>
+                                            <td>
+                                                <input id="sub_total_0" type="number" step=".01" name="sub_total[]" class="form-control sub_total" value="0.00" placeholder="@lang('Sub Total')" readonly>
                                             </td>
                                             <td>
                                                 <button type="button" class="btn btn-info m-add"><i class="fas fa-plus"></i></button>

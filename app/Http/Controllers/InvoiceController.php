@@ -20,6 +20,8 @@ class InvoiceController extends Controller
 
     public function getData(Request $request){
         $id=$request->id;
+        // dd( $id);
+        // exit;
         if($id == '0'){
             $html='<option value="">'.__("Select").'</option>';
             $procedure = Procedure::all();
@@ -28,6 +30,7 @@ class InvoiceController extends Controller
             }
             $output = array(
                 'html' =>  $html,
+                'check'=>$id
             );
             return response()->json($output);
           
@@ -40,6 +43,7 @@ class InvoiceController extends Controller
                 }
                 $output = array(
                     'html' =>  $html,
+                    'check'=>$id
                 );
                 return response()->json($output);
             // dd($html);
@@ -49,6 +53,36 @@ class InvoiceController extends Controller
         // dd($id);
         // exit;
     }
+
+
+    public function getPrice(Request $request){
+        $price =0;
+        $id=$request->id;
+        $check=$request->check;
+      
+        if($check == "1"){
+            $inventory=HospitalInventory::where('id',$id)->first();
+            if($inventory != null){
+                $price = $inventory->cost;
+            }
+        }
+        else if($check == "0"){
+            $procedure=Procedure::where('id',$id)->first();
+            if($procedure != null){
+                $price = $procedure->price;
+            }
+        }
+        // dd( $price);
+        // exit; 
+
+        $output = array(
+            'price' =>  $price,
+        );
+        return response()->json($output);
+
+       
+    }
+
     /**
      * Display a listing of the resource.
      *
