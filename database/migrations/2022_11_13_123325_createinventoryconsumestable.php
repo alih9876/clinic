@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class Createinventoryconsumetable extends Migration
+class Createinventoryconsumestable extends Migration
 {
     /**
      * Run the migrations.
@@ -18,7 +18,7 @@ class Createinventoryconsumetable extends Migration
             $table->integer('quantity');
             $table->string('price');
             $table->bigInteger('inventory_id')->unsigned()->nullable();
-            $table->foreign('inventory_id')->references('id')->on('inventorys')->onDelete('cascade');
+            // $table->foreign('inventory_id')->references('id')->on('hopital_inventories')->onDelete('cascade');
             $table->bigInteger('invoice_id')->unsigned()->nullable();
             $table->foreign('invoice_id')->references('id')->on('invoices')->onDelete('cascade');
             $table->bigInteger('user_id')->unsigned()->nullable();

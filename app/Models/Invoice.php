@@ -10,6 +10,7 @@ class Invoice extends Model
         'company_id',
         'user_id',
         'insurance_id',
+        'doctor_id',
         'invoice_date',
         'total',
         'vat_percentage',

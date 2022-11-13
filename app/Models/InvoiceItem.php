@@ -9,6 +9,8 @@ class InvoiceItem extends Model
     protected $fillable = [
         'company_id',
         'invoice_id',
+        'invoice_type',
+        'procedure_id',
         'account_name',
         'description',
         'account_type',

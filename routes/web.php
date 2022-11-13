@@ -178,6 +178,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/get-schedule', [App\Http\Controllers\PatientAppointmentController::class, 'getSchedulee'])->name('get-schedule');
     Route::post('/get-data', [App\Http\Controllers\InvoiceController::class, 'getData'])->name('get-data');
     Route::post('/get-price', [App\Http\Controllers\InvoiceController::class, 'getPrice'])->name('get-price');
+    Route::post('invoices/create', [App\Http\Controllers\InvoiceController::class, 'create'])->name('invoices.create');
     Route::post('/labreport/generateTemplateData',[
         'uses' => 'App\Http\Controllers\LabReportController@generateTemplateData',
         'as' => 'labreport.generateTemplateData'

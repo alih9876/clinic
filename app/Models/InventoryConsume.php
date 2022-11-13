@@ -14,6 +14,7 @@ class InventoryConsume extends Model
         'price',
         'inventory_id',
         'invoice_id',
+        'total',
         'user_id',
         'patient_id',
      ];

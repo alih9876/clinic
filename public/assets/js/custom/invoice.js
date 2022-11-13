@@ -4,14 +4,28 @@ $(document).ready(function () {
    $('.in_id').hide();
     "use strict";
     let invoice = $('#invoice').html();
-
+    var i = 0;
     let clearInvoice = $('meta[name="clear-invoice-html"]').attr('content');
     if(clearInvoice)
         $('#invoice').html('');
 
     $(document).on('click', '.m-add', function () {
-        $('#invoice').append(invoice);
-    });
+        ++i;
+        var account_name= $('.account_name').html();
+        var procedures= $('.procedure_id').html();
+        var inventories= $('.in_id').html();
+        // alert(procedures);
+       
+        $('#invoice').append('<tr><td><select  id="account_name_'+i+'" data-id="'+i+'" name="account_name[]" class="form-control account_name" required>'+account_name+'</select></td> <td><select style="width: 80%" id="procedure_id_'+i+'" data-id="'+i+'" name="procedure_id[]" class="form-control custom-width-50 procedure_id procedure_id_'+i+'">'+procedures+'</select>  <select style="width: 80%" id="in_id_'+i+'" data-id="'+i+'" name="in_id[]" class="form-control custom-width-50 in_id in_id_'+i+'">'+inventories+'</select></td>  <td><input  id="quantity_'+i+'" type="number" step=".01" name="quantity[]" class="form-control quantity" value="" placeholder="Quantity" required></td> <td><input id="price_'+i+'" type="number" step=".01" name="price[]" class="form-control price price_'+i+'" value="" placeholder="Price" required></td> <td><input id="sub_total_'+i+'" type="number" step=".01" name="sub_total[]" class="form-control sub_total" value="0.00" placeholder="Sub Total" readonly></td> <td><button type="button" class="btn btn-info m-add"><i class="fas fa-plus"></i></button><button type="button" class="btn btn-info m-remove"><i class="fas fa-trash"></i></button></td></tr>');
+        $('.procedure_id_'+i).hide();
+        $('.in_id_'+i).hide();
+        $('#account_name_'+i).val('');
+        $('#procedure_id_'+i).val('');
+        $('#in_id_'+i).val('');
+        $('#quantity_'+i).val('');
+        $('#price_'+i).val('');
+        $('#sub_total_'+i).val('');
+      });
 
     // $(document).on('change', '.account_name', function () {
     //    let id= $(this).parent().parent().find('.account_name').val(); 
@@ -38,7 +52,7 @@ $(document).ready(function () {
         // e.preventDefault();
       var id=$(this).val();
       var dataId = $(this).data('id');
-    //   alert(dataId);
+      // alert(id);
       $.ajax({
                    type: "POST",
                    dataType: "JSON",
@@ -50,7 +64,7 @@ $(document).ready(function () {
 
                   success: function (response) {
                       if(response){
-                        if(response.check == '1'){
+                        if(response.check == 'Inventories'){
                       $('.in_id_'+dataId).html(response.html);
                       $('.in_id_'+dataId).show();
                       $('.procedure_id_'+dataId).hide();
