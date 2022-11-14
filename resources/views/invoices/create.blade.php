@@ -84,8 +84,9 @@
                                     <thead>
                                         <tr>
                                             <th scope="col" class="custom-th-width-20">@lang('Account Name')</th>
-                                            <th scope="col" class="custom-th-width-25">DropDown</th>
-                                            <th scope="col">@lang('Quantity')</th>
+                                            <th scope="col" class="custom-th-width-20">DropDown</th>
+                                            <th scope="col" class="custom-th-width-12">Available</th>
+                                            <th scope="col" class="custom-th-width-15">@lang('Quantity')</th>
                                             <th scope="col" class="custom-th-width-15">@lang('Price')</th>
                                             <th scope="col" class="custom-th-width-15">@lang('Sub Total')</th>
                                             <th scope="col" class="custom-white-space">@lang('Add / Remove')</th>
@@ -147,15 +148,26 @@
                                                 </select>
                                                 
                                             </td>
+
+                                            
+                                            <td>
+                                                <input  id="check_consume_0" type="text"  name="check_consume[]" class="form-control check_consume_0" value="" readonly> 
+                                            </td>
                                             {{-- <td>
                                                
                                                 
                                             </td> --}}
                                             <td>
+                                            
                                                 <input  id="quantity_0" type="number" step=".01" name="quantity[]" class="form-control quantity" value="" placeholder="@lang('Quantity')" required>
+                                                <input  id="uom_0" type="text" step=".01" name="uom[]" class="form-control uom_0" value="" disabled>
+                                                {{-- <label style="display:inline">a</label> --}}
+                                        
                                             </td>
                                             <td>
+                                              
                                                 <input id="price_0" type="number" step=".01" name="price[]" class="form-control price price_0" value="" placeholder="@lang('Price')" required>
+                                             
                                             </td>
                                             <td>
                                                 <input id="sub_total_0" type="number" step=".01" name="sub_total[]" class="form-control sub_total" value="0.00" placeholder="@lang('Sub Total')" readonly>
@@ -171,7 +183,7 @@
                                             <td colspan="3"></td>
                                             <td class="ambitious-right">@lang('Total')</td>
                                             <td>
-                                                <input type="number" step=".01" name="total" class="form-control total" value="{{ old('total', '0.00') }}" placeholder="@lang('Total')" readonly>
+                                                <input id="total" type="number" step=".01" name="total" class="form-control total" value="{{ old('total', '0.00') }}" placeholder="@lang('Total')" readonly>
                                             </td>
                                             <td></td>
                                         </tr>
@@ -191,7 +203,7 @@
                                             </td>
                                             <td></td>
                                         </tr>
-                                        <tr>
+                                        <tr hidden>
                                             <td colspan="2"></td>
                                             <td class="text-right">@lang('Vat')</td>
                                             <td class="text-right">
@@ -211,7 +223,7 @@
                                             <td colspan="3"></td>
                                             <td class="ambitious-right">@lang('Grand Total')</td>
                                             <td>
-                                                <input type="number" step=".01" name="grand_total" class="form-control grand_total" value="{{ old('grand_total', '0.00') }}" placeholder="@lang('Grand Total')" readonly>
+                                                <input id="grand_total" type="number" step=".01" name="grand_total" class="form-control grand_total" value="{{ old('grand_total', '0.00') }}" placeholder="@lang('Grand Total')" readonly>
                                             </td>
                                             <td></td>
                                         </tr>
@@ -227,7 +239,7 @@
                                             <td colspan="3"></td>
                                             <td class="ambitious-right">@lang('Due')</td>
                                             <td>
-                                                <input type="number" step=".01" name="due" class="form-control due" value="{{ old('due') }}" placeholder="@lang('Due')" readonly>
+                                                <input id="due" type="number" step=".01" name="due" class="form-control due" value="{{ old('due') }}" placeholder="@lang('Due')" readonly>
                                             </td>
                                             <td></td>
                                         </tr>

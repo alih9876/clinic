@@ -16,14 +16,16 @@ $(document).ready(function () {
         var inventories= $('.in_id').html();
         // alert(procedures);
        
-        $('#invoice').append('<tr><td><select  id="account_name_'+i+'" data-id="'+i+'" name="account_name[]" class="form-control account_name" required>'+account_name+'</select></td> <td><select style="width: 80%" id="procedure_id_'+i+'" data-id="'+i+'" name="procedure_id[]" class="form-control custom-width-50 procedure_id procedure_id_'+i+'">'+procedures+'</select>  <select style="width: 80%" id="in_id_'+i+'" data-id="'+i+'" name="in_id[]" class="form-control custom-width-50 in_id in_id_'+i+'">'+inventories+'</select></td>  <td><input  id="quantity_'+i+'" type="number" step=".01" name="quantity[]" class="form-control quantity" value="" placeholder="Quantity" required></td> <td><input id="price_'+i+'" type="number" step=".01" name="price[]" class="form-control price price_'+i+'" value="" placeholder="Price" required></td> <td><input id="sub_total_'+i+'" type="number" step=".01" name="sub_total[]" class="form-control sub_total" value="0.00" placeholder="Sub Total" readonly></td> <td><button type="button" class="btn btn-info m-add"><i class="fas fa-plus"></i></button><button type="button" class="btn btn-info m-remove"><i class="fas fa-trash"></i></button></td></tr>');
+        $('#invoice').append('<tr><td><select  id="account_name_'+i+'" data-id="'+i+'" name="account_name[]" class="form-control account_name" required>'+account_name+'</select></td> <td><select style="width: 80%" id="procedure_id_'+i+'" data-id="'+i+'" name="procedure_id[]" class="form-control custom-width-50 procedure_id procedure_id_'+i+'">'+procedures+'</select>  <select style="width: 80%" id="in_id_'+i+'" data-id="'+i+'" name="in_id[]" class="form-control custom-width-50 in_id in_id_'+i+'">'+inventories+'</select></td> </td> <td><input  id="check_consume_'+i+'" type="text"  name="check_consume[]" class="form-control check_consume_'+i+'" value="" readonly> </td>  <td><input  id="quantity_'+i+'" type="number" step=".01" name="quantity[]" class="form-control quantity" value="" placeholder="Quantity" required>  <input  id="uom_'+i+'" type="text" step=".01" name="uom[]" class="form-control uom_'+i+'" value="" disabled></td> <td><input id="price_'+i+'" type="number" step=".01" name="price[]" class="form-control price price_'+i+'" value="" placeholder="Price" required></td> <td><input id="sub_total_'+i+'" type="number" step=".01" name="sub_total[]" class="form-control sub_total" value="0.00" placeholder="Sub Total" readonly></td> <td><button type="button" class="btn btn-info m-add"><i class="fas fa-plus"></i></button><button type="button" class="btn btn-info m-remove"><i class="fas fa-trash"></i></button></td></tr>');
         $('.procedure_id_'+i).hide();
         $('.in_id_'+i).hide();
         $('#account_name_'+i).val('');
         $('#procedure_id_'+i).val('');
         $('#in_id_'+i).val('');
+        $('#check_consume_'+i).val('');
         $('#quantity_'+i).val('');
         $('#price_'+i).val('');
+        $('#uom_'+i).val('');
         $('#sub_total_'+i).val('');
       });
 
@@ -69,17 +71,42 @@ $(document).ready(function () {
                       $('.in_id_'+dataId).show();
                       $('.procedure_id_'+dataId).hide();
                       $('#check').val(response.check);
+                      $('.price_'+dataId).val('');
+                      $('#sub_total_'+dataId).val('');
+                      $('#quantity_'+dataId).val('');
+                      $('#total').val('');
+                      $('#grand_total').val('');
+                      $('#due').val('');
+                      $('#quantity_'+dataId).prop('disabled', false);
                         }
                         else{
                         $('.procedure_id_'+dataId).html(response.html);  
                         $('.procedure_id_'+dataId).show();   
                         $('.in_id_'+dataId).hide();  
                         $('#check').val(response.check); 
+                        $('.check_stock_'+dataId).val('');
+                        $('.check_consume_'+dataId).val('');
+                        $('.price_'+dataId).val('');
+                        $('#sub_total_'+dataId).val('');
+                        $('#quantity_'+dataId).val('');
+                        $('#total').val('');
+                        $('#grand_total').val('');
+                        $('#due').val('');
+                        $('#quantity_'+dataId).prop('disabled', false);
                         }
                       }else{
                         $('.in_id_'+dataId).html('');
                         $('.procedure_id_'+dataId).html('');
                         $('#check').val('');
+                        $('.check_stock_'+dataId).val('');
+                        $('.check_consume_'+dataId).val('');
+                        $('.price_'+dataId).val('');
+                        $('#sub_total_'+dataId).val('');
+                        $('#quantity_'+dataId).val('');
+                        $('#total').val('');
+                        $('#grand_total').val('');
+                        $('#due').val('');
+                        $('#quantity_'+dataId).prop('disabled', false);
                       }
                  
                }  
@@ -105,9 +132,29 @@ $(document).ready(function () {
               success: function (response) {
                   if(response){
                   $('.price_'+dataId).val(response.price);
+                  $('.uom_'+dataId).val(response.uom);
+                  $('.check_stock_'+dataId).val(response.stock);
+                  $('.check_consume_'+dataId).val(response.available);
+                  if(response.available == 0){
+                    // alert("0");
+                    $('#sub_total_'+dataId).val('');
+                    $('#quantity_'+dataId).val('');
+                    $('#total').val('');
+                    $('#grand_total').val('');
+                    $('#due').val('');
+                    $('#quantity_'+dataId).attr('disabled',true);
+                    $('.price_'+dataId).val('');
+                  }
+                  else{
+                    // alert("1");
+                    $('#quantity_'+dataId).removeAttr('disabled');
+                  }
                 //   $('.executive_zone_id_'+dataId).val(response.zone);
                   }else{
                     $('.price_'+dataId).val('');
+                    $('.check_stock_'+dataId).val('');
+                    $('.check_consume_'+dataId).val('');
+                    $('.uom_'+dataId).val('');
                 // $('.executive_zone_id_'+dataId).val('');
                   }
              
@@ -134,9 +181,12 @@ $(document).ready(function () {
               success: function (response) {
                   if(response){
                   $('.price_'+dataId).val(response.price);
+                  $('.uom_'+dataId).val(response.uom);
+                 
                 //   $('.executive_zone_id_'+dataId).val(response.zone);
                   }else{
                     $('.price_'+dataId).val('');
+                    $('.uom_'+dataId).val('');
                 // $('.executive_zone_id_'+dataId).val('');
                   }
              
