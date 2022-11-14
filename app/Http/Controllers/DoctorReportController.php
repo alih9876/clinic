@@ -6,10 +6,12 @@ use Illuminate\Http\Request;
 use App\Models\DoctorDetail;
 use App\Models\PatientAppointment;
 use App\Models\paid_payment;
+use App\Models\Invoice;
 use App\Exports\ReportExport;
 use App\Models\InvoiceItem;
 use App\Models\Payment;
 use App\Models\User;
+
 use Carbon\Carbon;
 use DB;
 use App\Models\Currency;
@@ -17,8 +19,7 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class DoctorReportController extends Controller
 {
-    //
-
+   
 
     public function index(Request $request)
     {
@@ -77,6 +78,36 @@ class DoctorReportController extends Controller
    }
 
 
+
+
+   public function DailyReport(Request $request)
+    {
+
+       
+        // $doctors = User::role('Doctor')->where('status', '1')->get(['id', 'name']);
+        $currency = Currency::where('enabled',1)->first();
+        $date = Carbon::parse($request->date)
+        ->toDateTimeString();
+      
+
+        $docs =  Invoice::where('invoice_date', $date)->get();
+
+        $summary =  Invoice::groupBy('invoice_date')
+        ->where('invoice_date', $date)
+        ->selectRaw('sum(total) as sum, invoice_date')
+        ->selectRaw('sum(paid) as paid, invoice_date')
+        ->selectRaw('sum(due) as due, invoice_date')
+        ->first();
+
+        $credit =  Payment::groupBy('payment_date')
+        ->where('payment_date', $date)
+        ->selectRaw('sum(amount) as credit, payment_date')
+       
+        ->first();
+// dd($credit);
+
+        return view('daily-report.index' ,compact('docs','currency', 'summary','credit') );
+   }
    
   
 }

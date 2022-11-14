@@ -19,7 +19,8 @@ class Invoice extends Model
         'total_discount',
         'grand_total',
         'paid',
-        'due'
+        'due',
+        'doctor_details'
     ];
 
     public function inventoryconsumes()
@@ -31,6 +32,11 @@ class Invoice extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function doctor_details()
+    {
+        return $this->belongsTo(DoctorDetail::class,'doctor_id', 'user_id');
     }
 
     public function insurance()

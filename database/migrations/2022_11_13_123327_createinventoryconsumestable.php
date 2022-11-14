@@ -23,6 +23,7 @@ class Createinventoryconsumestable extends Migration
             $table->foreign('invoice_id')->references('id')->on('invoices')->onDelete('cascade');
             $table->bigInteger('user_id')->unsigned()->nullable();
             $table->bigInteger('patient_id')->unsigned()->nullable();
+            
             $table->timestamps();
         });
     }

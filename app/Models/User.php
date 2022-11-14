@@ -96,6 +96,8 @@ class User extends Authenticatable
     }
 
 
+    
+
     public function patient()
     {
         return $this->hasMany(PatientAppointment::class,'user_id');

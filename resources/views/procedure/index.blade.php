@@ -39,7 +39,7 @@
                         </thead>
                         <tbody>
                             @foreach ($data as $uoms)
-                            {{-- @if($uoms->uom) --}}
+                            @if($uoms->category)
                                 <tr>
                                     <td>{{ $uoms->id }}</td>
                                     <td>{{ $uoms->name }}</td>
@@ -57,7 +57,7 @@
                                       
                                     </td>
                                 </tr>
-                                {{-- @endif --}}
+                                @endif
                             @endforeach
                         </tbody>
                     </table>
