@@ -65,7 +65,10 @@ class InvoiceController extends Controller
         $id=$request->id;
         $check=$request->check;
         $check2= 0;
+        $uom='';
       
+        // dd( $check);
+        // exit; 
         if($check == "Inventories"){
             $inventory=HospitalInventory::where('id',$id)->first();
             $inventory_consume = InventoryConsume::where('inventory_id',$id)->get();
@@ -86,7 +89,7 @@ class InvoiceController extends Controller
                     else{
                     $uom= '';
                     }
-                    $per = $price.''.$uom;
+                    // $per = $price.''.$uom;
                 }
                 else{
                     $check2 = 0;
@@ -97,28 +100,29 @@ class InvoiceController extends Controller
                     else{
                     $uom =  '' ;
                     }
-                    $per = $price.''.$uom;
+                    // $per = $price.''.$uom;
                 }
               
             }
         }
         else if($check == "Procedures"){
+          
             $procedure=Procedure::where('id',$id)->first();
+         
             if($procedure != null){
                 $price = $procedure->price;
                 $uom = $procedure->uom->name;
-                $per = $price.''.$uom;
+                // $per = $price.''.$uom;
             }
         }
-        // dd( $per);
-        // exit; 
+     
 
         $output = array(
             'price' =>  $price,
             'check' => $check2,
             'stock' => $stock,
             'consume' => $consume,
-            'per' => $per,
+            // 'per' => $per,
             'uom' => $uom,
             'available' => $available
         );
@@ -212,18 +216,33 @@ class InvoiceController extends Controller
      */
     public function edit(Invoice $invoice)
     {
-        
+        $invoice_count=0;
         $invoice_id = $invoice->id;
+        $inventory_consumes=InventoryConsume::where('invoice_id',$invoice_id)->get();
+        if( $inventory_consumes != null){
+        foreach ( $inventory_consumes as $key => $consume) {
+            $consume->delete();
+            // dd( $consumes);
+            // exit;
+        }
+    }
+      
         $inventories = HospitalInventory::all();
-        // dd($inventory_consume->id);
-        // exit;
+        $invoice_items = InvoiceItem::where('invoice_id',$invoice_id)->get();
+        if(!$invoice_items->isEmpty()){
+            $invoice_count=count($invoice_items)-1;
+            }
+            else{
+            $invoice_count=count($invoice_items);
+            }
+      
         $accountHeaders = AccountHeader::where('type', 'Debit')->where('status', '1')->get();
         $insurances = Insurance::where('status', '1')->get();
         $procedures = Procedure::all();
         $doctors = User::role('Doctor')->where('status', '1')->get(['id', 'name']);
         $patients = User::role('Patient')->where('company_id', session('company_id'))->get(['id', 'name']);
         // $patients = User::role('Patient')->where('company_id', session('company_id'))->where('status', '1')->get(['id', 'name']);
-        return view('invoices.edit', compact('inventories','procedures','accountHeaders', 'insurances', 'invoice', 'patients','doctors'));
+        return view('invoices.edit', compact('invoice_count','inventories','procedures','accountHeaders', 'insurances', 'invoice', 'patients','doctors'));
     }
 
     /**
@@ -298,6 +317,7 @@ class InvoiceController extends Controller
             $invoiceItems = [];
             $inventories = [];
             $total = 0;
+            $available = 0;
           
           
             foreach ($request->account_name as $key => $value) {
@@ -358,6 +378,7 @@ class InvoiceController extends Controller
             $stock = 0;
             $old=0;
             $old2=0;
+            $available=0;
           
             // dd($request->check_consume[$key]);
             // exit;
@@ -366,7 +387,7 @@ class InvoiceController extends Controller
           if($inventorystock != null){
             $stock = $inventorystock->quantity;
           }
-      
+    
           if($inventoryconsume == null){
           
             if($stock >= (int)$request->quantity[$key]){
@@ -392,6 +413,8 @@ class InvoiceController extends Controller
             'updated_at' => now()
         ];
        
+        $total += $itemTotal;
+
         $invoiceItems2 = [
             'company_id' => session('company_id'),
             'invoice_id' => $invoice->id,
@@ -407,16 +430,19 @@ class InvoiceController extends Controller
         ];
 
         InvoiceItem::insert($invoiceItems2);
-        $total += $itemTotal;
-       
+     
         InventoryConsume::insert($inventories); 
 
         $hospital_inventories = HospitalInventory::where('id',$request->in_id[$key])->first();
         $hospital_consumes = InventoryConsume::where('inventory_id',$request->in_id[$key])->get();
+    
+     
         if($hospital_consumes != null){
+
             foreach ($hospital_consumes as $key => $value) {
                $old +=$value->quantity;
             }
+         
         }
         if( $hospital_inventories != null){
             $stock= $hospital_inventories->quantity;
@@ -427,8 +453,12 @@ class InvoiceController extends Controller
                 'quantity_available' => $available,
             ];
 
+          
         $hospital_inventories->update($array);
         }
+
+       
+      
 
         $grandTotal = round($total, 2);
         $totalDiscount = round($request->total_discount, 2);
@@ -537,6 +567,8 @@ class InvoiceController extends Controller
 
         $hospital_inventories->update($array);
         }
+      
+      
 
         $grandTotal = round($total, 2);
         $totalDiscount = round($request->total_discount, 2);
@@ -570,6 +602,7 @@ class InvoiceController extends Controller
     }
         }
         }
+   
       if($invoice->id != null){
         if($grandTotal - $request->paid == 0 || $grandTotal - $request->paid == '0'){
             $status = '1';

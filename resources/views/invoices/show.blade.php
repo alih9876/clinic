@@ -73,8 +73,8 @@
                                     <table class="table table-striped">
                                         <thead>
                                             <tr>
-                                                <th scope="col" class="custom-th-width-20">@lang('Account Name')</th>
-                                                <th scope="col" class="custom-th-width-25">@lang('Description')</th>
+                                                <th scope="col" class="custom-th-width-20">Item Type</th>
+                                                <th scope="col" class="custom-th-width-25">Item Name</th>
                                                 <th scope="col">@lang('Quantity')</th>
                                                 <th scope="col">@lang('Price')</th>
                                                 <th scope="col" class="custom-th-width-15">@lang('Sub Total')</th>
@@ -83,8 +83,17 @@
                                         <tbody>
                                             @foreach ($invoice->invoiceItems as $invoiceItem)
                                                 <tr>
-                                                    <td>{{ $invoiceItem->account_name }}</td>
-                                                    <td>{{ $invoiceItem->description }}</td>
+                                                    <td>{{ $invoiceItem->invoice_type }}</td>
+                                                    @if ($invoiceItem->invoice_type == "Procedures")
+                                                        @if ($invoiceItem->procedure != null)
+                                                          <td>{{ $invoiceItem->procedure->name }}</td>
+                                                        @endif
+                                                    @else
+                                                         @if ($invoiceItem->inventory != null)
+                                                          <td>{{ $invoiceItem->inventory->name }}</td>
+                                                        @endif
+                                                    @endif
+                                                  
                                                     <td>{{ $invoiceItem->quantity }}</td>
                                                     <td>{{ $invoiceItem->price }}</td>
                                                     <td>{{ $invoiceItem->total }}</td>

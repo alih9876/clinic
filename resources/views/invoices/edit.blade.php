@@ -23,6 +23,7 @@
         </div>
     </div>
 </section>
+
 <div class="row">
     <div class="col-12">
         <div class="card">
@@ -98,8 +99,10 @@
                                         </tr>
                                     </thead>
                                     <tbody>
+                                        <input  class="form-control" type="hidden" id="old_invoice_count" value="{{$invoice_count}}"/>
                                         @if (old('account_name'))
                                             @foreach (old('account_name') as $key => $value)
+
                                                 <tr>
                                                     <td>
                                                         <select name="account_name[]" class="form-control select2" required>
@@ -129,6 +132,9 @@
                                             @endforeach
                                         @else
                                             @foreach ($invoice->invoiceItems as $key=> $invoiceItem)
+                                            <style>
+                                            
+                                            </style>
                                                 <tr>
                                                     <td>
                                                         <select  id="account_name_{{$key}}" data-id="{{$key}}" name="account_name[]" class="form-control account_name" required>
@@ -147,86 +153,47 @@
                                                         </select>
                                                     </td> --}}
                                                     <td>
+                                                        @if ($invoiceItem->invoice_type == "Procedures")
+                                                        <script>
+                                                            $('#in_id_'+{{$key}}).style.display="none";
+                                                        </script>
+                                                        @endif 
+                                                     
                                                         <input  id="check" type="hidden"  name="check" class="form-control check" value="">
-                                                        @if($invoiceItem->invoice_type == "Procedures")
-                                                        <select style="width: 80%" id="procedure_id_{{$key}}" data-id="{{$key}}" name="procedure_id[]" class="form-control custom-width-50 procedure_id procedure_id_{{$key}}">
+                                                        <select style="@if ($invoiceItem->invoice_type == "Inventories") display:none; @endif width: 80%" id="procedure_id_{{$key}}" data-id="{{$key}}" name="procedure_id[]" class="form-control custom-width-50 procedure_id procedure_id_{{$key}}">
                                                             <option value="">Select</option>
                                                             @foreach ($procedures as $p)
                                                             <option value="{{ $p->id }}" @if($invoiceItem->procedure_id == $p->id) selected @endif>{{ $p->name }}</option>
                                                             @endforeach
                                                         </select>
-                                                        @else
-                                                        <select style="width: 80%" id="in_id_{{$key}}" data-id="{{$key}}" name="in_id[]" class="form-control custom-width-50 in_id in_id_{{$key}}">
+                                                        <select style="@if ($invoiceItem->invoice_type == "Procedures") display:none; @endif width: 80%" id="in_id_{{$key}}" data-id="{{$key}}" name="in_id[]" class="form-control custom-width-50 in_id in_id_{{$key}}">
                                                             <option value="">Select</option>
                                                             @foreach ($inventories as $i)
                                                             <option value="{{ $i->id }}" @if($invoiceItem->inventory_id == $i->id) selected @endif>{{ $i->name }}</option>
                                                             @endforeach
                                                         </select>  
-                                                        @endif
-
                                                     </td>
                                                     <td>
-                                                        @if ($invoiceItem->inventory != null)
-                                                        <input  id="check_consume_{{$key}}" type="text"  name="check_consume[]" class="form-control check_consume_{{$key}}" value="{{$invoiceItem->inventory->quantity_available}}" readonly> 
-                                                        @else
+                                                        {{-- <input  id="check_consume_{{$key}}" type="text"  name="check_consume[]" class="form-control check_consume_{{$key}}" value="{{$invoiceItem->inventory->quantity_available}}" readonly>  --}}
+                                        
                                                         <input  id="check_consume_{{$key}}" type="text"  name="check_consume[]" class="form-control check_consume_{{$key}}" value="" readonly> 
-                                                        @endif
-                                                      
                                                     </td>
                                                    
                                                    
                                                    
                                                     <td>
-                                                        @if ($invoiceItem->invoice_type == "Procedures")
-                                                        <input  data_id="{{$key}}"  id="quantity_{{$key}}" type="number" step=".01" name="quantity[]" class="form-control quantity quantity_{{$key}}" value="{{ $invoiceItem->quantity }}" placeholder="@lang('Quantity')" required>
-                                                             @if ($invoiceItem->procedure->uom != null)
-                                                        <input  id="uom_{{$key}}" type="text" step=".01" name="uom[]" class="form-control uom_{{$key}}" value="{{ $invoiceItem->procedure->uom->name}}" disabled>
-                                                             @else
+                        
+                                                        <input id="quantity_{{$key}}" type="number" step=".01" name="quantity[]" class="form-control quantity quantity_{{$key}}" value="" placeholder="@lang('Quantity')" required>
+                                                    
                                                         <input  id="uom_{{$key}}" type="text" step=".01" name="uom[]" class="form-control uom_{{$key}}" value="" disabled>
-                                                             @endif
-                                                        @else
-                                                            @if($invoiceItem->inventory != null)
-                                                                @if ($invoiceItem->inventory->quantity_available == 0)
-                                                                <input data-id="{{$key}}" id="quantity_{{$key}}" disabled type="number" step=".01" name="quantity[]" class="form-control quantity quantity_{{$key}}" value="" placeholder="@lang('Quantity')" required>
-                                                                     @if ($invoiceItem->inventory->uom != null)
-                                                                        <input  id="uom_{{$key}}" type="text" step=".01" name="uom[]" class="form-control uom_{{$key}}" value="{{ $invoiceItem->inventory->uom->name}}" disabled>
-                                                                     @else
-                                                                        <input  id="uom_{{$key}}" type="text" step=".01" name="uom[]" class="form-control uom_{{$key}}" value="" disabled>
-                                                                     @endif
-                                                                @else
-                                                                <input data-id="{{$key}}" id="quantity_{{$key}}" type="number" step=".01" name="quantity[]" class="form-control quantity quantity_{{$key}}" value="" placeholder="@lang('Quantity')" required>
-                                                                     @if ($invoiceItem->inventory->uom != null)
-                                                                        <input  id="uom_{{$key}}" type="text" step=".01" name="uom[]" class="form-control uom_{{$key}}" value="{{ $invoiceItem->inventory->uom->name}}" disabled>
-                                                                    @else
-                                                                         <input  id="uom_{{$key}}" type="text" step=".01" name="uom[]" class="form-control uom_{{$key}}" value="" disabled>
-                                                                    @endif
-                                                                @endif
-                                                            @endif
-                                                     
-                                                         
-                                                        @endif
                                                        
                                                     </td>
-                                                    <td> 
-                                                         @if ($invoiceItem->invoice_type == "Procedures")
-                                                        <input id="price_{{$key}}" type="number" step=".01" name="price[]" class="form-control price  price_{{$key}}" value="{{ $invoiceItem->price }}" placeholder="@lang('Price')" required>
-                                                        @else
-                                                            @if($invoiceItem->inventory != null)
-                                                                @if($invoiceItem->inventory->quantity_available == 0)
-                                                                    <input id="price_{{$key}}" type="number" step=".01" name="price[]" class="form-control price  price_{{$key}}" value="" placeholder="@lang('Price')" required>
-                                                                @else
-                                                                    <input id="price_{{$key}}" type="number" step=".01" name="price[]" class="form-control price  price_{{$key}}" value="{{ $invoiceItem->price }}" placeholder="@lang('Price')" required>
-                                                                @endif
-                                                            @endif
-                                                        @endif
+                                                    <td>
+                                                        <input id="price_{{$key}}" type="number" step=".01" name="price[]" class="form-control price price_{{$key}}" value="{{ $invoiceItem->price }}" placeholder="@lang('Price')" required>
                                                     </td>
                                                     <td>
-                                                        @if ($invoiceItem->invoice_type == "Procedures")
-                                                        <input  id="sub_total_{{$key}}" type="number" step=".01" name="sub_total[]" class="form-control sub_total" value="{{ $invoiceItem->total }}" placeholder="@lang('Sub Total')" readonly>
-                                                        @else
-                                                            
-                                                        <input  id="sub_total_{{$key}}" type="number" step=".01" name="sub_total[]" class="form-control sub_total" value="0.00" placeholder="@lang('Sub Total')" readonly>
-                                                        @endif
+                                                        <input id="sub_total_{{$key}}" type="number" step=".01" name="sub_total[]" class="form-control sub_total" value="0.00" placeholder="@lang('Sub Total')" readonly>
+                                                        {{-- <input type="number" step=".01" name="sub_total[]" class="form-control sub_total" value="{{ $invoiceItem->total }}" placeholder="@lang('Sub Total')" readonly> --}}
                                                     </td>
                                                     <td>
                                                         <button type="button" class="btn btn-info m-add"><i class="fas fa-plus"></i></button>
@@ -269,11 +236,8 @@
                                             <td colspan="3"></td>
                                             <td class="ambitious-right">@lang('Total')</td>
                                             <td>
-                                                @if ($invoiceItem->invoice_type == "Procedures")
-                                                <input type="number" step=".01" name="total" class="form-control total" value="{{ old('total', $invoice->total) }}" placeholder="@lang('Total')" readonly>
-                                                @else
-                                                <input type="number" step=".01" name="total" class="form-control total" value="{{ old('total') }}" placeholder="@lang('Total')" readonly>
-                                                @endif
+                                                <input id="total" type="number" step=".01" name="total" class="form-control total" value="{{ old('total','0.00') }}" placeholder="@lang('Total')" readonly>
+                                                {{-- <input type="number" step=".01" name="total" class="form-control total" value="{{ old('total', $invoice->total) }}" placeholder="@lang('Total')" readonly> --}}
                                             </td>
                                             <td></td>
                                         </tr>
@@ -285,19 +249,13 @@
                                                     <div class="input-group-prepend">
                                                         <span class="input-group-text">%</span>
                                                     </div>
-                                                    @if ($invoiceItem->invoice_type == "Procedures")
-                                                    <input type="number" step=".01" name="discount_percentage" value="{{ old('discount_percentage', $invoice->discount_percentage) }}" class="form-control discount_percentage" placeholder="%">
-                                                    @else
-                                                    <input type="number" step=".01" name="discount_percentage" value="{{ old('discount_percentage') }}" class="form-control discount_percentage" placeholder="%">
-                                                    @endif
+                                                    <input id="discount_percentage" type="number" step=".01" name="discount_percentage" value="{{ old('discount_percentage', '0.00') }}" class="form-control discount_percentage" placeholder="%">
+                                                    {{-- <input type="number" step=".01" name="discount_percentage" value="{{ old('discount_percentage', $invoice->discount_percentage) }}" class="form-control discount_percentage" placeholder="%"> --}}
                                                 </div>
                                             </td>
                                             <td>
-                                                @if ($invoiceItem->invoice_type == "Procedures")
-                                                <input type="number" step=".01" name="total_discount" class="form-control discount" value="{{ old('total_discount', $invoice->total_discount) }}" placeholder="@lang('Total Discount')">
-                                                @else
-                                                <input type="number" step=".01" name="total_discount" class="form-control discount" value="{{ old('total_discount') }}" placeholder="@lang('Total Discount')">
-                                                @endif
+                                                <input type="number" step=".01" name="total_discount" class="form-control discount" value="{{ old('total_discount', '0.00') }}" placeholder="@lang('Total Discount')">
+                                                {{-- <input type="number" step=".01" name="total_discount" class="form-control discount" value="{{ old('total_discount', $invoice->total_discount) }}" placeholder="@lang('Total Discount')"> --}}
                                             </td>
                                             <td></td>
                                         </tr>
@@ -321,19 +279,16 @@
                                             <td colspan="3"></td>
                                             <td class="ambitious-right">@lang('Grand Total')</td>
                                             <td>
-                                                @if ($invoiceItem->invoice_type == "Procedures")
-                                                <input type="number" step=".01" name="grand_total" class="form-control grand_total" value="{{ old('grand_total', $invoice->grand_total) }}" placeholder="@lang('Grand Total')" readonly>
-                                                @else
-                                                <input type="number" step=".01" name="grand_total" class="form-control grand_total" value="{{ old('grand_total') }}" placeholder="@lang('Grand Total')" readonly>
-                                                @endif
+                                                <input id="grand_total" type="number" step=".01" name="grand_total" class="form-control grand_total" value="{{ old('grand_total', '0.00') }}" placeholder="@lang('Grand Total')" readonly>
+                                                {{-- <input type="number" step=".01" name="grand_total" class="form-control grand_total" value="{{ old('grand_total', $invoice->grand_total) }}" placeholder="@lang('Grand Total')" readonly> --}}
                                             </td>
                                             <td></td>
                                         </tr>
                                         <tr>
                                             <td colspan="3"></td>
-                                            <td class="ambitious-right">@lang('Paid')</td>
+                                            <td class="ambitious-right">@lang('Paid')<b class="ambitious-crimson">*</b></td>
                                             <td>
-                                                <input type="number" step=".01" name="paid" class="form-control paid" value="{{ old('paid') }}" placeholder="@lang('Paid')">
+                                                <input id="paid" type="number" step=".01" name="paid" class="form-control paid" value="{{ old('paid') }}" placeholder="@lang('Paid')" required>
                                                 {{-- <input type="number" step=".01" name="paid" class="form-control paid" value="{{ old('paid', $invoice->paid) }}" placeholder="@lang('Paid')"> --}}
                                             </td>
                                             <td></td>
@@ -342,7 +297,8 @@
                                             <td colspan="3"></td>
                                             <td class="ambitious-right">@lang('Due')</td>
                                             <td>
-                                                <input type="number" step=".01" name="due" class="form-control due" value="{{ old('due', $invoice->due) }}" placeholder="@lang('Due')" readonly>
+                                                <input id="due" type="number" step=".01" name="due" class="form-control due" value="{{ old('due') }}" placeholder="@lang('Due')" readonly>
+                                                {{-- <input type="number" step=".01" name="due" class="form-control due" value="{{ old('due', $invoice->due) }}" placeholder="@lang('Due')" readonly> --}}
                                             </td>
                                             <td></td>
                                         </tr>

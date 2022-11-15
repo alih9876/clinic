@@ -16,13 +16,17 @@ $(document).ready(function () {
         $('#invoice').html('');
 
     $(document).on('click', '.m-add', function () {
-        ++i;
+        // ++i;
         var account_name= $('.account_name').html();
         var procedures= $('.procedure_id').html();
         var inventories= $('.in_id').html();
+        var old_invoice_count=  $('#old_invoice_count').val();
+        i=old_invoice_count;
+        ++i;
+        $('#old_invoice_count').val(i)
         // alert(procedures);
        
-        $('#invoice').append('<tr><td><select  id="account_name_'+i+'" data-id="'+i+'" name="account_name[]" class="form-control account_name" required>'+account_name+'</select></td> <td><select style="width: 80%" id="procedure_id_'+i+'" data-id="'+i+'" name="procedure_id[]" class="form-control custom-width-50 procedure_id procedure_id_'+i+'">'+procedures+'</select>  <select style="width: 80%" id="in_id_'+i+'" data-id="'+i+'" name="in_id[]" class="form-control custom-width-50 in_id in_id_'+i+'">'+inventories+'</select></td> </td> <td><input  id="check_consume_'+i+'" type="text"  name="check_consume[]" class="form-control check_consume_'+i+'" value="" readonly> </td>  <td><input  id="quantity_'+i+'" type="number" step=".01" name="quantity[]" class="form-control quantity" value="" placeholder="Quantity" required>  <input  id="uom_'+i+'" type="text" step=".01" name="uom[]" class="form-control uom_'+i+'" value="" disabled></td> <td><input id="price_'+i+'" type="number" step=".01" name="price[]" class="form-control price price_'+i+'" value="" placeholder="Price" required></td> <td><input id="sub_total_'+i+'" type="number" step=".01" name="sub_total[]" class="form-control sub_total" value="0.00" placeholder="Sub Total" readonly></td> <td><button type="button" class="btn btn-info m-add"><i class="fas fa-plus"></i></button><button type="button" class="btn btn-info m-remove"><i class="fas fa-trash"></i></button></td></tr>');
+        $('#invoice').append('<tr><td><select  id="account_name_'+i+'" data-id="'+i+'" name="account_name[]" class="form-control account_name" required>'+account_name+'</select></td> <td><select style="width: 80%" id="procedure_id_'+i+'" data-id="'+i+'" name="procedure_id[]" class="form-control custom-width-50 procedure_id procedure_id_'+i+'">'+procedures+'</select>  <select style="width: 80%" id="in_id_'+i+'" data-id="'+i+'" name="in_id[]" class="form-control custom-width-50 in_id in_id_'+i+'">'+inventories+'</select></td> </td> <td><input  id="check_consume_'+i+'" type="text"  name="check_consume[]" class="form-control check_consume_'+i+'" value="" readonly> </td>  <td><input  id="quantity_'+i+'" type="number" step=".01" name="quantity[]" class="form-control quantity quantity_'+i+'" value="" placeholder="Quantity" required>  <input  id="uom_'+i+'" type="text" step=".01" name="uom[]" class="form-control uom_'+i+'" value="" disabled></td> <td><input id="price_'+i+'" type="number" step=".01" name="price[]" class="form-control price price_'+i+'" value="" placeholder="Price" required></td> <td><input id="sub_total_'+i+'" type="number" step=".01" name="sub_total[]" class="form-control sub_total" value="0.00" placeholder="Sub Total" readonly></td> <td><button type="button" class="btn btn-info m-add"><i class="fas fa-plus"></i></button><button type="button" class="btn btn-info m-remove"><i class="fas fa-trash"></i></button></td></tr>');
         $('.procedure_id_'+i).hide();
         $('.in_id_'+i).hide();
         $('#quantity_'+i).prop('disabled', true);
@@ -72,6 +76,7 @@ $(document).ready(function () {
                   data:{id:id},
 
                   success: function (response) {
+                    // alert(response.check)
                       if(response){
                         if(response.check == 'Inventories'){
                       $('.in_id_'+dataId).html(response.html);
@@ -126,6 +131,9 @@ $(document).ready(function () {
   var id=$(this).val();
   var dataId = $(this).data('id');
   var check = $('#check').val();
+  if(check == null || check == ""){
+    check = "Inventories";
+  }
 //   alert(check);
   $.ajax({
                type: "POST",
@@ -155,6 +163,11 @@ $(document).ready(function () {
                   else{
                     // alert("1");
                     $('#quantity_'+dataId).removeAttr('disabled');
+                    $('#sub_total_'+dataId).val('');
+                    $('#quantity_'+dataId).val('');
+                    $('#grand_total').val('');
+                    $('#due').val('');
+                    $('#total').val('');
                   }
                 //   $('.executive_zone_id_'+dataId).val(response.zone);
                   }else{
@@ -162,6 +175,11 @@ $(document).ready(function () {
                     $('.check_stock_'+dataId).val('');
                     $('.check_consume_'+dataId).val('');
                     $('.uom_'+dataId).val('');
+                    $('#sub_total_'+dataId).val('');
+                    $('#quantity_'+dataId).val('');
+                    $('#grand_total').val('');
+                    $('#due').val('');
+                    $('#total').val('');
                 // $('.executive_zone_id_'+dataId).val('');
                   }
              
@@ -175,6 +193,10 @@ $(document).ready(function () {
   var id=$(this).val();
   var dataId = $(this).data('id');
   var check = $('#check').val();
+  if(check == null || check == ""){
+    check = "Procedures";
+  }
+ 
 
   $.ajax({
                type: "POST",
@@ -186,14 +208,28 @@ $(document).ready(function () {
               data:{id:id,check:check},
 
               success: function (response) {
+              
                   if(response){
+                  
                   $('.price_'+dataId).val(response.price);
                   $('.uom_'+dataId).val(response.uom);
+                  $('#quantity_'+dataId).prop('disabled', false);
+                  $('#sub_total_'+dataId).val('');
+                  $('#quantity_'+dataId).val('');
+                  $('#grand_total').val('');
+                  $('#due').val('');
+                  $('#total').val('');
                  
                 //   $('.executive_zone_id_'+dataId).val(response.zone);
                   }else{
                     $('.price_'+dataId).val('');
                     $('.uom_'+dataId).val('');
+                    $('#quantity_'+dataId).prop('disabled', false);
+                    $('#sub_total_'+dataId).val('');
+                    $('#quantity_'+dataId).val('');
+                    $('#grand_total').val('');
+                    $('#due').val('');
+                    $('#total').val('');
                 // $('.executive_zone_id_'+dataId).val('');
                   }
              
