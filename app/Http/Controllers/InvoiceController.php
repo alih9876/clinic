@@ -625,6 +625,7 @@ class InvoiceController extends Controller
         else{
             $status = '0';
         }
+        $status = 0;
         $paid_data = [
             'user_id' => (int)$request->user_id,
            'doctor_id' => $request->doctor_id,

@@ -123,8 +123,3 @@
     </div>
 @include('layouts.delete_modal')
 @endsection
-
-
-
-03067436360
-farhan ilays
