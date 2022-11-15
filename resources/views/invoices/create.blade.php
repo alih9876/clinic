@@ -83,8 +83,8 @@
                                 <table id="t1" class="table">
                                     <thead>
                                         <tr>
-                                            <th scope="col" class="custom-th-width-20">@lang('Account Name')</th>
-                                            <th scope="col" class="custom-th-width-20">DropDown</th>
+                                            <th scope="col" class="custom-th-width-20">Item Type</th>
+                                            <th scope="col" class="custom-th-width-20">Items</th>
                                             <th scope="col" class="custom-th-width-12">Available</th>
                                             <th scope="col" class="custom-th-width-15">@lang('Quantity')</th>
                                             <th scope="col" class="custom-th-width-15">@lang('Price')</th>

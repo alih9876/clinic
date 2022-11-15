@@ -31,14 +31,15 @@
                         <div class="invoice p-3 mb-3">
                             <div class="row">
                                 <div class="col-12">
-                                    <h4>
-                                        <img src="{{ $company->company_logo }}" class="custom-wi-he" alt=""> {{ $company->company_name }}
+                                    <h4 >
+                                        <img  src="{{ asset('assets/images/'.$data->logo) }}" width="100px">
+                                        {{-- <img src="{{ $company->company_logo }}" class="custom-wi-he" alt=""> {{ $company->company_name }} --}}
                                     </h4>
                                 </div>
                             </div>
                             <div class="row invoice-info">
                                 <div class="col-sm-4 invoice-col">
-                                    @lang('From')
+                                    <h5>From:</h5>
                                     <address>
                                         <strong>{{ $company->company_name }}</strong><br>
                                         @if ($company->company_address)
@@ -51,7 +52,7 @@
                                     </address>
                                 </div>
                                 <div class="col-sm-4 invoice-col">
-                                    @lang('To')
+                                    <h5>To:</h5>
                                     <address>
                                         <strong>{{ $invoice->user->name }}</strong><br />
                                         @if ($invoice->user->address)
@@ -64,9 +65,21 @@
                                     </address>
                                 </div>
                                 <div class="col-sm-4 invoice-col">
-                                    @lang('Invoice') #{{ str_pad($invoice->id, 4, '0', STR_PAD_LEFT) }}<br>
-                                    @lang('Date'): {{ date($companySettings->date_format ?? 'Y-m-d', strtotime($invoice->invoice_date)) }}<br>
+                                    Invoice #{{ str_pad($invoice->id, 4, '0', STR_PAD_LEFT) }}<br>
+                                    Invoice Date: {{ date($companySettings->date_format ?? 'Y-m-d', strtotime($invoice->invoice_date)) }}<br>
+                                    @if ($invoice->doctor_details->user != null)
+                                    <div style="font-weight: bold; float:left; padding-right:3px">Doctor:</div>   <div>{{ $invoice->doctor_details->user->name}}</div><br>
+                                    @else
+                                    <div style="font-weight: bold; float:left; padding-right:3px">Doctor:</div> {{""}}<br>
+                                    @endif
+                                    @if ($invoice->doctor_details != null)
+                                    <div style="font-weight: bold; float:left; padding-right:3px">Doctor Share:</div>   <div>{{ $invoice->doctor_details->doctor_share}}</div><br>
+                                    @else
+                                    <div style="font-weight: bold; float:left; padding-right:3px">Doctor Share:</div> {{""}}<br>
+                                    @endif
+                                  
                                 </div>
+                                
                             </div>
                             <div class="row">
                                 <div class="col-12 table-responsive">
@@ -93,8 +106,20 @@
                                                           <td>{{ $invoiceItem->inventory->name }}</td>
                                                         @endif
                                                     @endif
-                                                  
-                                                    <td>{{ $invoiceItem->quantity }}</td>
+                                                  @if ($invoiceItem->inventory != null)
+                                                      @if ($invoiceItem->inventory->uom != null)
+                                                      <td>{{ $invoiceItem->quantity }}{{" "}}{{$invoiceItem->inventory->uom->name}}</td>
+                                                      @else
+                                                      <td>{{ $invoiceItem->quantity }}{{" "}}{{""}}</td>
+                                                      @endif
+                                                  @else
+                                                     {{-- @if ($invoiceItem->procedure>uom != null)
+                                                     <td>{{ $invoiceItem->quantity }}{{" "}}{{$invoiceItem->procedure->uom->name}}</td>
+                                                     @else --}}
+                                                     <td>{{ $invoiceItem->quantity }}</td>
+                                                    {{-- @endif --}}
+                                                  @endif
+                                                 
                                                     <td>{{ $invoiceItem->price }}</td>
                                                     <td>{{ $invoiceItem->total }}</td>
                                                 </tr>

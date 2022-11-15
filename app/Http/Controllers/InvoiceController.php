@@ -8,6 +8,7 @@ use App\Models\Insurance;
 use App\Models\Procedure;
 use App\Models\paid_payment;
 use App\Models\HospitalInventory;
+use App\Models\ApplicationSetting;
 use App\Models\InventoryConsume;
 use App\Models\Invoice;
 use App\Models\InvoiceItem;
@@ -204,8 +205,9 @@ class InvoiceController extends Controller
             return redirect()->route('dashboard');
         
         $company = Company::find($invoice->company_id);
+        $data = ApplicationSetting::where('id',1)->first();
         $company->setSettings();
-        return view('invoices.show', compact('company', 'invoice'));
+        return view('invoices.show', compact('company', 'invoice','data'));
     }
 
     /**
@@ -221,14 +223,27 @@ class InvoiceController extends Controller
         $inventory_consumes=InventoryConsume::where('invoice_id',$invoice_id)->get();
         if( $inventory_consumes != null){
         foreach ( $inventory_consumes as $key => $consume) {
+            $consume_del=$consume->quantity;
+            $current_inventory = HospitalInventory::where('id',$consume->inventory_id)->first();
+            $used = (int)$current_inventory->quantity_consumed;
+            $left = (int)$current_inventory->quantity_available;
+            $new_used = $used - $consume_del;
+            $new_left = $left + $consume_del;
+            $array=[
+            'id' => $consume->inventory_id,
+            'quantity_consumed' => $new_used,
+            'quantity_available' => $new_left,
+            ]; 
+            $current_inventory->update($array);
             $consume->delete();
-            // dd( $consumes);
-            // exit;
+          
         }
     }
       
         $inventories = HospitalInventory::all();
         $invoice_items = InvoiceItem::where('invoice_id',$invoice_id)->get();
+
+     
         if(!$invoice_items->isEmpty()){
             $invoice_count=count($invoice_items)-1;
             }

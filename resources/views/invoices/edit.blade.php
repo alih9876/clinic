@@ -88,9 +88,8 @@
                                 <table id="t1" class="table">
                                     <thead>
                                         <tr>
-                                            <th scope="col" class="custom-th-width-20">Name</th>
-                                            {{-- <th scope="col" class="custom-th-width-20">Procedures</th> --}}
-                                            <th scope="col" class="custom-th-width-20">DropDown</th>
+                                            <th scope="col" class="custom-th-width-20">Item Type</th>
+                                            <th scope="col" class="custom-th-width-20">Items</th>
                                             <th scope="col" class="custom-th-width-12">Available</th>
                                             <th scope="col" class="custom-th-width-15">@lang('Quantity')</th>
                                             <th scope="col" class="custom-th-width-15">@lang('Price')</th>
@@ -174,9 +173,11 @@
                                                         </select>  
                                                     </td>
                                                     <td>
-                                                        {{-- <input  id="check_consume_{{$key}}" type="text"  name="check_consume[]" class="form-control check_consume_{{$key}}" value="{{$invoiceItem->inventory->quantity_available}}" readonly>  --}}
-                                        
-                                                        <input  id="check_consume_{{$key}}" type="text"  name="check_consume[]" class="form-control check_consume_{{$key}}" value="" readonly> 
+                                                        @if ($invoiceItem->inventory != null)
+                                                        <input  id="check_consume_{{$key}}" type="text"  name="check_consume[]" class="form-control check_consume_{{$key}}" value="{{$invoiceItem->inventory->quantity_available}}" readonly> 
+                                                       @else
+                                                       <input  id="check_consume_{{$key}}" type="text"  name="check_consume[]" class="form-control check_consume_{{$key}}" value="" readonly> 
+                                                        @endif
                                                     </td>
                                                    
                                                    

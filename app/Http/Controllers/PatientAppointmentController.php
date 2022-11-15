@@ -409,7 +409,7 @@ public function calendar(){
             if($company != null){
             $company->setSettings();
             }
-            $data = ApplicationSetting::find(1);
+            $data = ApplicationSetting::where('id',1)->first();
             $currency = Currency::where('enabled',1)->first();
         return view('patient-appointment.show', compact('patientAppointment','company','data','currency'));
     }
