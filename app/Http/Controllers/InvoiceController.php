@@ -212,10 +212,18 @@ class InvoiceController extends Controller
      */
     public function edit(Invoice $invoice)
     {
+        
+        $invoice_id = $invoice->id;
+        $inventories = HospitalInventory::all();
+        // dd($inventory_consume->id);
+        // exit;
         $accountHeaders = AccountHeader::where('type', 'Debit')->where('status', '1')->get();
         $insurances = Insurance::where('status', '1')->get();
-        $patients = User::role('Patient')->where('company_id', session('company_id'))->where('status', '1')->get(['id', 'name']);
-        return view('invoices.edit', compact('accountHeaders', 'insurances', 'invoice', 'patients'));
+        $procedures = Procedure::all();
+        $doctors = User::role('Doctor')->where('status', '1')->get(['id', 'name']);
+        $patients = User::role('Patient')->where('company_id', session('company_id'))->get(['id', 'name']);
+        // $patients = User::role('Patient')->where('company_id', session('company_id'))->where('status', '1')->get(['id', 'name']);
+        return view('invoices.edit', compact('inventories','procedures','accountHeaders', 'insurances', 'invoice', 'patients','doctors'));
     }
 
     /**
@@ -291,6 +299,7 @@ class InvoiceController extends Controller
             $inventories = [];
             $total = 0;
           
+          
             foreach ($request->account_name as $key => $value) {
                 if($value == "Procedures"){
                     // $invoice = Invoice::create([
@@ -347,7 +356,11 @@ class InvoiceController extends Controller
         }
         else if($value == "Inventories"){
             $stock = 0;
+            $old=0;
+            $old2=0;
           
+            // dd($request->check_consume[$key]);
+            // exit;
           $inventoryconsume= InventoryConsume::where('inventory_id',$request->in_id[$key])->first();
           $inventorystock= HospitalInVentory::where('id',$request->in_id[$key])->first();
           if($inventorystock != null){
@@ -378,10 +391,44 @@ class InvoiceController extends Controller
             'created_at' => now(),
             'updated_at' => now()
         ];
+       
+        $invoiceItems2 = [
+            'company_id' => session('company_id'),
+            'invoice_id' => $invoice->id,
+            'account_name' => 'None',
+            'invoice_type' => $request->account_name[$key],
+            'inventory_id' => $request->in_id[$key],
+            'account_type' => 'Debit',
+            'quantity' => round($request->quantity[$key], 2),
+            'price' => round($request->price[$key], 2),
+            'total' => round($itemTotal, 2),
+            'created_at' => now(),
+            'updated_at' => now()
+        ];
 
+        InvoiceItem::insert($invoiceItems2);
         $total += $itemTotal;
        
         InventoryConsume::insert($inventories); 
+
+        $hospital_inventories = HospitalInventory::where('id',$request->in_id[$key])->first();
+        $hospital_consumes = InventoryConsume::where('inventory_id',$request->in_id[$key])->get();
+        if($hospital_consumes != null){
+            foreach ($hospital_consumes as $key => $value) {
+               $old +=$value->quantity;
+            }
+        }
+        if( $hospital_inventories != null){
+            $stock= $hospital_inventories->quantity;
+            $available = $stock - $old;
+
+            $array=[
+                'quantity_consumed' => $old,
+                'quantity_available' => $available,
+            ];
+
+        $hospital_inventories->update($array);
+        }
 
         $grandTotal = round($total, 2);
         $totalDiscount = round($request->total_discount, 2);
@@ -450,13 +497,46 @@ class InvoiceController extends Controller
                'created_at' => now(),
                'updated_at' => now()
            ];
+
+           $invoiceItems3 = [
+            'company_id' => session('company_id'),
+            'invoice_id' => $invoice->id,
+            'account_name' => 'None',
+            'invoice_type' => $request->account_name[$key],
+            'inventory_id' => $request->in_id[$key],
+            'account_type' => 'Debit',
+            'quantity' => round($request->quantity[$key], 2),
+            'price' => round($request->price[$key], 2),
+            'total' => round($itemTotal, 2),
+            'created_at' => now(),
+            'updated_at' => now()
+        ];
+
+        InvoiceItem::insert($invoiceItems3);
         //    dd(  $grand_total);
         //    exit;
         InventoryConsume::insert( $in_data); 
 
         $total += $itemTotal;
-       
-        InventoryConsume::insert($inventories); 
+        
+        $hospital_inventories = HospitalInventory::where('id',$request->in_id[$key])->first();
+        $hospital_consumes = InventoryConsume::where('inventory_id',$request->in_id[$key])->get();
+        if($hospital_consumes != null){
+            foreach ($hospital_consumes as $key => $value) {
+               $old2 +=$value->quantity;
+            }
+        }
+        if( $hospital_inventories != null){
+            $stock= $hospital_inventories->quantity;
+            $available = $stock - $old2;
+
+            $array=[
+                'quantity_consumed' => $old2,
+                'quantity_available' => $available,
+            ];
+
+        $hospital_inventories->update($array);
+        }
 
         $grandTotal = round($total, 2);
         $totalDiscount = round($request->total_discount, 2);

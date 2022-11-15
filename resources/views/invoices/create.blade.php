@@ -159,7 +159,7 @@
                                             </td> --}}
                                             <td>
                                             
-                                                <input  id="quantity_0" type="number" step=".01" name="quantity[]" class="form-control quantity" value="" placeholder="@lang('Quantity')" required>
+                                                <input data_id="0"  id="quantity_0" type="number" step=".01" name="quantity[]" class="form-control quantity quantity_0" value="" placeholder="@lang('Quantity')" required>
                                                 <input  id="uom_0" type="text" step=".01" name="uom[]" class="form-control uom_0" value="" disabled>
                                                 {{-- <label style="display:inline">a</label> --}}
                                         

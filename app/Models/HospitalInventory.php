@@ -16,6 +16,8 @@ class HospitalInventory extends Model
         'type',
         'cost',
         'uom_id',
+        'quantity_consumed',
+        'quantity_available',
         'price'
     ];
 
@@ -45,5 +47,10 @@ class HospitalInventory extends Model
     public function allotment()
     {
         return $this->hasOne(InventoryAllotment::class);
+    }
+
+    public function invoiceItems()
+    {
+        return $this->hasMany(InvoiceItem::class);
     }
 }

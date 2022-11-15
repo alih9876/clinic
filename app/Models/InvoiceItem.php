@@ -11,6 +11,7 @@ class InvoiceItem extends Model
         'invoice_id',
         'invoice_type',
         'procedure_id',
+        'inventory_id',
         'account_name',
         'description',
         'account_type',
@@ -21,5 +22,15 @@ class InvoiceItem extends Model
     public function invoice()
     {
         return $this->belongsTo(Invoice::class);
+    }
+
+    public function procedure()
+    {
+        return $this->belongsTo(Procedure::class);
+    }
+
+    public function inventory()
+    {
+        return $this->belongsTo(HospitalInventory::class);
     }
 }

@@ -27,5 +27,9 @@ class Procedure extends Model
         return $this->belongsTo(procedureCategory::class);
     }
 
+    public function invoiceItems()
+    {
+        return $this->hasMany(InvoiceItem::class);
+    }
    
 }

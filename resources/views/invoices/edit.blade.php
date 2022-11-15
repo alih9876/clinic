@@ -39,7 +39,7 @@
                                 <label for="user_id">@lang('Select Patient') <b class="ambitious-crimson">*</b></label>
                                 <select name="user_id" id="user_id" class="form-control custom-width-100 select2 @error('user_id') is-invalid @enderror" required>
                                     <option value="">--@lang('Select')--</option>
-                                    @foreach($patients as $patient) {
+                                    @foreach($patients as $patient)
                                         <option value="{{ $patient->id }}" @if($patient->id == old('user_id', $invoice->user_id)) selected @endif>{{ $patient->id.'. '.$patient->name }}</option>
                                     @endforeach
                                 </select>
@@ -50,22 +50,25 @@
                                 @enderror
                             </div>
                         </div>
+
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label for="insurance_id">@lang('Select Insurance')</label>
-                                <select name="insurance_id" id="insurance_id" class="form-control custom-width-100 select2 @error('insurance_id') is-invalid @enderror">
+                                <label for="doctor_id">@lang('Select Doctor')<b class="ambitious-crimson">*</b></label>
+                                <select name="doctor_id" id="doctor_id" class="form-control custom-width-100 select2 @error('doctor_id') is-invalid @enderror" required>
                                     <option value="">--@lang('Select')--</option>
-                                    @foreach($insurances as $insurance) {
-                                        <option value="{{ $insurance->id }}" @if($insurance->id == old('insurance_id', $invoice->insurance_id)) selected @endif>{{ $insurance->id.'. '.$insurance->name }}</option>
+                                    @foreach($doctors as $doctor)
+                                        <option value="{{ $doctor->id }}" @if($doctor->id == old('doctor_id',$invoice->doctor_id)) selected @endif>{{ $doctor->id.'. '.$doctor->name }}</option>
                                     @endforeach
                                 </select>
-                                @error('insurance_id')
+                                @error('doctor_id')
                                     <div class="invalid-feedback">
                                         {{ $message }}
                                     </div>
                                 @enderror
                             </div>
                         </div>
+
+                      
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label>@lang('Invoice Date') <b class="ambitious-crimson">*</b></label>
@@ -84,9 +87,11 @@
                                 <table id="t1" class="table">
                                     <thead>
                                         <tr>
-                                            <th scope="col" class="custom-th-width-20">@lang('Account Name')</th>
-                                            <th scope="col" class="custom-th-width-25">@lang('Description')</th>
-                                            <th scope="col">@lang('Quantity')</th>
+                                            <th scope="col" class="custom-th-width-20">Name</th>
+                                            {{-- <th scope="col" class="custom-th-width-20">Procedures</th> --}}
+                                            <th scope="col" class="custom-th-width-20">DropDown</th>
+                                            <th scope="col" class="custom-th-width-12">Available</th>
+                                            <th scope="col" class="custom-th-width-15">@lang('Quantity')</th>
                                             <th scope="col" class="custom-th-width-15">@lang('Price')</th>
                                             <th scope="col" class="custom-th-width-15">@lang('Sub Total')</th>
                                             <th scope="col" class="custom-white-space">@lang('Add / Remove')</th>
@@ -123,21 +128,71 @@
                                                 </tr>
                                             @endforeach
                                         @else
-                                            @foreach ($invoice->invoiceItems as $invoiceItem)
+                                            @foreach ($invoice->invoiceItems as $key=> $invoiceItem)
                                                 <tr>
                                                     <td>
+                                                        <select  id="account_name_{{$key}}" data-id="{{$key}}" name="account_name[]" class="form-control account_name" required>
+                                                            <option value="">Select</option>
+                                                            <option value="Procedures" @if($invoiceItem->invoice_type == "Procedures") selected @endif>Procedures</option>
+                                                            <option value="Inventories" @if($invoiceItem->invoice_type == "Inventories") selected @endif>Inventories</option>
+                                                        </select>
+                                                    </td>
+
+                                                    {{-- <td>
                                                         <select name="account_name[]" class="form-control select2" required>
                                                             <option value="">--@lang('Select')--</option>
                                                             @foreach ($accountHeaders as $accountHeader)
                                                                 <option value="{{ $accountHeader->name }}" @if($invoiceItem->account_name == $accountHeader->name) selected @endif>{{ $accountHeader->name }}</option>
                                                             @endforeach
                                                         </select>
+                                                    </td> --}}
+                                                    <td>
+                                                        <input  id="check" type="hidden"  name="check" class="form-control check" value="">
+                                                        @if($invoiceItem->invoice_type == "Procedures")
+                                                        <select style="width: 80%" id="procedure_id_{{$key}}" data-id="{{$key}}" name="procedure_id[]" class="form-control custom-width-50 procedure_id procedure_id_{{$key}}">
+                                                            <option value="">Select</option>
+                                                            @foreach ($procedures as $p)
+                                                            <option value="{{ $p->id }}" @if($invoiceItem->procedure_id == $p->id) selected @endif>{{ $p->name }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        @else
+                                                        <select style="width: 80%" id="in_id_{{$key}}" data-id="{{$key}}" name="in_id[]" class="form-control custom-width-50 in_id in_id_{{$key}}">
+                                                            <option value="">Select</option>
+                                                            @foreach ($inventories as $i)
+                                                            <option value="{{ $i->id }}" @if($invoiceItem->inventory_id == $i->id) selected @endif>{{ $i->name }}</option>
+                                                            @endforeach
+                                                        </select>  
+                                                        @endif
+
                                                     </td>
                                                     <td>
-                                                        <textarea name="description[]" class="form-control" rows="1" placeholder="@lang('Description')">{{ $invoiceItem->description }}</textarea>
+                                                        @if ($invoiceItem->inventory != null)
+                                                        <input  id="check_consume_{{$key}}" type="text"  name="check_consume[]" class="form-control check_consume_{{$key}}" value="{{$invoiceItem->inventory->quantity_available}}" readonly> 
+                                                        @else
+                                                        <input  id="check_consume_{{$key}}" type="text"  name="check_consume[]" class="form-control check_consume_{{$key}}" value="" readonly> 
+                                                        @endif
+                                                      
                                                     </td>
+                                                   
+                                                   
+                                                   
                                                     <td>
+                                                        @if ($invoiceItem->invoice_type == "Procedures")
                                                         <input type="number" step=".01" name="quantity[]" class="form-control quantity" value="{{ $invoiceItem->quantity }}" placeholder="@lang('Quantity')" required>
+                                                             @if ($invoiceItem->procedure->uom != null)
+                                                        <input  id="uom_{{$key}}" type="text" step=".01" name="uom[]" class="form-control uom_{{$key}}" value="{{ $invoiceItem->procedure->uom->name}}" disabled>
+                                                             @else
+                                                        <input  id="uom_{{$key}}" type="text" step=".01" name="uom[]" class="form-control uom_{{$key}}" value="" disabled>
+                                                             @endif
+                                                        @else
+                                                        <input type="number" step=".01" name="quantity[]" class="form-control quantity" value=" " placeholder="@lang('Quantity')" required>
+                                                             @if ($invoiceItem->inventory->uom != null)
+                                                        <input  id="uom_{{$key}}" type="text" step=".01" name="uom[]" class="form-control uom_{{$key}}" value="{{ $invoiceItem->inventory->uom->name}}" disabled>
+                                                             @else
+                                                        <input  id="uom_{{$key}}" type="text" step=".01" name="uom[]" class="form-control uom_{{$key}}" value="" disabled>
+                                                             @endif
+                                                        @endif
+                                                       
                                                     </td>
                                                     <td>
                                                         <input type="number" step=".01" name="price[]" class="form-control price" value="{{ $invoiceItem->price }}" placeholder="@lang('Price')" required>
@@ -270,5 +325,5 @@
 @endsection
 
 @push('footer')
-    <script src="{{ asset('assets/js/custom/invoice.js') }}"></script>
+    <script src="{{ asset('assets/js/custom/editinvoice.js') }}"></script>
 @endpush

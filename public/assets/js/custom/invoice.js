@@ -2,6 +2,8 @@ $(document).ready(function () {
 
    $('.procedure_id').hide();
    $('.in_id').hide();
+   $('.quantity').prop('disabled', true);
+   
     "use strict";
     let invoice = $('#invoice').html();
     var i = 0;
@@ -19,6 +21,7 @@ $(document).ready(function () {
         $('#invoice').append('<tr><td><select  id="account_name_'+i+'" data-id="'+i+'" name="account_name[]" class="form-control account_name" required>'+account_name+'</select></td> <td><select style="width: 80%" id="procedure_id_'+i+'" data-id="'+i+'" name="procedure_id[]" class="form-control custom-width-50 procedure_id procedure_id_'+i+'">'+procedures+'</select>  <select style="width: 80%" id="in_id_'+i+'" data-id="'+i+'" name="in_id[]" class="form-control custom-width-50 in_id in_id_'+i+'">'+inventories+'</select></td> </td> <td><input  id="check_consume_'+i+'" type="text"  name="check_consume[]" class="form-control check_consume_'+i+'" value="" readonly> </td>  <td><input  id="quantity_'+i+'" type="number" step=".01" name="quantity[]" class="form-control quantity" value="" placeholder="Quantity" required>  <input  id="uom_'+i+'" type="text" step=".01" name="uom[]" class="form-control uom_'+i+'" value="" disabled></td> <td><input id="price_'+i+'" type="number" step=".01" name="price[]" class="form-control price price_'+i+'" value="" placeholder="Price" required></td> <td><input id="sub_total_'+i+'" type="number" step=".01" name="sub_total[]" class="form-control sub_total" value="0.00" placeholder="Sub Total" readonly></td> <td><button type="button" class="btn btn-info m-add"><i class="fas fa-plus"></i></button><button type="button" class="btn btn-info m-remove"><i class="fas fa-trash"></i></button></td></tr>');
         $('.procedure_id_'+i).hide();
         $('.in_id_'+i).hide();
+        $('#quantity_'+i).prop('disabled', true);
         $('#account_name_'+i).val('');
         $('#procedure_id_'+i).val('');
         $('#in_id_'+i).val('');
@@ -77,7 +80,7 @@ $(document).ready(function () {
                       $('#total').val('');
                       $('#grand_total').val('');
                       $('#due').val('');
-                      $('#quantity_'+dataId).prop('disabled', false);
+                      $('#quantity_'+dataId).prop('disabled', true);
                         }
                         else{
                         $('.procedure_id_'+dataId).html(response.html);  
@@ -168,7 +171,7 @@ $(document).ready(function () {
   var id=$(this).val();
   var dataId = $(this).data('id');
   var check = $('#check').val();
-//   alert(check);
+
   $.ajax({
                type: "POST",
                dataType: "JSON",
@@ -193,6 +196,38 @@ $(document).ready(function () {
            }  
        }); 
 });
+
+
+// $(document).on('change keyup', '.quantity', function(e){
+//   // e.preventDefault();
+// var id=$(this).val();
+// var dataId = $(this).data('id');
+// var available = $('.check_consume_'+dataId).val();
+//   alert(dataId);
+// $.ajax({
+//              type: "POST",
+//              dataType: "JSON",
+//              headers: {
+//                 'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+//             },
+//             url: '/get-price',
+//             data:{id:id,check:check},
+
+//             success: function (response) {
+//                 if(response){
+//                 $('.price_'+dataId).val(response.price);
+//                 $('.uom_'+dataId).val(response.uom);
+               
+//               //   $('.executive_zone_id_'+dataId).val(response.zone);
+//                 }else{
+//                   $('.price_'+dataId).val('');
+//                   $('.uom_'+dataId).val('');
+//               // $('.executive_zone_id_'+dataId).val('');
+//                 }
+           
+//          }  
+//      }); 
+// });
 
 
 
