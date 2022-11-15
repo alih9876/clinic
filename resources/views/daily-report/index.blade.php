@@ -8,7 +8,7 @@
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">{{ __('Dashboard') }}</a></li>
-                        <li class="breadcrumb-item active">@lang('Report')</li>
+                        <li class="breadcrumb-item active">@lang('Daily Report')</li>
                     </ol>
                 </div>
             </div>
@@ -83,25 +83,37 @@
                     <?php $i = 0 ;
                     $summ =0;
                     ?>
+                    @if($docs)
                          @foreach ($docs as  $item)
                         
                          <?php $i++ ?>
                                     <tr>
                                         <td>{{ $i}}</td>
-                                    <td>{{ isset($item->user) ? $item->user->name : ''}}</td>
-                                    <td>{{$item->doctor_details->user->name}}</td>
-                                    
-                                   
-                                    <td>{{$currency->symbol. ' '}}{{ $item->total }}</td>
+                                        {{-- <td>{{ $item->Share}}</td> --}}
+
+
+
+
+
+                                    <td>{{ isset($item->user) ? $item->user->name : ""}}</td>
+                
+                                    <td>{{isset($item->doctor_details) ? $item->doctor_details->user->name : ""}}</td>
+
+
+
+
+
+                                    <td>{{ isset($currency) ? $currency->symbol : ""}}{{$item->total}}</td>
                                     @php
-                                    $summ += ($item->doctor_details->doctor_share /100 ) * $item->doctor_details->doctor_fees;
+                                    $summ += ($item->doctor_details->doctor_share /100 ) * $item->Share->sum;
                                     @endphp
-                                    <td>{{$currency->symbol. ' '}}{{ (($item->doctor_details->doctor_share /100 ) * $item->doctor_details->doctor_fees); }}</td>
-                                   
+                                    @if($item->Share)
+                                    <td>{{ isset($currency) ? $currency->symbol : ""}}{{ (($item->doctor_details->doctor_share /100 ) * $item->Share->sum); }}</td>
+                                   @endif
                                                                                  {{-- <td>{{ $item->doctor_details->doctor_share }}%</td> --}}
                                    
                                    
-                                
+            
                                     <td>
                                        
                                        
@@ -110,6 +122,7 @@
                                 </tr>
                                 {{-- @endif --}}
                             @endforeach
+                            @endif
                         {{--/ </tbody>  --}}
                     </table>
              
@@ -129,14 +142,14 @@
                 <div class="row">
                     <div class="col-sm-6">
                       <div class="form-group" style="padding: 25px">
-                          <label for="total">@lang('Debit')</label>
-                          <p>{{ isset($summary->sum) ? $summary->sum : ''}}</p>
+                          <label for="total">@lang('Credit')</label>
+                          <p>{{$currency->symbol. ' '}}{{ isset($summary->sum) ? $summary->sum : '0'}}</p>
                       </div>
                     </div>
                     <div class="col-sm-6">
                       <div class="form-group" style="padding: 25px">
-                          <label for="Paid">@lang('Credit')</label>
-                          <p>{{ isset($credit->credit) ? $credit->credit : ''}}</p>
+                          <label for="Paid">@lang('Debit')</label>
+                          <p>{{$currency->symbol. ' '}}{{ isset($debit->debit) ? $debit->debit : '0'}}</p>
                       </div>
                     </div>
                    
@@ -152,13 +165,13 @@
                   <div class="col-sm-6">
                     <div class="form-group" style="padding: 25px">
                         <label for="total">@lang('Owner Share')</label>
-                        <p>{{ isset($summary->sum) ? $summary->sum - $summ : ''}}</p>
+                        <p>{{$currency->symbol. ' '}}{{ isset($summary->sum) ? $summary->sum - $summ : '0'}}</p>
                     </div>
                   </div>
                   <div class="col-sm-6">
                     <div class="form-group" style="padding: 25px">
                         <label for="Paid">@lang('Doctor Share')</label>
-                        <p>{{ isset($summ) ? $summ : ''}}</p>
+                        <p>{{$currency->symbol. ' '}}{{ isset($summ) ? $summ : '0'}}</p>
                     </div>
                   </div>
                 </div> 

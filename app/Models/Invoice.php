@@ -48,4 +48,22 @@ class Invoice extends Model
     {
         return $this->hasMany(InvoiceItem::class);
     }
+
+
+
+
+public function getShareAttribute()
+    {
+    
+        // $share = $this->invoiceItems()->pluck('invoice_id');
+        $Sharee = $this->id;
+            $Share =  InvoiceItem::groupBy('invoice_id')
+            ->where('invoice_id', $Sharee)
+            ->where('inventory_id', null)
+            ->selectRaw('sum(total) as sum, invoice_id')
+            ->first();
+
+        return $Share; 
+    }
+
 }
