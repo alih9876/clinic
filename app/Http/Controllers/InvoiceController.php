@@ -39,7 +39,7 @@ class InvoiceController extends Controller
         }
         else{
             $html='<option value="">'.__("Select").'</option>';
-            $inventory = HospitalInventory::all();
+            $inventory = HospitalInventory::where('type','Consumable')->get();
             foreach( $inventory as $i){
                 $html.='<option value="'.$i->id.'">'.$i->name.'</option>';
                 }
@@ -587,6 +587,7 @@ class InvoiceController extends Controller
            'paid' =>$request->paid,
            'unpaid' =>$grandTotal - $request->paid,
            'status' => $status,
+           'date' => Carbon::parse($request->invoice_date),
            'created_at' => now(),
            'updated_at' => now()
        ];

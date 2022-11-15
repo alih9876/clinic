@@ -10,6 +10,7 @@ use App\Models\PatientAppointment;
 use App\Models\paid_payment;
 use App\Models\Prescription;
 use App\Models\User;
+use Carbon\Carbon;
 use App\Models\Company;
 use App\Models\Currency;
 use Illuminate\Http\Request;
@@ -225,7 +226,7 @@ class PatientAppointmentController extends Controller
 
             $item = PatientAppointment::all()->last();
           if($item->status==1){
-
+ 
             $dat = new paid_payment;
          
             $dat->payment=$item->payment;
@@ -239,6 +240,7 @@ class PatientAppointmentController extends Controller
             $dat->status = 0;
             $dat->paid=0;
          $dat->unpaid=$item->payment;
+         $dat->date = Carbon::now()->format('Y-m-d');
             // dd($dat);  
          
  
@@ -305,6 +307,7 @@ public function calendar(){
          $data->status=0;
          $data->paid=0;
          $data->unpaid=$blog->payment;
+         $data->date = Carbon::now()->format('Y-m-d');
 // dd($user);
         //  dd($data);
          $data->save();

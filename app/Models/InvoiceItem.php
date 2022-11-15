@@ -33,4 +33,7 @@ class InvoiceItem extends Model
     {
         return $this->belongsTo(HospitalInventory::class);
     }
+
+
+    
 }

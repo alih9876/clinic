@@ -31,12 +31,7 @@ class DoctorReportController extends Controller
         ->toDateTimeString();
 
         $doctor = $request->doctor_id;
-        // dd($doctor);
-
-       
-
-       
-
+      
         if(isset($doctor)) {
         $docs =  paid_payment::groupBy('doctor_id')
         ->whereBetween('created_at', [$date_from, $date_to])
@@ -54,26 +49,9 @@ class DoctorReportController extends Controller
         ->selectRaw('sum(payment) as sum, doctor_id')
         ->selectRaw('sum(paid) as paid, doctor_id')
         ->selectRaw('sum(unpaid) as unpaid, doctor_id')
-       
-
-        // ->where('status', 1)
-        // ->selectRaw('sum(payment) as paid, doctor_id')
         ->selectRaw('COUNT(doctor_id) as total')
-        ->get();
-        
-        // $unpaid =  paid_payment::groupBy('doctor_id')
-        // ->whereBetween('created_at', [$date_from, $date_to])
-        // ->where('status', 0)
-        // ->selectRaw('sum(payment) as unpaid, doctor_id')
-        // ->get();
-        // $paid =  paid_payment::groupBy('doctor_id')
-        // ->whereBetween('created_at', [$date_from, $date_to])
-        // ->where('status', 1)
-        // ->selectRaw('sum(payment) as paid, doctor_id')
-        // ->get();
+        ->get(); 
     }
-    
-   
         return view('doctor-reports.index', compact('docs','currency','doctors') );
    }
 
@@ -82,31 +60,29 @@ class DoctorReportController extends Controller
 
    public function DailyReport(Request $request)
     {
-
-       
-        // $doctors = User::role('Doctor')->where('status', '1')->get(['id', 'name']);
         $currency = Currency::where('enabled',1)->first();
-        $date = Carbon::parse($request->date)
-        ->toDateTimeString();
-      
-
-        $docs =  Invoice::where('invoice_date', $date)->get();
-
-        $summary =  Invoice::groupBy('invoice_date')
-        ->where('invoice_date', $date)
-        ->selectRaw('sum(total) as sum, invoice_date')
-        ->selectRaw('sum(paid) as paid, invoice_date')
-        ->selectRaw('sum(due) as due, invoice_date')
-        ->first();
-
-        $credit =  Payment::groupBy('payment_date')
-        ->where('payment_date', $date)
-        ->selectRaw('sum(amount) as credit, payment_date')
+        $date = $request->date;
        
+        $docs =  Invoice::where('invoice_date', $date)->get();
+        $first_id =  Invoice::where('invoice_date', $date)->first();
+        if($first_id == !null){
+        $invoice_id = $first_id->id;
+        }
+        if($first_id == !null){
+        $summary =  paid_payment::groupBy('date')
+        ->where('date', $date)
+        ->selectRaw('sum(payment) as sum, date')
         ->first();
-// dd($credit);
+        }
+        else{
+            $summary =  null; 
+        }
 
-        return view('daily-report.index' ,compact('docs','currency', 'summary','credit') );
+        $debit =  Payment::groupBy('payment_date')
+        ->where('payment_date', $date)
+        ->selectRaw('sum(amount) as debit, payment_date')
+        ->first();
+        return view('daily-report.index' ,compact('docs','currency', 'summary','debit') );
    }
    
   
