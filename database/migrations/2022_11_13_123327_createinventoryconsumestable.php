@@ -13,7 +13,7 @@ class Createinventoryconsumestable extends Migration
      */
     public function up()
     {
-        Schema::create('inventory_consumes', function (Blueprint $table) {
+        /*Schema::create('inventory_consumes', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->integer('quantity');
             $table->string('price');
@@ -25,7 +25,7 @@ class Createinventoryconsumestable extends Migration
             $table->bigInteger('patient_id')->unsigned()->nullable();
             
             $table->timestamps();
-        });
+        });*/
     }
 
     /**
