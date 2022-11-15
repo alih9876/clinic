@@ -6,7 +6,7 @@ $(document).ready(function () {
   //  $('.procedure_id').hide();
   //  $('.in_id').hide();
 
-   $('.quantity').prop('disabled', true);
+  //  $('.quantity').prop('disabled', true);
    
     "use strict";
     let invoice = $('#invoice').html();
