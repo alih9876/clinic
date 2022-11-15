@@ -28,6 +28,9 @@ class PaymentController extends Controller
         return view('payments.index', compact('payments', 'accountHeaders','currency'));
     }
 
+
+    
+
     /**
      * Performs exporting
      *

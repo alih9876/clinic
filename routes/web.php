@@ -119,6 +119,8 @@ Route::group(['middleware' => ['auth']], function() {
 
     Route::get('/financial-reports', [App\Http\Controllers\FinancialReportController::class, 'index'])->name('financial-reports.index');
     Route::get('/doctor-reports', [App\Http\Controllers\DoctorReportController::class, 'index'])->name('doctor-reports.index');
+Route::get('/dailyreport', [App\Http\Controllers\DoctorReportController::class, 'DailyReport'])->name('dailyreport.index');
+
     // Route::get('/doctor-reports', [App\Http\Controllers\DoctorReportController::class, 'filter'])->name('doctor-reports.filter');
     Route::get('/payment',[App\Http\Controllers\PatientAppointmentController::class, 'payment']);
     Route::get('/print/{id}',[App\Http\Controllers\PatientAppointmentController::class, 'print'])->name('print');
@@ -178,7 +180,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/get-schedule', [App\Http\Controllers\PatientAppointmentController::class, 'getSchedulee'])->name('get-schedule');
     Route::post('/get-data', [App\Http\Controllers\InvoiceController::class, 'getData'])->name('get-data');
     Route::post('/get-price', [App\Http\Controllers\InvoiceController::class, 'getPrice'])->name('get-price');
-    Route::post('invoices/create', [App\Http\Controllers\InvoiceController::class, 'create'])->name('invoices.create');
+    // Route::post('invoices/create', [App\Http\Controllers\InvoiceController::class, 'create'])->name('invoices.create');
     Route::post('/labreport/generateTemplateData',[
         'uses' => 'App\Http\Controllers\LabReportController@generateTemplateData',
         'as' => 'labreport.generateTemplateData'

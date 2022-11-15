@@ -269,6 +269,14 @@ $roleName = Auth::user()->getRoleNames();
                                     </a>
                                 </li>
                             @endcanany
+
+                            <li class="nav-item">
+                                <a href="{{ route('dailyreport.index') }}" class="nav-link @if($c == 'Daily Report') active @endif ">
+                                    <i class="fas fa-money-check"></i>
+                                    <p>@lang('Daily Report')</p>
+                                </a>
+                            </li>
+
                             @canany(['payment-read', 'payment-create', 'payment-update', 'payment-delete'])
                                 <li class="nav-item">
                                     <a href="{{ route('payments.index') }}" class="nav-link @if($c == 'payments') active @endif ">

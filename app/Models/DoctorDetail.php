@@ -35,6 +35,11 @@ class DoctorDetail extends Model
         return $this->hasMany(InventoryAllotment::class);
     }
 
+    public function Invoice()
+    {
+        return $this->hasMany(Invoice::class);
+    }
+
     public function share()
     {
         return $this->hasOne(paid_payment::class);
