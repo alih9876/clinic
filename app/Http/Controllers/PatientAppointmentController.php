@@ -5,6 +5,7 @@ use App\Models\ApplicationSetting;
 use App\Mail\NewAppointment;
 use App\Mail\NewUserCredential;
 use App\Models\DoctorSchedule;
+
 use App\Models\DoctorDetail;
 use App\Models\PatientAppointment;
 use App\Models\paid_payment;
@@ -40,6 +41,48 @@ class PatientAppointmentController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+
+    public function report(Request $request)
+    {
+        $doctor_name= null;
+        $patientAppointments = null;
+        $doctors = User::role('Doctor')->where('status', '1')->get(['id', 'name']);
+        // $new_date_to_filter = null;
+        // $new_date_from_filter = null;
+        $currency = Currency::where('enabled',1)->first();
+        if($request->date == null){
+            $date= date('Y-m-1');
+            $date_filter=Carbon::parse($date)
+            ->toDateTimeString();
+        }
+        else{
+            $date= $request->date;
+            $date_filter=Carbon::parse($date)
+            ->toDateTimeString();
+        }
+
+        $company = Company::find(1);
+        if($company != null)
+        $company->setSettings();
+
+        $data = ApplicationSetting::where('id',1)->first();
+        $doctor = $request->doctor_id;
+        if(isset($doctor)){
+            $user = User::where('id',$doctor)->first();
+            $doctor_name = $user->name;
+            $patientAppointments=PatientAppointment::where('doctor_id',$doctor)
+                                                    ->where('appointment_date',$date)->get();
+                            // dd( $patientAppointments);
+                            // exit;
+        }
+        else{
+            $doctor_name = null; 
+            $patientAppointments= null;
+        }
+     
+        return view('patient-appointment.report', compact('date_filter','doctor_name','date','data','company','patientAppointments','currency','doctors') );
+   }
+
     public function index(Request $request)
     {
 

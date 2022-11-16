@@ -90,24 +90,46 @@ class DoctorReportController extends Controller
    public function DailyReport(Request $request)
     {
         $currency = Currency::where('enabled',1)->first();
+        $new_date_to_filter = null;
+        $new_date_from_filter = null;
         $date = $request->date;
-     
+        $date_from = Carbon::parse($request->date_from)
+        ->toDateTimeString();
+        $date_to = Carbon::parse($request->date_to)
+        ->toDateTimeString();
+        if($request->date_from != null)
+        $new_date_from =  date('Y-m-d', strtotime($request->date_from));
+        else{
+        $new_date_from = date('Y-m-1');
+        $new_date_from_filter = Carbon::parse($new_date_from)
+        ->toDateTimeString();
+        }
+
+        if($request->date_to != null)
+        $new_date_to =  date('Y-m-d', strtotime($request->date_to));
+        else{
+        $new_date_to = date('Y-m-d');
+        $new_date_to_filter = Carbon::parse($new_date_to)
+        ->toDateTimeString();
+        }
       
         $company_id=0;
        
       
-        if($date == null)
-            $date = date('d-m-Y');
-        else
-             $date =  date('d-m-Y', strtotime($date));
+        // if($date == null)
+        //     $date = date('d-m-Y');
+        // else
+        //      $date =  date('d-m-Y', strtotime($date));
              
-        $docs =  Invoice::where('invoice_date', $date)->get();
-        $first_id =  Invoice::where('invoice_date', $date)->first();
+
+        $docs =  Invoice::whereBetween('invoice_date',[$new_date_from, $new_date_to])->get();
+        //   dd( $docs);
+        // exit;
+        $first_id =  Invoice::whereBetween('invoice_date',[$new_date_from, $new_date_to])->first();
         if($first_id == !null){
-        $invoice_id = $first_id->id;
+        // $invoice_id = $first_id->id;
         $company_id = $first_id->company_id;
         }
-
         $company = Company::find($company_id);
         
         if($company != null){
@@ -120,21 +142,22 @@ class DoctorReportController extends Controller
 
         if($first_id == !null){
         $summary =  paid_payment::groupBy('date')
-        ->where('date', $date)
+        ->whereBetween('date',[$new_date_from, $new_date_to])
         ->selectRaw('sum(payment) as sum, date')
         ->first();
         }
         else{
             $summary =  null; 
         }
-
+       
         $debit =  Payment::groupBy('payment_date')
-        ->where('payment_date', $date)
+        ->whereBetween('payment_date',[$new_date_from, $new_date_to])
         ->selectRaw('sum(amount) as debit, payment_date')
         ->first();
 
+      
         $data = ApplicationSetting::where('id',1)->first();
-        return view('daily-report.index' ,compact('date','company','data','docs','currency', 'summary','debit') );
+        return view('daily-report.index' ,compact('new_date_from_filter','new_date_to_filter','new_date_from','new_date_to','date','company','data','docs','currency', 'summary','debit') );
     }
    
       

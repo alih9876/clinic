@@ -120,6 +120,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/financial-reports', [App\Http\Controllers\FinancialReportController::class, 'index'])->name('financial-reports.index');
     Route::get('/doctor-reports', [App\Http\Controllers\DoctorReportController::class, 'index'])->name('doctor-reports.index');
 Route::get('/dailyreport', [App\Http\Controllers\DoctorReportController::class, 'DailyReport'])->name('dailyreport.index');
+Route::get('/appointment-list', [App\Http\Controllers\PatientAppointmentController::class, 'report'])->name('appointment-list.index');
 
     // Route::get('/doctor-reports', [App\Http\Controllers\DoctorReportController::class, 'filter'])->name('doctor-reports.filter');
     Route::get('/payment',[App\Http\Controllers\PatientAppointmentController::class, 'payment']);

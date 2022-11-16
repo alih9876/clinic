@@ -37,10 +37,26 @@
                         <div class="row border">
                             <div class="col-sm-4">
                                 <div class="form-group">
-                                    <label>@lang('Date')</label>
-                                    <input type="text" name="date" id="date" class="form-control flatpickr" placeholder="@lang('Date')" value="<?php echo date('Y-m-d'); ?>">
+                                    <label>@lang('Date From')</label>
+                                    @if (isset($new_date_from_filter))
+                                    <input type="text" name="date_from" id="date_from" class="form-control flatpickr" placeholder="@lang('Date From')" value="{{ old('date_from', $new_date_from_filter) }}">
+                                    @else
+                                    <input type="text" name="date_from" id="date_from" class="form-control flatpickr" placeholder="@lang('Date From')" value="{{ old('date_from', request()->date_from) }}">
+                                    @endif
                                 </div>
                             </div>
+
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label>@lang('Date To')</label>
+                                    @if (isset($new_date_to_filter))
+                                    <input type="text" name="date_to" id="date_to" class="form-control flatpickr" placeholder="@lang('Date To')" value="{{ old('date_to', $new_date_to_filter) }}">
+                                    @else
+                                    <input type="text" name="date_to" id="date_to" class="form-control flatpickr" placeholder="@lang('Date To')" value="{{ old('date_to', request()->date_to) }}">
+                                    @endif
+                                </div>
+                            </div>
+
                            
                             <div class="col-sm-2">
                                 <div class="form-group">
@@ -68,7 +84,16 @@
                                         @lang('Phone'): {{ $company->company_phone }}
                                         @endif
                                     </address>
-                                    <h4 style="text-align: center; font-weight:bold">Daily Report: {{ $date}}</h4>
+                                    @php
+                                        $converted_from =  date('d-m-Y', strtotime($new_date_from));
+                                        $converted_to =  date('d-m-Y', strtotime($new_date_to));
+                                    @endphp
+                                    @if (isset($new_date_from))
+                                    <h4 style="text-align: center; font-weight:bold">From: {{ $converted_from}}</h4>
+                                    @endif
+                                    @if (isset($new_date_to))
+                                    <h4 style="text-align: center; font-weight:bold">To: {{ $converted_to}}</h4>
+                                    @endif
                                     {{-- @if(!empty($patientAppointment->followup_date))
                                     @lang('Followup Date'): {{ !empty($patientAppointment->followup_date) ?  date("d-m-Y", strtotime($patientAppointment->followup_date)) : '' }}
                                     @endif --}}
@@ -129,11 +154,11 @@
 
                                     <td>{{ isset($currency) ? $currency->symbol : ""}}{{$item->total}}</td>
                                     @php
-                                    if($item->Share){
+                                    if($item->Share &&  $item->doctor_details != null){
                                     $summ += ($item->doctor_details->doctor_share /100 ) * $item->Share->sum;
                                     }
                                     @endphp
-                                    @if($item->Share)
+                                    @if($item->Share && $item->doctor_details != null)
                                     <td>{{ isset($currency) ? $currency->symbol : ""}}{{ (($item->doctor_details->doctor_share /100 ) * $item->Share->sum); }}</td>
                                    @endif
                                                                                  {{-- <td>{{ $item->doctor_details->doctor_share }}%</td> --}}
