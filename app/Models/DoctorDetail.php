@@ -40,6 +40,11 @@ class DoctorDetail extends Model
         return $this->hasMany(Invoice::class);
     }
 
+    public function doctor_details()
+    {
+        return $this->hasMany(paid_payment::class);
+    }
+
     public function share()
     {
         return $this->hasOne(paid_payment::class);

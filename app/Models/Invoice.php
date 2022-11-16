@@ -28,6 +28,12 @@ class Invoice extends Model
         return $this->hasMany(InventoryConsume::class);
     }
 
+
+    public function paidpayments()
+    {
+        return $this->hasMany(paid_payment::class,'invoice_id');
+    }
+
     
     public function user()
     {

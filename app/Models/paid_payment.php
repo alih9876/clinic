@@ -12,6 +12,7 @@ class paid_payment extends Model
         'doctor_id',
         'user_id',
         'appointment_id',
+        'invoice_id',
         // 'appointment_date',
         'payment',
         'collected_by',
@@ -21,7 +22,12 @@ class paid_payment extends Model
     ];
     public function appointment_ids()
     {
-        return $this->belongsTo(PatientAppointment::class,'appointment_id');
+        return $this->belongsTo(PatientAppointment::class,'appointment_id','id');
+    }
+
+    public function invoice()
+    {
+        return $this->belongsTo(Invoice::class);
     }
 
 
@@ -46,4 +52,40 @@ class paid_payment extends Model
         return $this->belongsTo(DoctorDetail::class,'doctor_id');
     }
 
+
+    public function doctor_details()
+    {
+        return $this->belongsTo(DoctorDetail::class,'doctor_id', 'user_id');
+    }
+
+
+    // public function getSuumAttribute()
+    // {
+    //         $id= $this->doctor_id;
+    //         $Sum =  paid_payment::groupBy('doctor_id')
+    //         // ->whereBetween('created_at', [$date_from, $date_to])
+    //         ->where('invoice_id', $id)
+    //         ->where('inventory_id', null)
+    //         ->selectRaw('sum(payment) as sum, doctor_id')
+    //         ->get();
+    //     return $Sum; 
+    // }
+
+
+
+
+    
+// public function getShareAttribute()
+// {
+
+//     $share = $this->invoiceItems()->pluck('invoice_id');
+//     $Sharee = $this->id;
+//         $Share =  InvoiceItem::groupBy('invoice_id')
+//         ->where('invoice_id', $Sharee)
+//         ->where('inventory_id', null)
+//         ->selectRaw('sum(total) as sum, invoice_id')
+//         ->first();
+
+//     return $Sharee; 
+// }
 }
