@@ -78,6 +78,7 @@
                             @foreach ($invoices as $invoice)
                                 <tr>
                                     <td>{{ $invoice->id }}</td>
+                                    {{-- <td>{{ $invoice->paidpayments }}</td> --}}
                                     <td>{{ $invoice->user->name }}</td>
                                     <td> {{ date($companySettings->date_format ?? 'Y-m-d', strtotime($invoice->invoice_date)) }}</td>
                                     <td>{{ $invoice->grand_total }}</td>

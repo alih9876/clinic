@@ -177,17 +177,15 @@
                          @foreach ($docs as $item)
                          @if($item->doctor)
                                     <tr>
+                                    {{-- <td>{{ $item->suum }}</td> --}}
                                     <td>{{ $item->doctor->name }}</td>
                                     <td>{{ $item->total }}</td>
                                     <td>{{$currency->symbol. ' '}}{{ $item->sum }}</td>
-                                   
                                     <td>{{$currency->symbol. ' '}}{{ $item->paid }}</td>
-                                   
-                                   
                                     <td>{{$currency->symbol. ' '}}{{ (($item->doctor->doctor_share /100 ) * $item->unpaid); }}</td>
                                    
-                                          <td> {{$currency->symbol. ' '}}{{ (($item->doctor->doctor_share /100 ) * $item->sum); }}</td>
-                                          <td>{{ $item->doctor->doctor_share }}%</td>
+                                        <td> {{$currency->symbol. ' '}}{{ (($item->doctor->doctor_share /100 ) * $item->sum); }}</td>
+                                        <td>{{ $item->doctor->doctor_share }}%</td>
                                    
                                    
                                 
@@ -205,6 +203,50 @@
                                 </tr>
                                 @endif
                             @endforeach
+
+
+
+                            @foreach ($invoices as $item)
+                            @if($item->doctor)
+                                       <tr>
+                                        @php
+                                        $summm=0;
+                                         $a=$item->invoice->invoiceItems;
+                                        foreach ($a as $key => $value) {
+                                            if($value->procedure_id != null){
+                                                $summm += $value->total;
+                                            }
+                                        }
+                                        // echo $summm;
+                                        @endphp
+                                        {{-- <td>{{ $item->invoice->invoiceItems}}</td> --}}
+                                        {{-- <td>{{ $a}}</td> --}}
+                                       {{-- <td>{{ $item->suum }}</td> --}}
+                                       <td>{{ $item->doctor->name }}</td>
+                                       <td>{{ $item->total }}</td>
+                                       <td>{{$currency->symbol. ' '}}{{ $item->sum }}</td>
+                                       <td>{{$currency->symbol. ' '}}{{ $item->paid }}</td>
+                                       <td>{{$currency->symbol. ' '}}{{ (($item->doctor->doctor_share /100 ) * $item->unpaid); }}</td>
+                                      
+                                           <td> {{$currency->symbol. ' '}}{{ (($item->doctor->doctor_share /100 ) * $summm); }}</td>
+                                           <td>{{ $item->doctor->doctor_share }}%</td>
+                                      
+                                      
+                                   
+                                       <td>
+                                           <a href="{{route('paymentsview', [ $item->doctor_id])}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp;
+                                            {{-- <a href="#" data-href="{{ route('paid-payment.destroy',$payment) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="modal" data-target="#myModal" title="@lang('Delete')"><i class="fa fa-trash ambitious-padding-btn"></i></a> --}}
+                                            @if ($item->unpaid == '0')
+                                            {{-- <a href="#"  data-toggle="tooltip" title="DONE">DONE</a> --}}
+                                           @else
+                                           <a href="{{route('paymentstodoctors', [ $item->doctor_id])}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('Mark as paid')"><i class="fa fas fa-hand-holding-usd ambitious-padding-btn"></i></a>&nbsp;&nbsp;
+                                            @endif
+                                          
+                                       
+                                       </td>
+                                   </tr>
+                                   @endif
+                               @endforeach
                         </tbody>
                     </table>
                 </div>

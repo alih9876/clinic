@@ -116,6 +116,7 @@
                                 
                               
                                 <th>@lang('Sr.No')</th>
+                                <th>@lang('ID')</th>
                                 <th>@lang('Patient')</th>
                                 <th>@lang('Doctor')</th>
                                 <th>@lang('Payment')</th>
@@ -138,20 +139,10 @@
                          <?php $i++ ?>
                                     <tr>
                                         <td>{{ $i}}</td>
-                                        {{-- <td>{{ $item->Share}}</td> --}}
-
-
-
-
-
+                                        <td>Invc# {{ $item->id}}</td>
                                     <td>{{ isset($item->user) ? $item->user->name : ""}}</td>
                 
                                     <td>{{isset($item->doctor_details) ? $item->doctor_details->user->name : ""}}</td>
-
-
-
-
-
                                     <td>{{ isset($currency) ? $currency->symbol : ""}}{{$item->total}}</td>
                                     @php
                                     if($item->Share &&  $item->doctor_details != null){
@@ -172,6 +163,36 @@
                                     </td>
                                 </tr>
                                 {{-- @endif --}}
+                            @endforeach
+                            @endif
+
+
+                            @if($appointment)
+                            @foreach ($appointment as $paid )
+                            <?php $i++ ?>
+                            <tr>
+                                <td>{{ $i}}</td>
+                                <td>App# {{ $paid->appointment_id}}</td>
+                            <td>{{ isset($paid->user) ? $paid->user->name : ""}}</td>
+        
+                            <td>{{isset($paid->doctor_details->user) ? $paid->doctor_details->user->name : ""}}</td>
+                            <td>{{ isset($currency) ? $currency->symbol : ""}}{{$paid->paid}}</td>
+                            @php
+                            $summ += ($paid->doctor_details->doctor_share /100 ) * $paid->paid;
+                            @endphp
+                            
+                            <td>{{ isset($currency) ? $currency->symbol : ""}}{{ (($paid->doctor_details->doctor_share /100 ) * $paid->paid); }}</td>
+                           
+                                                                         {{-- <td>{{ $item->doctor_details->doctor_share }}%</td> --}}
+                           
+                           
+    
+                            <td>
+                               
+                               
+                            
+                            </td>
+                        </tr>
                             @endforeach
                             @endif
                         {{--/ </tbody>  --}}
