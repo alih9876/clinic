@@ -31,6 +31,7 @@
 
                 <div class="card-body">
 
+                 
                     <form action="{{ route('dailyreport.index') }}" method="get">
                         
                         <div class="row border">
@@ -51,9 +52,32 @@
                     </form>
                     <br>
                     <div id="print-area">
+                      
                     <div class="card-header ">
+                        <div class="text-center" style="text-align:center;">
+                            <h4>
+                                <img src="{{ asset('assets/images/'.$data->logo) }}" width="100px">
+                            </h4>
 
-                        <h3 class="card-title text-center" >@lang('Doctors Report')</h3>
+                            <div class="row invoice-info text-center" style="width: 100%;text-align:center;">
+                                <div class="col-md-12 invoice-col text-center"  style="width: 100%;text-align:center;">
+                                    <address style="text-align: center;">
+                                        {!! str_replace(["script"], ["noscript"], $company->company_address) !!}
+                                        @lang('Email'): {{ $company->company_email }}<br>
+                                        @if ($company->company_phone)
+                                        @lang('Phone'): {{ $company->company_phone }}
+                                        @endif
+                                    </address>
+                                    <h4 style="text-align: center; font-weight:bold">Daily Report: {{ $date}}</h4>
+                                    {{-- @if(!empty($patientAppointment->followup_date))
+                                    @lang('Followup Date'): {{ !empty($patientAppointment->followup_date) ?  date("d-m-Y", strtotime($patientAppointment->followup_date)) : '' }}
+                                    @endif --}}
+                                </div>
+                            </div>
+
+                        </div>
+                     
+                        
                         {{-- <div class="card-tools">
               
                         <button id="doPrint" class="btn btn-default"><i class="fas fa-print float-right"></i> Print</button>
@@ -105,7 +129,9 @@
 
                                     <td>{{ isset($currency) ? $currency->symbol : ""}}{{$item->total}}</td>
                                     @php
+                                    if($item->Share){
                                     $summ += ($item->doctor_details->doctor_share /100 ) * $item->Share->sum;
+                                    }
                                     @endphp
                                     @if($item->Share)
                                     <td>{{ isset($currency) ? $currency->symbol : ""}}{{ (($item->doctor_details->doctor_share /100 ) * $item->Share->sum); }}</td>
@@ -131,7 +157,7 @@
                 
 
                 <div class="card-header">
-                    <h2 class="">@lang('Total')</h2>
+                    <h2 class="">@lang('Summary')</h2>
                    
                     <div class="card-tools">
               
@@ -140,41 +166,37 @@
                     
                 </div>
                 <div class="row">
-                    <div class="col-sm-6">
+                    <div class="col-sm-2">
                       <div class="form-group" style="padding: 25px">
                           <label for="total">@lang('Credit')</label>
                           <p>{{$currency->symbol. ' '}}{{ isset($summary->sum) ? $summary->sum : '0'}}</p>
                       </div>
                     </div>
-                    <div class="col-sm-6">
+                    <div class="col-sm-2">
                       <div class="form-group" style="padding: 25px">
                           <label for="Paid">@lang('Debit')</label>
                           <p>{{$currency->symbol. ' '}}{{ isset($debit->debit) ? $debit->debit : '0'}}</p>
                       </div>
                     </div>
+
+                    <div class="col-sm-2">
+                        <div class="form-group" style="padding: 25px">
+                            <label for="total">@lang('Owner Share')</label>
+                            <p>{{$currency->symbol. ' '}}{{ isset($summary->sum) ? $summary->sum - $summ : '0'}}</p>
+                        </div>
+                      </div>
+                      <div class="col-sm-2">
+                        <div class="form-group" style="padding: 25px">
+                            <label for="Paid">@lang('Doctor Share')</label>
+                            <p>{{$currency->symbol. ' '}}{{ isset($summ) ? $summ : '0'}}</p>
+                        </div>
+                      </div>
                    
                   </div> 
 
 
-                  <div class="card-header">
-                    <h2 class="">@lang('Summary')</h2>
-                    <div class="card-tools">
-                        </div>
-                </div>
-                <div class="row">
-                  <div class="col-sm-6">
-                    <div class="form-group" style="padding: 25px">
-                        <label for="total">@lang('Owner Share')</label>
-                        <p>{{$currency->symbol. ' '}}{{ isset($summary->sum) ? $summary->sum - $summ : '0'}}</p>
-                    </div>
-                  </div>
-                  <div class="col-sm-6">
-                    <div class="form-group" style="padding: 25px">
-                        <label for="Paid">@lang('Doctor Share')</label>
-                        <p>{{$currency->symbol. ' '}}{{ isset($summ) ? $summ : '0'}}</p>
-                    </div>
-                  </div>
-                </div> 
+                
+               
 
             </div>
 

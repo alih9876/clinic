@@ -31,10 +31,13 @@
                         <div class="invoice p-3 mb-3">
                             <div class="row">
                                 <div class="col-12">
+
+                                    <div class="text-center" style="text-align:center;">
                                     <h4 >
                                         <img  src="{{ asset('assets/images/'.$data->logo) }}" width="100px">
                                         {{-- <img src="{{ $company->company_logo }}" class="custom-wi-he" alt=""> {{ $company->company_name }} --}}
                                     </h4>
+                                    </div>
                                 </div>
                             </div>
                             <div class="row invoice-info">
