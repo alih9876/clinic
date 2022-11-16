@@ -12,6 +12,7 @@ class paid_payment extends Model
         'doctor_id',
         'user_id',
         'appointment_id',
+        'invoice_id',
         // 'appointment_date',
         'payment',
         'collected_by',
@@ -22,6 +23,11 @@ class paid_payment extends Model
     public function appointment_ids()
     {
         return $this->belongsTo(PatientAppointment::class,'appointment_id');
+    }
+
+    public function invoice()
+    {
+        return $this->belongsTo(Invoice::class);
     }
 
 
