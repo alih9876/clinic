@@ -23,6 +23,55 @@
             <div class="card-body">
                 <form id="scheduleForm" class="form-material form-horizontal" action="{{ route('patient-appointments.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
+
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="name">@lang('Patient') <b class="ambitious-crimson">*</b></label>
+                                {{-- <div class="form-group input-group mb-3"> --}}
+
+                                    <!-- Group of default radios - option 1 -->
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="check" id="check1" value="1" checked>
+                                        <label class="form-check-label" style="margin-left: 20px" for="check1">
+                                          New
+                                        </label>
+                                      </div>
+                                      <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="check" id="check2" value="0" >
+                                        <label class="form-check-label" style="margin-left: 20px" for="check2">
+                                          Existing
+                                        </label>
+                                      </div>  
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mr_no" >
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="name">@lang('MR_No') <b class="ambitious-crimson">*</b></label>
+                                <div class="form-group input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-signature"></i></span>
+                                    </div>
+                                    <input type="text" id="mr_no" name="mr_no" style=" text-transform: uppercase;" value="{{ old('mr_no') }}" class="form-control @error('mr_no') is-invalid @enderror" placeholder="@lang('mr_no')" >
+                                    
+                                    @error('mr_no')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{-- <div> --}}
+                        <p  id="record_check"  style=" text-transform: uppercase;" value="" class="text-danger">
+                        
+                    {{-- </div> --}}
+
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">

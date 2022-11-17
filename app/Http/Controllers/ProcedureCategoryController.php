@@ -9,7 +9,7 @@ class ProcedureCategoryController extends Controller
     public function index(Request $request)
     {
     //    dd(2);
-        $data = procedureCategory::paginate(15);
+        $data = procedureCategory::all();
         
         return view('procedure_category.index', compact('data'));
     }

@@ -203,21 +203,62 @@ class PatientAppointmentController extends Controller
         // $data->doctor_id=$req->doctor_id;
         // $data->appointment_date=$req->appointment_date->default(Carbon::now());
         // $data->problem=$req->problem;
-        $userData = $request->only([ 'name', 'blood_group','phone','gender','address']);
+        $userData = $request->only([ 'name', 'blood_group','phone','gender','address','age','mr_no']);
         $userData['company_id'] = session('company_id');
         $userData['password'] = bcrypt($request->password);
+       $check = $userData['mr_no'];
+       $item = User::where('mr_no', $check)->first();
 
 
+       if($item->mr_no != null)
+       {
         $data = $request->only(['user_id', 'name', 'doctor_id', 'appointment_date', 'problem' ,'appointment_slot' ,'sequence','end_time','end_time','payment','status']);
+        $data['user_id'] = $item->id;
+        $appointment = PatientAppointment::create($data);
+        $item = PatientAppointment::all()->last();
+        if($item->status==1){
 
-        $slots = explode('-', $request->appointment_slot);
-        $data['start_time'] = $slots[1];
-        $data['end_time'] = $slots[2];
-        $data['sequence'] = $slots[0];
+          $dat = new paid_payment;
+       
+          $dat->payment=$item->payment;
+          $dat->user_id=$item->user_id;
+ 
+          $dat->doctor_id=$item->doctor_id;
+          
+          $dat->appointment_id=$item->id;
+          $user = auth()->user();
+          $dat->collected_by=$user->id;
+          $dat->status = 0;
+          $dat->paid=0;
+       $dat->unpaid=$item->payment;
+       $dat->date = Carbon::now()->format('Y-m-d');
+          $dat->save();
+        }
+        Mail::to($appointment->user->email)
+        ->queue(new NewAppointment($appointment));
+       }
+       else{
 
-
+        $userData = $request->only([ 'name', 'blood_group','phone','gender','address','age','mr_no']);
+        $userData['company_id'] = session('company_id');
+        $userData['password'] = bcrypt($request->password);
+       $check = $userData['mr_no'];
+       $item = User::where('mr_no', $check)->first();
+       $data = $request->only(['user_id', 'name', 'doctor_id', 'appointment_date', 'problem' ,'appointment_slot' ,'sequence','end_time','end_time','payment','status']);
+           
+       
         DB::transaction(function () use ($userData, $data) {
+           
             $user = User::create($userData);  
+            $a = $user->id;
+            $item = User::find($a);
+            $mr_no = "SG-22-".str_pad($a, 4, '0', STR_PAD_LEFT);
+            $array=[
+                'mr_no' => $mr_no
+            ];
+            $item->update($array);
+            $item2 = User::find($a);
+            // dd( $item2);
             $role = Role::where('name', 'Patient')->first();
             $user->assignRole([$role->id]);
             $user->companies()->attach(session('company_id'));
@@ -241,7 +282,7 @@ class PatientAppointmentController extends Controller
             $dat->paid=0;
          $dat->unpaid=$item->payment;
          $dat->date = Carbon::now()->format('Y-m-d');
-            // dd($dat);  
+            
          
  
             $dat->save();
@@ -250,6 +291,50 @@ class PatientAppointmentController extends Controller
             Mail::to($appointment->user->email)
             ->queue(new NewAppointment($appointment));
         });
+       }
+
+        // $data = $request->only(['user_id', 'name', 'doctor_id', 'appointment_date', 'problem' ,'appointment_slot' ,'sequence','end_time','end_time','payment','status']);
+
+        // $slots = explode('-', $request->appointment_slot);
+        // $data['start_time'] = $slots[1];
+        // $data['end_time'] = $slots[2];
+        // $data['sequence'] = $slots[0];
+
+
+        // DB::transaction(function () use ($userData, $data) {
+        //     $user = User::create($userData);  
+        //     $role = Role::where('name', 'Patient')->first();
+        //     $user->assignRole([$role->id]);
+        //     $user->companies()->attach(session('company_id'));
+        //     $data['user_id'] = $user->id;
+        //     $appointment = PatientAppointment::create($data);
+
+        //     $item = PatientAppointment::all()->last();
+        //   if($item->status==1){
+ 
+        //     $dat = new paid_payment;
+         
+        //     $dat->payment=$item->payment;
+        //     $dat->user_id=$item->user_id;
+   
+        //     $dat->doctor_id=$item->doctor_id;
+            
+        //     $dat->appointment_id=$item->id;
+        //     $user = auth()->user();
+        //     $dat->collected_by=$user->id;
+        //     $dat->status = 0;
+        //     $dat->paid=0;
+        //  $dat->unpaid=$item->payment;
+        //  $dat->date = Carbon::now()->format('Y-m-d');
+        //     // dd($dat);  
+         
+ 
+        //     $dat->save();
+        //   }
+            
+        //     Mail::to($appointment->user->email)
+        //     ->queue(new NewAppointment($appointment));
+        // });
 
         
 
@@ -341,6 +426,22 @@ public function calendar(){
         $id = $request->id;
         $conversion = DoctorDetail::where('user_id',$id)->first();
         return ($conversion->doctor_fees);
+    }
+
+    public function patientdata(Request $request)
+    {
+        $no = $request->mr_no;
+        $conversion = User::where('mr_no',$no)->first();
+        $array=[
+        'name' => $conversion->name,
+        'age' => $conversion->age,
+        'blood_group' => $conversion->blood_group,
+        'phone' => $conversion->phone,
+        'gender' => $conversion->gender,
+        'address' => $conversion->address,
+        
+        ];
+    return response()->json($array);
     }
 
     /**

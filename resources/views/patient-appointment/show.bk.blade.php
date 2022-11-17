@@ -31,6 +31,7 @@
                 <div id="print-area" style="position: relative;" class="card-body">
                     <div class="text-center" style="text-align:center;">
                         <p class="text-right">@lang('Appointment ID') #{{ str_pad($patientAppointment->id, 4, '0', STR_PAD_LEFT) }}<br></p>
+                       
                         <h4>
                             <img src="{{ asset('assets/images/'.$data->logo) }}" width="150px">
                         </h4>

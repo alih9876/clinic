@@ -66,6 +66,9 @@
                                 </div>
                                 <div class="col-sm-4 invoice-col">
                                     Invoice #{{ str_pad($invoice->id, 4, '0', STR_PAD_LEFT) }}<br>
+                                    @if($invoice->user->mr_no !=null)
+                                    <p class="">@lang('MR#') {{isset($invoice->user) ? $invoice->user->mr_no : ''}}<br></p>
+                                    @endif
                                     Invoice Date: {{ date($companySettings->date_format ?? 'Y-m-d', strtotime($invoice->invoice_date)) }}<br>
                                     @if ($invoice->doctor_details->user != null)
                                     <div style="font-weight: bold; float:left; padding-right:3px">Doctor:</div>   <div>{{ $invoice->doctor_details->user->name}}</div><br>

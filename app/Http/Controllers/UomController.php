@@ -12,7 +12,7 @@ class UomController extends Controller
     public function index(Request $request)
     {
        
-        $uom = Uom::paginate(15);
+        $uom = Uom::all();
         
         return view('uom.index', compact('uom'));
     }
