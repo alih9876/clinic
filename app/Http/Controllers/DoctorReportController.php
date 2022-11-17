@@ -56,15 +56,15 @@ class DoctorReportController extends Controller
         $company->setSettings();
 
         $data = ApplicationSetting::where('id',1)->first();
-        $doctor = $request->doctor_id;
+        $doctor_id = $request->doctor_id;
       
-        if(isset($doctor)) {
-            $user = User::where('id',$doctor)->first();
+        if(isset($doctor_id)) {
+            $user = User::where('id',$doctor_id)->first();
             $doctor_name = $user->name;
 
         $docs =  paid_payment::groupBy('doctor_id')
         ->whereBetween('date', [$new_date_from, $new_date_to])
-        ->where('doctor_id', $doctor)
+        ->where('doctor_id', $doctor_id)
         ->where('invoice_id', null)
         ->selectRaw('sum(payment) as sum, doctor_id')
         ->selectRaw('sum(paid) as paid, doctor_id')
@@ -77,7 +77,7 @@ class DoctorReportController extends Controller
         $invoices =  paid_payment::groupBy('doctor_id')
         ->whereBetween('date', [$new_date_from, $new_date_to])
         ->where('appointment_id', 0)
-        ->where('doctor_id', $doctor)
+        ->where('doctor_id', $doctor_id)
         ->select('invoice_id')
         ->selectRaw('sum(payment) as sum, doctor_id')
         ->selectRaw('sum(paid) as paid, doctor_id')
@@ -110,14 +110,14 @@ class DoctorReportController extends Controller
         ->get();
          
 
-        dd($invoices);
-        exit;
+        // dd($invoices);
+        // exit;
 
         // dd($invoices);
      }
    
     
-        return view('doctor-reports.index', compact('doctor_name','new_date_from','new_date_to','new_date_from_filter','new_date_to_filter','company','data','docs','currency','doctors','invoices') );
+        return view('doctor-reports.index', compact('doctor_id','doctor_name','new_date_from','new_date_to','new_date_from_filter','new_date_to_filter','company','data','docs','currency','doctors','invoices') );
    }
 
 

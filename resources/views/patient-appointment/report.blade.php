@@ -93,7 +93,11 @@
                                 <select name="doctor_id" class="form-control select2" id="doctor_id" >
                                     <option value="">--@lang('Select')--</option>
                                     @foreach ($doctors as $doctor)
-                                        <option value="{{ $doctor->id }}" >{{ $doctor->name }}</option>
+                                        <option value="{{ $doctor->id }}"<?php
+                                            if ($doctor->id == $doctor_id) {
+                                                echo "selected";
+                                            }
+                                            ?> >{{ $doctor->name }}</option>
                                     @endforeach
                                 </select>
                             </div>

@@ -102,7 +102,11 @@
                                 <select name="doctor_id" class="form-control select2" id="doctor_id" >
                                     <option value="">--@lang('Select')--</option>
                                     @foreach ($doctors as $doctor)
-                                        <option value="{{ $doctor->id }}" >{{ $doctor->name }}</option>
+                                        <option value="{{ $doctor->id }}"<?php
+                                            if ($doctor->id == $doctor_id) {
+                                                echo "selected";
+                                            }
+                                            ?> >{{ $doctor->name }}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -134,14 +138,17 @@
                                     @if (isset($doctor_name))
                                     <h5 style="text-align: center">Doctor: {{ $doctor_name}}</h5>
                                 @endif
-
-                                    @if (isset($new_date_from))
-                                        <h5 style="text-align: center">From: {{ $new_date_from}}</h5>
+                                @php
+                                $converted_from =  date('d-m-Y', strtotime($new_date_from));
+                                $converted_to =  date('d-m-Y', strtotime($new_date_to));
+                            @endphp
+                                    @if (isset($new_date_from) || isset($new_date_to))
+                                        <h5 style="text-align: center">From: {{ $converted_from}}  To: {{ $converted_to}}</h5>
+                                        {{-- <h5 style="text-align: center">To: {{ $converted_to}}</h5> --}}
                                     @endif
-                                    @if (isset($new_date_to))
-                                    <h5 style="text-align: center">To: {{ $new_date_to}}</h5>
-                                @endif
+                                  
                                    
+                  
                                     {{-- @if(!empty($patientAppointment->followup_date))
                                     @lang('Followup Date'): {{ !empty($patientAppointment->followup_date) ?  date("d-m-Y", strtotime($patientAppointment->followup_date)) : '' }}
                                     @endif --}}
@@ -213,19 +220,20 @@
                                         $summm=0;
                             
                                      
-
+                                        if($item->invoice != null){
                                          $a=$item->invoice->invoiceItems;
                                         foreach ($a as $key => $value) {
                                             if($value->procedure_id != null){
                                                 $summm += $value->total;
                                             }
                                         }
-                                        echo $summm;
+                                    }
+                                     
                                         @endphp
                                         {{-- <td>{{ $item->invoice->invoiceItems}}</td> --}}
                                         {{-- <td>{{ $a}}</td> --}}
                                        {{-- <td>{{ $item->suum }}</td> --}}
-                                       <td>{{ $item->invoice2 }}</td>
+                                       <td>{{ $item->doctor->name }}</td>
                                        <td>{{ $item->total }}</td>
                                        <td>{{$currency->symbol. ' '}}{{ $item->sum }}</td>
                                        <td>{{$currency->symbol. ' '}}{{ $item->paid }}</td>

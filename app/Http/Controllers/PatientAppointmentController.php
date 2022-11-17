@@ -66,21 +66,22 @@ class PatientAppointmentController extends Controller
         $company->setSettings();
 
         $data = ApplicationSetting::where('id',1)->first();
-        $doctor = $request->doctor_id;
-        if(isset($doctor)){
-            $user = User::where('id',$doctor)->first();
+        $doctor_id = $request->doctor_id;
+        if(isset($doctor_id)){
+            $user = User::where('id',$doctor_id)->first();
             $doctor_name = $user->name;
-            $patientAppointments=PatientAppointment::where('doctor_id',$doctor)
+            $patientAppointments=PatientAppointment::where('doctor_id',$doctor_id)
                                                     ->where('appointment_date',$date)->get();
                             // dd( $patientAppointments);
                             // exit;
         }
         else{
             $doctor_name = null; 
+            $doctor_id = 0;
             $patientAppointments= null;
         }
      
-        return view('patient-appointment.report', compact('date_filter','doctor_name','date','data','company','patientAppointments','currency','doctors') );
+        return view('patient-appointment.report', compact('doctor_id','date_filter','doctor_name','date','data','company','patientAppointments','currency','doctors') );
    }
 
     public function index(Request $request)

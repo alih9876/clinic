@@ -88,12 +88,11 @@
                                         $converted_from =  date('d-m-Y', strtotime($new_date_from));
                                         $converted_to =  date('d-m-Y', strtotime($new_date_to));
                                     @endphp
-                                    @if (isset($new_date_from))
-                                    <h4 style="text-align: center; font-weight:bold">From: {{ $converted_from}}</h4>
-                                    @endif
-                                    @if (isset($new_date_to))
-                                    <h4 style="text-align: center; font-weight:bold">To: {{ $converted_to}}</h4>
-                                    @endif
+                                     <h4 style="text-align: center">Daily Report</h4>
+                                    @if (isset($new_date_from) || isset($new_date_to))
+                                    <h5 style="text-align: center">From: {{ $converted_from}}  To: {{ $converted_to}}</h5>
+                                    {{-- <h5 style="text-align: center">To: {{ $converted_to}}</h5> --}}
+                                @endif
                                     {{-- @if(!empty($patientAppointment->followup_date))
                                     @lang('Followup Date'): {{ !empty($patientAppointment->followup_date) ?  date("d-m-Y", strtotime($patientAppointment->followup_date)) : '' }}
                                     @endif --}}
