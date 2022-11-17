@@ -138,6 +138,22 @@
                         </div>
                     </div>
 
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="cnic">@lang('Cnic')</label>
+                            <p>{{ $doctorDetail->cnic }}</p>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="license">@lang('License No.')</label>
+                            <p>{{ $doctorDetail->license_no }}</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

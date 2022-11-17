@@ -61,15 +61,51 @@
                                 </div>
                             </div>
                         </div>
+
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="password">@lang('Password')</label>
+                                <label for="status">@lang('Status') <b class="ambitious-crimson">*</b></label>
                                 <div class="input-group mb-3">
                                     <div class="input-group-prepend">
-                                        <span class="input-group-text"><i class="fas fa-key"></i></span>
+                                        <span class="input-group-text"><i class="fas fa-bell"></i></span>
                                     </div>
-                                    <input type="password" id="password" name="password" class="form-control @error('password') is-invalid @enderror" placeholder="@lang('Password')">
-                                    @error('password')
+                                    <select class="form-control ambitious-form-loading @error('status') is-invalid @enderror" required name="status" id="status">
+                                        <option value="1" {{ old('status', $doctorDetail->user->status) === '1' ? 'selected' : '' }}>@lang('Active')</option>
+                                        <option value="0" {{ old('status', $doctorDetail->user->status) === '0' ? 'selected' : '' }}>@lang('Inactive')</option>
+                                    </select>
+                                    @error('status')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
+
+                       
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="cnic">@lang('Cnic') <b class="ambitious-crimson">*</b></label>
+                                <div class="input-group mb-3">
+                                  
+                                    <input type="text" id="cnic" name="cnic" value="{{ old('cnic',$doctorDetail->cnic) }}" class="form-control @error('cnic') is-invalid @enderror" placeholder="@lang('Cnic')" required>
+                                    @error('cnic')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="license_no">@lang('License No')</label>
+                                <div class="input-group mb-3">
+                                  
+                                    <input type="text" name="license_no" id="license_no" class="form-control  @error('license_no') is-invalid @enderror" placeholder="@lang('License No')" value="{{ old('license_no',$doctorDetail->license_no) }}">
+                                    @error('license_no')
                                         <div class="invalid-feedback">
                                             {{ $message }}
                                         </div>
@@ -78,6 +114,42 @@
                             </div>
                         </div>
                     </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="doctor_share">@lang('Doctor Share')</label>
+                                <div class="input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-street-view"></i></span>
+                                    </div>
+                                    <input type="text" id="doctor_share" name="doctor_share" value="{{ old('doctor_share', $doctorDetail->doctor_share) }}" class="form-control @error('doctor_share') is-invalid @enderror" placeholder="@lang('doctor_share')">
+                                    @error('doctor_share')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="doctor_fees">@lang('Fees')</label>
+                                <div class="input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-street-view"></i></span>
+                                    </div>
+                                    <input type="text" id="doctor_fees" name="doctor_fees" value="{{ old('doctor_fees', $doctorDetail->doctor_fees) }}" class="form-control @error('doctor_fees') is-invalid @enderror" placeholder="@lang('doctor_fees')">
+                                    @error('doctor_fees')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                 
+
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
@@ -192,8 +264,8 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="hospital_department_id">@lang('Select Department') <b class="ambitious-crimson">*</b></label>
-                                <select name="hospital_department_id" id="hospital_department_id" class="form-control custom-width-100 select2 @error('hospital_department_id') is-invalid @enderror" required>
+                                <label for="hospital_department_id">@lang('Select Department') <b class="ambitious-crimson"></b></label>
+                                <select name="hospital_department_id" id="hospital_department_id" class="form-control custom-width-100 select2 @error('hospital_department_id') is-invalid @enderror">
                                     <option value="">--@lang('Select')--</option>
                                     @foreach ($hospitalDepartments as $hospitalDepartment)
                                         <option value="{{ $hospitalDepartment->id }}" @if($hospitalDepartment->id == old('hospital_department_id', $doctorDetail->hospital_department_id)) selected @endif>{{ $hospitalDepartment->name }}</option>
@@ -203,16 +275,13 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="status">@lang('Status') <b class="ambitious-crimson">*</b></label>
+                                <label for="password">@lang('Password')</label>
                                 <div class="input-group mb-3">
                                     <div class="input-group-prepend">
-                                        <span class="input-group-text"><i class="fas fa-bell"></i></span>
+                                        <span class="input-group-text"><i class="fas fa-key"></i></span>
                                     </div>
-                                    <select class="form-control ambitious-form-loading @error('status') is-invalid @enderror" required name="status" id="status">
-                                        <option value="1" {{ old('status', $doctorDetail->user->status) === '1' ? 'selected' : '' }}>@lang('Active')</option>
-                                        <option value="0" {{ old('status', $doctorDetail->user->status) === '0' ? 'selected' : '' }}>@lang('Inactive')</option>
-                                    </select>
-                                    @error('status')
+                                    <input type="password" id="password" name="password" class="form-control @error('password') is-invalid @enderror" placeholder="@lang('Password')">
+                                    @error('password')
                                         <div class="invalid-feedback">
                                             {{ $message }}
                                         </div>
@@ -265,41 +334,9 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label for="doctor_share">@lang('Doctor Share')</label>
-                                <div class="input-group mb-3">
-                                    <div class="input-group-prepend">
-                                        <span class="input-group-text"><i class="fas fa-street-view"></i></span>
-                                    </div>
-                                    <input type="text" id="doctor_share" name="doctor_share" value="{{ old('doctor_share', $doctorDetail->doctor_share) }}" class="form-control @error('doctor_share') is-invalid @enderror" placeholder="@lang('doctor_share')">
-                                    @error('doctor_share')
-                                        <div class="invalid-feedback">
-                                            {{ $message }}
-                                        </div>
-                                    @enderror
-                                </div>
-                            </div>
-                        </div>
+                      
                     </div>
-                    <div class="row">  
-                        <div class="col-md-6">
-                        <div class="form-group">
-                            <label for="doctor_fees">@lang('Fees')</label>
-                            <div class="input-group mb-3">
-                                <div class="input-group-prepend">
-                                    <span class="input-group-text"><i class="fas fa-street-view"></i></span>
-                                </div>
-                                <input type="text" id="doctor_fees" name="doctor_fees" value="{{ old('doctor_fees', $doctorDetail->doctor_fees) }}" class="form-control @error('doctor_fees') is-invalid @enderror" placeholder="@lang('doctor_fees')">
-                                @error('doctor_fees')
-                                    <div class="invalid-feedback">
-                                        {{ $message }}
-                                    </div>
-                                @enderror
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                   
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">

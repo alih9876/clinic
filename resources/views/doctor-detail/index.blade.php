@@ -79,7 +79,7 @@
                                 <th>@lang('Name')</th>
                                 <th>@lang('Email')</th>
                                 <th>@lang('Phone')</th>
-                                <th>@lang('Department')</th>
+                                <th>@lang('License No')</th>
                                 <th>@lang('Status')</th>
                                 <th data-orderable="false">@lang('Actions')</th>
                             </tr>
@@ -91,7 +91,7 @@
                                     <td>{{ $doctorDetail->user->name }}</td>
                                     <td>{{ $doctorDetail->user->email }}</td>
                                     <td>{{ $doctorDetail->user->phone }}</td>
-                                    <td>{{ $doctorDetail->hospitalDepartment->name }}</td>
+                                    <td>{{ $doctorDetail->license_no }}</td>
                                     <td>
                                         @if($doctorDetail->user->status == 1)
                                             <span class="badge badge-pill badge-success">@lang('Active')</span>
