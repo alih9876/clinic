@@ -11,7 +11,7 @@ class ProcedureController extends Controller
     public function index(Request $request)
     {
     //    dd(2);
-        $data = Procedure::paginate(15);
+        $data = Procedure::all();
         
         return view('procedure.index', compact('data'));
     }
@@ -70,5 +70,8 @@ class ProcedureController extends Controller
                  $data->delete();
              return redirect()->route('procedure-index')->with('success', trans('Procedure Deleted Successfully'));
          }
+
+
+
 
 }
