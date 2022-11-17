@@ -75,11 +75,6 @@
                                     @else
                                     <div style="font-weight: bold; float:left; padding-right:3px">Doctor:</div> {{""}}<br>
                                     @endif
-                                    @if ($invoice->doctor_details != null)
-                                    <div style="font-weight: bold; float:left; padding-right:3px">Doctor Share:</div>   <div>{{ $invoice->doctor_details->doctor_share}}</div><br>
-                                    @else
-                                    <div style="font-weight: bold; float:left; padding-right:3px">Doctor Share:</div> {{""}}<br>
-                                    @endif
                                   
                                 </div>
                                 
