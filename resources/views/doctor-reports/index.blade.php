@@ -211,18 +211,21 @@
                                        <tr>
                                         @php
                                         $summm=0;
+                            
+                                     
+
                                          $a=$item->invoice->invoiceItems;
                                         foreach ($a as $key => $value) {
                                             if($value->procedure_id != null){
                                                 $summm += $value->total;
                                             }
                                         }
-                                        // echo $summm;
+                                        echo $summm;
                                         @endphp
                                         {{-- <td>{{ $item->invoice->invoiceItems}}</td> --}}
                                         {{-- <td>{{ $a}}</td> --}}
                                        {{-- <td>{{ $item->suum }}</td> --}}
-                                       <td>{{ $item->doctor->name }}</td>
+                                       <td>{{ $item->invoice2 }}</td>
                                        <td>{{ $item->total }}</td>
                                        <td>{{$currency->symbol. ' '}}{{ $item->sum }}</td>
                                        <td>{{$currency->symbol. ' '}}{{ $item->paid }}</td>

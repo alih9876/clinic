@@ -25,6 +25,7 @@ class DoctorReportController extends Controller
     public function index(Request $request)
     {
         $doctors = User::role('Doctor')->where('status', '1')->get(['id', 'name']);
+        $doctor_name = null;
         $new_date_to_filter = null;
         $new_date_from_filter = null;
         $currency = Currency::where('enabled',1)->first();
@@ -33,17 +34,17 @@ class DoctorReportController extends Controller
         $date_to = Carbon::parse($request->date_to)
         ->toDateTimeString();
         if($request->date_from != null)
-        $new_date_from =  date('d-m-Y', strtotime($request->date_from));
+        $new_date_from =  date('Y-m-d', strtotime($request->date_from));
         else{
-        $new_date_from = date('1-m-Y');
+        $new_date_from = date('Y-m-1');
         $new_date_from_filter = Carbon::parse($new_date_from)
         ->toDateTimeString();
         }
 
         if($request->date_to != null)
-        $new_date_to =  date('d-m-Y', strtotime($request->date_to));
+        $new_date_to =  date('Y-m-d', strtotime($request->date_to));
         else{
-        $new_date_to = date('d-m-Y');
+        $new_date_to = date('Y-m-d');
         $new_date_to_filter = Carbon::parse($new_date_to)
         ->toDateTimeString();
         }
@@ -62,7 +63,7 @@ class DoctorReportController extends Controller
             $doctor_name = $user->name;
 
         $docs =  paid_payment::groupBy('doctor_id')
-        ->whereBetween('date', [$date_from, $date_to])
+        ->whereBetween('date', [$new_date_from, $new_date_to])
         ->where('doctor_id', $doctor)
         ->where('invoice_id', null)
         ->selectRaw('sum(payment) as sum, doctor_id')
@@ -74,7 +75,7 @@ class DoctorReportController extends Controller
 
 
         $invoices =  paid_payment::groupBy('doctor_id')
-        ->whereBetween('date', [$date_from, $date_to])
+        ->whereBetween('date', [$new_date_from, $new_date_to])
         ->where('appointment_id', 0)
         ->where('doctor_id', $doctor)
         ->select('invoice_id')
@@ -88,7 +89,7 @@ class DoctorReportController extends Controller
     else{
         $doctor_name = null;
         $docs =  paid_payment::groupBy('doctor_id')
-        ->whereBetween('date', [$date_from, $date_to])
+        ->whereBetween('date',[$new_date_from, $new_date_to])
         ->where('invoice_id', null)
        
         ->selectRaw('sum(payment) as sum, doctor_id')
@@ -98,25 +99,25 @@ class DoctorReportController extends Controller
         ->get(); 
 
         $invoices =  paid_payment::groupBy('doctor_id')
-        ->whereBetween('date', [$date_from, $date_to])
+        ->whereBetween('date', [$new_date_from, $new_date_to])
         ->where('appointment_id', 0)
         ->select('invoice_id')
         ->selectRaw('sum(payment) as sum, doctor_id')
         ->selectRaw('sum(paid) as paid, doctor_id')
         ->selectRaw('sum(unpaid) as unpaid, doctor_id')
         ->selectRaw('COUNT(doctor_id) as total')
-        
+        ->with('invoice')
         ->get();
          
 
-        // dd($invoices);
-        // exit;
+        dd($invoices);
+        exit;
 
         // dd($invoices);
      }
    
     
-        return view('doctor-reports.index', compact('docs','currency','doctors','invoices') );
+        return view('doctor-reports.index', compact('doctor_name','new_date_from','new_date_to','new_date_from_filter','new_date_to_filter','company','data','docs','currency','doctors','invoices') );
    }
 
 
@@ -124,6 +125,8 @@ class DoctorReportController extends Controller
 
    public function DailyReport(Request $request)
     {
+
+       
         $currency = Currency::where('enabled',1)->first();
         $new_date_to_filter = null;
         $new_date_from_filter = null;
@@ -134,11 +137,13 @@ class DoctorReportController extends Controller
         ->toDateTimeString();
         if($request->date_from != null)
         $new_date_from =  date('Y-m-d', strtotime($request->date_from));
+        
         else{
         $new_date_from = date('Y-m-1');
         $new_date_from_filter = Carbon::parse($new_date_from)
         ->toDateTimeString();
-       
+        }
+      
         // $docs =  Invoice::where('invoice_date', $date)->get();
         // // dd($docs);
         // $first_id =  Invoice::where('invoice_date', $date)->first();
@@ -153,7 +158,8 @@ class DoctorReportController extends Controller
         $new_date_to_filter = Carbon::parse($new_date_to)
         ->toDateTimeString();
         }
-      
+    
+  
         $company_id=0;
        
       
@@ -164,6 +170,7 @@ class DoctorReportController extends Controller
              
 
         $docs =  Invoice::whereBetween('invoice_date',[$new_date_from, $new_date_to])->get();
+     
         //   dd( $docs);
         // exit;
         $first_id =  Invoice::whereBetween('invoice_date',[$new_date_from, $new_date_to])->first();
@@ -210,9 +217,5 @@ if($new_date_from != null && $new_date_to != null){
         $data = ApplicationSetting::where('id',1)->first();
         return view('daily-report.index' ,compact('appointment','new_date_from_filter','new_date_to_filter','new_date_from','new_date_to','date','company','data','docs','currency', 'summary','debit') );
     }
-   
-      
-   
+}
 
-}
-}

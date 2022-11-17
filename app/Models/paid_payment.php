@@ -20,6 +20,9 @@ class paid_payment extends Model
         'paid',
         'unpaid',
     ];
+
+ 
+
     public function appointment_ids()
     {
         return $this->belongsTo(PatientAppointment::class,'appointment_id','id');
@@ -30,10 +33,10 @@ class paid_payment extends Model
         return $this->belongsTo(Invoice::class);
     }
 
-    public function invoice()
-    {
-        return $this->belongsTo(Invoice::class);
-    }
+    // public function invoice()
+    // {
+    //     return $this->belongsTo(Invoice::class);
+    // }
 
 
     public function doctor()
