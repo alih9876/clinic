@@ -86,7 +86,9 @@
                                     <td>{{ $patientDetail->heart_disease }}</td>
                                     <td>{{ $patientDetail->diabetic }}</td>
                                     <td>
+                                        @can('patient-case-studies-read')
                                         <a href="{{ route('patient-case-studies.show', $patientDetail) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp;
+                                        @endcan
                                         @can('patient-case-studies-update')
                                             <a href="{{ route('patient-case-studies.edit', $patientDetail) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('Edit')"><i class="fa fa-edit ambitious-padding-btn"></i></a>&nbsp;&nbsp;
                                         @endcan

@@ -13,13 +13,13 @@ class HospitalInventoryController extends Controller
     /**
      * Constructor
      */
-    // function __construct()
-    // {
-    //     $this->middleware('permission:hospital-inventory-read|hospital-inventory-create|hospital-inventory-update|hospital-inventory-delete', ['only' => ['index','show']]);
-    //     $this->middleware('permission:hospital-inventory-create', ['only' => ['create','store']]);
-    //     $this->middleware('permission:hospital-inventory-update', ['only' => ['edit','update']]);
-    //     $this->middleware('permission:hospital-inventory-delete', ['only' => ['destroy']]);
-    // }
+    function __construct()
+    {
+        $this->middleware('permission:inventory-read|inventory-create|inventory-update|inventory-delete', ['only' => ['index','show']]);
+        $this->middleware('permission:inventory-create', ['only' => ['create','store']]);
+        $this->middleware('permission:inventory-update', ['only' => ['edit','update']]);
+        $this->middleware('permission:inventory-delete', ['only' => ['destroy']]);
+    }
 
     /**
      * Display a listing of the resource.

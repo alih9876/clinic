@@ -27,7 +27,8 @@ class InvoiceController extends Controller
         // exit;
         if($id == 'Procedures'){
             $html='<option value="">'.__("Select").'</option>';
-            $procedure = Procedure::all();
+            // $procedure = Procedure::all();
+            $procedure = Procedure::orderBy('name')->get();
             foreach( $procedure as $p){
             $html.='<option value="'.$p->id.'">'.$p->name.'</option>';
             }
@@ -40,7 +41,7 @@ class InvoiceController extends Controller
         }
         else{
             $html='<option value="">'.__("Select").'</option>';
-            $inventory = HospitalInventory::where('type','Consumable')->get();
+            $inventory = HospitalInventory::where('type','Consumable')->orderBy('name')->get();
             foreach( $inventory as $i){
                 $html.='<option value="'.$i->id.'">'.$i->name.'</option>';
                 }
@@ -178,10 +179,10 @@ class InvoiceController extends Controller
     {
         $accountHeaders = AccountHeader::where('type', 'Debit')->where('status', '1')->get();
         $insurances = Insurance::where('status', '1')->get();
-        $doctors = User::role('Doctor')->where('status', '1')->get(['id', 'name']);
+        $doctors = User::role('Doctor')->where('status', '1')->orderBy('name')->get(['id', 'name']);
         // dd( $doctors);
         // exit;
-        $patients = User::role('Patient')->where('company_id', session('company_id'))->get(['id', 'name']);
+        $patients = User::role('Patient')->where('company_id', session('company_id'))->orderBy('name')->get(['id', 'name']);
         return view('invoices.create', compact('accountHeaders', 'insurances', 'patients','doctors'));
     }
 
@@ -240,7 +241,8 @@ class InvoiceController extends Controller
         }
     }
       
-        $inventories = HospitalInventory::all();
+        // $inventories = HospitalInventory::all();
+        $inventories = HospitalInventory::orderBy('name')->get();
         $invoice_items = InvoiceItem::where('invoice_id',$invoice_id)->get();
 
      
@@ -253,9 +255,10 @@ class InvoiceController extends Controller
       
         $accountHeaders = AccountHeader::where('type', 'Debit')->where('status', '1')->get();
         $insurances = Insurance::where('status', '1')->get();
-        $procedures = Procedure::all();
-        $doctors = User::role('Doctor')->where('status', '1')->get(['id', 'name']);
-        $patients = User::role('Patient')->where('company_id', session('company_id'))->get(['id', 'name']);
+        // $procedures = Procedure::all();
+        $procedures = Procedure::orderBy('name')->get();
+        $doctors = User::role('Doctor')->where('status', '1')->orderBy('name')->get(['id', 'name']);
+        $patients = User::role('Patient')->where('company_id', session('company_id'))->orderBy('name')->get(['id', 'name']);
         // $patients = User::role('Patient')->where('company_id', session('company_id'))->where('status', '1')->get(['id', 'name']);
         return view('invoices.edit', compact('invoice_count','inventories','procedures','accountHeaders', 'insurances', 'invoice', 'patients','doctors'));
     }

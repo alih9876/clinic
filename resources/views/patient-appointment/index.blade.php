@@ -103,22 +103,27 @@
                                     <td>{{ date($companySettings->date_format, strtotime($patientAppointment->appointment_date)) }}</td>
                                     <td>{{ $patientAppointment->start_time . ' - ' . $patientAppointment->end_time }}</td>
                                     <td>
+
+                                        @can('patient-appointment-read')
                                         <a href="{{ route('patient-appointments.show', $patientAppointment) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp;
+                                        @endcan
                                         {{-- <a href="{{ route('print', [ $patientAppointment->id]) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('print')"><i class="fa fa-print ambitious-padding-btn"></i></a>&nbsp;&nbsp; --}}
 
-                                        @can('doctor-schedule-delete')
+                                        @can('patient-appointment-delete')
                                             <a href="#" data-href="{{ route('patient-appointments.destroy', $patientAppointment) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="modal" data-target="#myModal" title="@lang('Delete')"><i class="fa fa-trash ambitious-padding-btn"></i></a>
                                         @endcan
                                         {{-- @if(  $patientAppointment = PatientAppointment::where('pid_user',$pid_user)->count()) --}}
 
+                                        @can('paid-payment-create')
                                         @if ($patientAppointment->status==0)
                                         <a href="{{route('paidpayments', [ $patientAppointment->id])}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('Mark as paid')"><i class="fa fas fa-hand-holding-usd ambitious-padding-btn"></i></a>&nbsp;&nbsp;
                                         @endif
+                                        @endcan
 
                                         {{-- @if ($patientAppointment->relation) --}}
-                                    
+                                        @can('prescription-create')
                                         <a href="{{route('check', [ $patientAppointment->id])}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('prescription')"><i class="fa fas fa-pills ambitious-padding-btn"></i></a>&nbsp;&nbsp;
-
+                                        @endcan
                                                                      {{-- @endif --}}
 
                                     </td>

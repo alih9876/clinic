@@ -89,7 +89,9 @@
                             <td>{{ $labReport->user->email }}</td>
                             <td>{{ $labReport->user->phone }}</td>
                             <td>
+                                @can('lab-report-read')
                                 <a href="{{ route('lab-reports.show', $labReport) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp;
+                                @endcan
                                 @can('lab-report-update')
                                     <a href="{{ route('lab-reports.edit', $labReport) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('Edit')"><i class="fa fa-edit ambitious-padding-btn"></i></a>&nbsp;&nbsp;
                                 @endcan

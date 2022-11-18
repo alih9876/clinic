@@ -4,7 +4,7 @@
         <div class="container-fluid">
             <div class="row mb-2">
                 <div class="col-sm-6">
-                    @can('hospital-department-create')
+                    @can('procedure-create')
                         <h3><a href="{{ route('procedure-create') }}" class="btn btn-outline btn-info">+ @lang('Add Procedure')</a>
                             <span class="pull-right"></span>
                         </h3>
@@ -50,11 +50,12 @@
                                     <td>
                                         {{-- <a href="{{ route('inventory-category.show', $uoms) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp; --}}
                                        
+                                        @can('procedure-update')
                                         <a href="{{ route('procedure-edit',$uoms->id)}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('Edit')"><i class="fa fa-edit ambitious-padding-btn"></i></a>&nbsp;&nbsp;
-                                      
-                                        
+                                      @endcan
+                                      @can('procedure-delete')
                                             <a href="#" data-href="{{ route('procedure-delete', $uoms->id) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="modal" data-target="#myModal" title="@lang('Delete')"><i class="fa fa-trash ambitious-padding-btn"></i></a>
-                                      
+                                        @endcan
                                     </td>
                                 </tr>
                                 @endif
