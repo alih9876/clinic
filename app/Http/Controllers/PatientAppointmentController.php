@@ -162,8 +162,12 @@ class PatientAppointmentController extends Controller
             $schedule = $doctor->doctorSchedules()->where('weekday', $weekday)->where('status', '1')->first();
             
         $slots = '<option value="">' . __('Appointment Not Found') . '</option>';
+
+       
         if ($schedule)
             $slots = $this->makeSlots($request, $schedule);
+            // dd( $slots);
+            // exit;
         return response()->json($slots, 200);
     }
 
@@ -258,6 +262,10 @@ class PatientAppointmentController extends Controller
        {
         $data = $request->only(['user_id', 'name', 'doctor_id', 'appointment_date', 'problem' ,'appointment_slot' ,'sequence','start_time','end_time','payment','status']);
         $data['user_id'] = $item->id;
+        $slots = explode('-', $request->appointment_slot);
+        $data['start_time'] = $slots[1];
+        $data['end_time'] = $slots[2];
+        $data['sequence'] = $slots[0];
         // dd( $request->appointment_slot);
         $appointment = PatientAppointment::create($data);
         $item = PatientAppointment::all()->last();
@@ -293,6 +301,10 @@ class PatientAppointmentController extends Controller
     //    $item = User::where('mr_no', $check)->first();
        $data = $request->only(['user_id', 'name', 'doctor_id', 'appointment_date', 'problem' ,'appointment_slot' ,'sequence','start_time','end_time','payment','status']);
            
+        $slots = explode('-', $request->appointment_slot);
+        $data['start_time'] = $slots[1];
+        $data['end_time'] = $slots[2];
+        $data['sequence'] = $slots[0];
        
         DB::transaction(function () use ($userData, $data) {
            
@@ -342,10 +354,7 @@ class PatientAppointmentController extends Controller
 
         // $data = $request->only(['user_id', 'name', 'doctor_id', 'appointment_date', 'problem' ,'appointment_slot' ,'sequence','end_time','end_time','payment','status']);
 
-        // $slots = explode('-', $request->appointment_slot);
-        // $data['start_time'] = $slots[1];
-        // $data['end_time'] = $slots[2];
-        // $data['sequence'] = $slots[0];
+     
 
 
         // DB::transaction(function () use ($userData, $data) {

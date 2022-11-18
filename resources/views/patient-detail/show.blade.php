@@ -118,7 +118,7 @@
                         <tr>
                             <th>@lang('ID')</th>
                             <th>@lang('Doctor')</th>
-                            <th>@lang('Patient')</th>
+                      
                             <th>@lang('Appointment Date')</th> 
                             <th>@lang('Appointment Time')</th>
                             <th data-orderable="false">@lang('Actions')</th>
@@ -133,7 +133,7 @@
                                 <td>{{ $patientAppointment->id }}</td>
                                 <td>{{ isset($patientAppointment->doctor) ? $patientAppointment->doctor->name : '' }}</td>
                                 
-                                <td>{{ isset($patientAppointment->patient) ? $patientAppointment->patient->name : ''}}</td>
+                                {{-- <td>{{ isset($patientAppointment->patient) ? $patientAppointment->patient->name : ''}}</td> --}}
                                 
                                 <td>{{ date($companySettings->date_format, strtotime($patientAppointment->appointment_date)) }}</td>
                                 <td>{{ $patientAppointment->start_time . ' - ' . $patientAppointment->end_time }}</td>
@@ -166,7 +166,7 @@
                     <thead>
                         <tr>
                             <th>@lang('ID')</th>
-                            <th>@lang('Patient Name')</th>
+                         
                             <th>@lang('Date')</th>
                             <th>@lang('Grand Total')</th>
                             <th>@lang('Actions')</th>
@@ -177,7 +177,7 @@
                             <tr>
                                 <td>{{ $invoice->id }}</td>
                                 {{-- <td>{{ $invoice->paidpayments }}</td> --}}
-                                <td>{{ $invoice->user->name }}</td>
+                              
                                 <td> {{ date($companySettings->date_format ?? 'Y-m-d', strtotime($invoice->invoice_date)) }}</td>
                                 <td>{{ $invoice->grand_total }}</td>
                                 <td>
