@@ -199,10 +199,7 @@ class PatientAppointmentController extends Controller
     public function store(Request $request)
     {
         $this->validation($request);
-        // $data = new PatientAppointment;
-        // $data->doctor_id=$req->doctor_id;
-        // $data->appointment_date=$req->appointment_date->default(Carbon::now());
-        // $data->problem=$req->problem;
+      
         $userData = $request->only([ 'name', 'blood_group','phone','gender','address','age','mr_no']);
         $userData['company_id'] = session('company_id');
         $userData['password'] = bcrypt($request->password);
@@ -212,8 +209,14 @@ class PatientAppointmentController extends Controller
 
        if($item->mr_no != null)
        {
-        $data = $request->only(['user_id', 'name', 'doctor_id', 'appointment_date', 'problem' ,'appointment_slot' ,'sequence','end_time','end_time','payment','status']);
+        $data = $request->only(['user_id', 'name', 'doctor_id', 'appointment_date', 'problem' ,'appointment_slot' ,'sequence','start_time','end_time','payment','status']);
         $data['user_id'] = $item->id;
+
+        $slots = explode('-', $request->appointment_slot);
+        $data['start_time'] = $slots[1];
+        $data['end_time'] = $slots[2];
+        $data['sequence'] = $slots[0];
+
         $appointment = PatientAppointment::create($data);
         $item = PatientAppointment::all()->last();
         if($item->status==1){
@@ -242,11 +245,14 @@ class PatientAppointmentController extends Controller
         $userData = $request->only([ 'name', 'blood_group','phone','gender','address','age','mr_no']);
         $userData['company_id'] = session('company_id');
         $userData['password'] = bcrypt($request->password);
-       $check = $userData['mr_no'];
-       $item = User::where('mr_no', $check)->first();
-       $data = $request->only(['user_id', 'name', 'doctor_id', 'appointment_date', 'problem' ,'appointment_slot' ,'sequence','end_time','end_time','payment','status']);
+    //    $check = $userData['mr_no'];
+    //    $item = User::where('mr_no', $check)->first();
+       $data = $request->only(['user_id', 'name', 'doctor_id', 'appointment_date', 'problem' ,'appointment_slot' ,'sequence','start_time','end_time','payment','status']);
            
-       
+        $slots = explode('-', $request->appointment_slot);
+        $data['start_time'] = $slots[1];
+        $data['end_time'] = $slots[2];
+        $data['sequence'] = $slots[0];
         DB::transaction(function () use ($userData, $data) {
            
             $user = User::create($userData);  
@@ -263,6 +269,7 @@ class PatientAppointmentController extends Controller
             $user->assignRole([$role->id]);
             $user->companies()->attach(session('company_id'));
             $data['user_id'] = $user->id;
+            // dd($data);
             $appointment = PatientAppointment::create($data);
 
             $item = PatientAppointment::all()->last();
@@ -288,10 +295,12 @@ class PatientAppointmentController extends Controller
             $dat->save();
           }
             
-            Mail::to($appointment->user->email)
-            ->queue(new NewAppointment($appointment));
+          Mail::to($appointment->user->email)
+          ->queue(new NewAppointment($appointment));
         });
        }
+
+      
 
         // $data = $request->only(['user_id', 'name', 'doctor_id', 'appointment_date', 'problem' ,'appointment_slot' ,'sequence','end_time','end_time','payment','status']);
 
@@ -431,7 +440,9 @@ public function calendar(){
     public function patientdata(Request $request)
     {
         $no = $request->mr_no;
+        // $conversion = User::where('mr_no',$no )->orwhere('cnic',$no)->first();
         $conversion = User::where('mr_no',$no )->orwhere('cnic',$no)->first();
+
         $array=[
         'name' => $conversion->name,
         'age' => $conversion->age,

@@ -131,8 +131,10 @@ Route::get('/dailyreport', [App\Http\Controllers\DoctorReportController::class, 
     Route::get('/paidpayments/{id}',[App\Http\Controllers\PatientAppointmentController::class, 'paidpayment'])->name('paidpayments');
     Route::get('/my-calendar',[App\Http\Controllers\PatientAppointmentController::class, 'calendar'])->name('my-calendar');
     Route::get('/check/{id}',[App\Http\Controllers\PatientAppointmentController::class, 'check_perscription'])->name('check');
+    // Route::get('/checkinvoice/{id}',[App\Http\Controllers\PatientAppointmentController::class, 'check_invoice'])->name('checkinvoice');
+    
     Route::get('/showevent/{id}',[App\Http\Controllers\PatientAppointmentController::class, 'showevent'])->name('showevent');
-
+    
     // Route::get('/indexpaidpayments',[App\Http\Controllers\PatientAppointmentController::class, 'index_paid_payment'])->name('indexpaidpayments');
     Route::GET('/deletepaidpayments/{id}',[App\Http\Controllers\PatientAppointmentController::class, 'delete_paid_payment'])->name('deletepaidpayments');
 
@@ -145,8 +147,6 @@ Route::get('/dailyreport', [App\Http\Controllers\DoctorReportController::class, 
         'inventory-allotment' => App\Http\Controllers\InventoryAllotmentController::class,
         'paid-payment' => App\Http\Controllers\PaidPaymentController::class,
 
-
-        
         'doctor-details' => App\Http\Controllers\DoctorDetailController::class,
         'patient-details' => App\Http\Controllers\PatientDetailController::class,
         'doctor-schedules' => App\Http\Controllers\DoctorScheduleController::class,

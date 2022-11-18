@@ -49,7 +49,7 @@ class DashboardController extends Controller
                     
                 'id' =>$appointment->id,
                
-                'title' => isset( $appointment->patient->name),
+                // 'title' => isset( $appointment->patient->name),
                 'start' => $appointment->appointment_date.' '.$appointment->start_time,
                 'end' => $appointment->appointment_date.' '.$appointment->end_time,
                 'textColor' =>'#CBD5D4',
@@ -90,7 +90,7 @@ class DashboardController extends Controller
                     
                 'id' =>$appointment->id,
                
-                'title' => isset( $appointment->patient->name),
+                // 'title' => isset( $appointment->patient->name),
                 'start' => $appointment->appointment_date.' '.$appointment->start_time,
                 'end' => $appointment->appointment_date.' '.$appointment->end_time,
                 'textColor' =>'#CBD5D4',
