@@ -95,6 +95,13 @@
                                 @endif
                             </p>
                         </div>
+                       
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="cnic">@lang('Cnic')</label>
+                            <p>{{ $patientDetail->cnic }}</p>
+                        </div>
                     </div>
                 </div>
             </div>

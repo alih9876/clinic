@@ -40,6 +40,7 @@ class User extends Authenticatable
         'status',
         'doctor_share',
         'mr_no',
+        'cnic',
     ];
 
     /**

@@ -103,6 +103,10 @@ class PatientDetailController extends Controller
             $userData['date_of_birth'] = Carbon::parse($request->date_of_birth);
         }
 
+        if ($request->cnic) {
+            $userData['cnic'] = $request->cnic;
+        }
+
         DB::transaction(function () use ($userData) {
             $user = User::create($userData);
             $role = Role::where('name', 'Patient')->first();
@@ -157,6 +161,9 @@ class PatientDetailController extends Controller
 
         if ($request->date_of_birth)
             $userData['date_of_birth'] = Carbon::parse($request->date_of_birth);
+
+            if ($request->cnic)
+            $userData['cnic'] = $request->cnic;
 
         DB::transaction(function () use ($patientDetail, $userData) {
             $patientDetail->update($userData);

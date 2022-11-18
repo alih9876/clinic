@@ -202,6 +202,22 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
+                                <label for="cnic">@lang('Cnic') <b class="ambitious-crimson">*</b></label>
+                                <div class="input-group mb-3">
+                                  
+                                    <input type="text" id="cnic" name="cnic" value="{{ old('cnic',$patientDetail->cnic) }}" class="form-control @error('cnic') is-invalid @enderror" placeholder="@lang('Cnic')" required>
+                                    @error('cnic')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
                                 <label class="col-md-3 col-form-label"></label>
                                 <div class="col-md-8">
                                     <input type="submit" value="{{ __('Submit') }}" class="btn btn-outline btn-info btn-lg"/>
