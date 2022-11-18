@@ -13,6 +13,7 @@ use App\Models\InventoryConsume;
 use App\Models\Invoice;
 use App\Models\InvoiceItem;
 use App\Models\User;
+use App\Models\PatientAppointment;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -149,6 +150,21 @@ class InvoiceController extends Controller
         return view('invoices.index', compact('invoices', 'patients'));
     }
 
+
+    public function myindex(Request $request, $id)
+    {
+    //   dd($id);
+        if (auth()->user()->hasRole('Patient'))
+            $patients = User::role('Patient')->where('id', auth()->id())->where('status', '1')->get(['id', 'name']);
+        else
+            $patients = User::role('Patient')->where('status', '1')->get(['id', 'name']);
+            $invoices = Invoice::where('appointment_id', $id)->get();
+            $appointment = PatientAppointment::all();
+            // dd($invoices);
+        // $invoices = $this->filter($request)->paginate(10);
+        return view('invoices.index', compact('invoices', 'patients','appointment'));
+    }
+
     /**
      * Filter function
      *
@@ -180,10 +196,22 @@ class InvoiceController extends Controller
         $accountHeaders = AccountHeader::where('type', 'Debit')->where('status', '1')->get();
         $insurances = Insurance::where('status', '1')->get();
         $doctors = User::role('Doctor')->where('status', '1')->orderBy('name')->get(['id', 'name']);
-        // dd( $doctors);
-        // exit;
+        $id = null;
+        $appointment = PatientAppointment::all();
         $patients = User::role('Patient')->where('company_id', session('company_id'))->orderBy('name')->get(['id', 'name']);
-        return view('invoices.create', compact('accountHeaders', 'insurances', 'patients','doctors'));
+        return view('invoices.create', compact('accountHeaders', 'insurances', 'patients','doctors','appointment','id'));
+    }
+
+    public function mycreate(Request $request , $id)
+    {
+        // dd($id);
+        $accountHeaders = AccountHeader::where('type', 'Debit')->where('status', '1')->get();
+        $insurances = Insurance::where('status', '1')->get();
+        $doctors = User::role('Doctor')->where('status', '1')->orderBy('name')->get(['id', 'name']);
+        
+        $appointment = PatientAppointment::all();
+        $patients = User::role('Patient')->where('company_id', session('company_id'))->orderBy('name')->get(['id', 'name']);
+        return view('invoices.create', compact('accountHeaders', 'insurances', 'patients','doctors','appointment','id'));
     }
 
     /**
@@ -381,6 +409,7 @@ class InvoiceController extends Controller
 
             $invoice->update([
                 'doctor_id' => $request->doctor_id,
+                'appointment_id' => $request->appointment_id,
                 'total' => round($total, 2),
                 'discount_percentage' => round($request->discount_percentage, 2),
                 'total_discount' => round($totalDiscount, 2),
@@ -492,6 +521,7 @@ class InvoiceController extends Controller
         $invoice->update([
             'doctor_id' => $request->doctor_id,
             'total' => round($total, 2),
+            'appointment_id' => $request->appointment_id,
             'discount_percentage' => round($request->discount_percentage, 2),
             'total_discount' => round($totalDiscount, 2),
             // 'vat_percentage' => round($request->vat_percentage, 2),
@@ -602,6 +632,7 @@ class InvoiceController extends Controller
         $invoice->update([
             'doctor_id' => $request->doctor_id,
             'total' => round($total, 2),
+            'appointment_id' => $request->appointment_id,
             'discount_percentage' => round($request->discount_percentage, 2),
             'total_discount' => round($totalDiscount, 2),
             // 'vat_percentage' => round($request->vat_percentage, 2),

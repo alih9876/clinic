@@ -131,6 +131,7 @@ class PatientDetailController extends Controller
 
             $patient_id = $patientDetail->id;
             $patientappointments = PatientAppointment::where('user_id',$patient_id)->get();
+            // $followup = PatientAppointment::where('user_id',$patient_id)->where('folloup_date')->get();
             
             $patientinvoices = Invoice::where('user_id',$patient_id)->get();
             // dd(  $patientappointments);

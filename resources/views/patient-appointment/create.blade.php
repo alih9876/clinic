@@ -47,7 +47,7 @@
                             </div>
                         </div>
                     </div>
-
+                    <input type="hidden" id="followup_id" name="followup_id" value="{{$id}}" class="form-control"  >
                     <div class="row mr_no" >
                         <div class="col-md-12">
                             <div class="form-group">

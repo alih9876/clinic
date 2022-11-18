@@ -20,7 +20,8 @@ class Invoice extends Model
         'grand_total',
         'paid',
         'due',
-        'doctor_details'
+        'doctor_details',
+        'appointment_id'
     ];
 
     public function inventoryconsumes()

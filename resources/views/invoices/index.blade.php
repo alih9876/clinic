@@ -97,7 +97,8 @@
                             @endforeach
                         </tbody>
                     </table>
-                    {{ $invoices->withQueryString()->links() }}
+                   
+                    {{-- {{ $invoices->withQueryString()->links() }} --}}
                 </div>
             </div>
         </div>

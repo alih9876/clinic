@@ -32,8 +32,9 @@
             <div class="card-body">
                 <form class="form-material form-horizontal" action="{{ route('invoices.store') }}" method="POST">
                     @csrf
+                    {{-- @if($hospitalInventory->type=="Fixed") selected @endif --}}
                     <div class="row">
-                        <div class="col-md-4">
+                        <div class="col-md-3">
                             <div class="form-group">
                                 <label for="user_id">@lang('Select Patient') <b class="ambitious-crimson">*</b></label>
                                 <select name="user_id" id="user_id" class="form-control custom-width-100 select2 @error('user_id') is-invalid @enderror" required>
@@ -49,7 +50,7 @@
                                 @enderror
                             </div>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-md-3">
                             <div class="form-group">
                                 <label for="doctor_id">@lang('Select Doctor')<b class="ambitious-crimson">*</b></label>
                                 <select name="doctor_id" id="doctor_id" class="form-control custom-width-100 select2 @error('doctor_id') is-invalid @enderror" required>
@@ -65,7 +66,23 @@
                                 @enderror
                             </div>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="doctor_id">@lang('Select Appointment')<b class="ambitious-crimson"></b></label>
+                                <select name="appointment_id" id="appointment_id" class="form-control custom-width-100 select2 @error('appointment_id') is-invalid @enderror" >
+                                    <option value="">--@lang('Select')--</option>
+                                    @foreach($appointment as $appointments)
+                                        <option value="{{ $appointments->id }}" @if($id==$appointments->id) selected @endif>{{ $appointments->id}}</option>
+                                    @endforeach
+                                </select>
+                                @error('doctor_id')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+                        </div>
+                        <div class="col-md-3">
                             <div class="form-group">
                                 <label>@lang('Invoice Date') <b class="ambitious-crimson">*</b></label>
                                 <input type="text" name="invoice_date" id="invoice_date" class="form-control flatpickr @error('invoice_date') is-invalid @enderror" placeholder="@lang('Invoice Date')" value="{{ old('invoice_date', date('Y-m-d')) }}" required>

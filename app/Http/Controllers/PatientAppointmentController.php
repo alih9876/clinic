@@ -11,6 +11,7 @@ use App\Models\PatientAppointment;
 use App\Models\paid_payment;
 use App\Models\Prescription;
 use App\Models\User;
+use App\Models\Invoice;
 use Carbon\Carbon;
 use App\Models\Company;
 use App\Models\Currency;
@@ -233,9 +234,19 @@ class PatientAppointmentController extends Controller
     {
         $item=  DoctorDetail::all();
         $doctors = User::role('Doctor')->where('status', '1')->get(['id', 'name']);
+    $id = null;
+        $patients = User::role('Patient')->where('status', '1')->get(['id', 'name']);
+        return view('patient-appointment.create', compact('doctors', 'patients','item','id'));
+    }
+
+    public function followupCreate($id)
+    {
+        // dd($id);
+        $item=  DoctorDetail::all();
+        $doctors = User::role('Doctor')->where('status', '1')->get(['id', 'name']);
     
         $patients = User::role('Patient')->where('status', '1')->get(['id', 'name']);
-        return view('patient-appointment.create', compact('doctors', 'patients','item'));
+        return view('patient-appointment.create', compact('doctors', 'patients','item','id'));
     }
 
     /**
@@ -260,13 +271,13 @@ class PatientAppointmentController extends Controller
 
        if($item->mr_no != null)
        {
-        $data = $request->only(['user_id', 'name', 'doctor_id', 'appointment_date', 'problem' ,'appointment_slot' ,'sequence','start_time','end_time','payment','status']);
+        $data = $request->only(['user_id', 'name', 'doctor_id', 'appointment_date', 'problem' ,'appointment_slot' ,'sequence','start_time','end_time','payment','status','followup_id']);
         $data['user_id'] = $item->id;
         $slots = explode('-', $request->appointment_slot);
         $data['start_time'] = $slots[1];
         $data['end_time'] = $slots[2];
         $data['sequence'] = $slots[0];
-        // dd( $request->appointment_slot);
+        // dd( $data);
         $appointment = PatientAppointment::create($data);
         $item = PatientAppointment::all()->last();
         if($item->status==1){
@@ -299,7 +310,7 @@ class PatientAppointmentController extends Controller
         $userData['cnic'] = $request->cnic;
     //    $check = $userData['mr_no'];
     //    $item = User::where('mr_no', $check)->first();
-       $data = $request->only(['user_id', 'name', 'doctor_id', 'appointment_date', 'problem' ,'appointment_slot' ,'sequence','start_time','end_time','payment','status']);
+       $data = $request->only(['user_id', 'name', 'doctor_id', 'appointment_date', 'problem' ,'appointment_slot' ,'sequence','start_time','end_time','payment','status','followup_id']);
            
         $slots = explode('-', $request->appointment_slot);
         $data['start_time'] = $slots[1];
@@ -453,6 +464,28 @@ public function calendar(){
         //  dd($data);
          $data->save();
         return redirect()->route('patient-appointments.index')->with('success', trans('Paid payment Created Successfully'));
+        
+    }
+
+    public function check_invoice($id)
+    {
+
+
+        $invoice = Invoice::where('appointment_id', $id)->get();
+        // dd($invoice);
+        if(!$invoice->isEmpty()){
+            // dd(1);
+        return redirect()->route('invoice2.index', [$id]);
+        }
+         else{
+            // print('null');
+        return redirect()->route('invoice2.create',$id);
+             
+         }
+// dd($blog);
+     
+         
+        // return redirect()->route('patient-appointments.index')->with('success', trans('Paid payment Created Successfully'));
         
     }
 

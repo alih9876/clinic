@@ -199,6 +199,58 @@
             </div>
         </div>
 
+
+
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">@lang('FollowUp Date')</h3>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped" id="laravel_datatable_followup">
+                    <thead>
+                        <tr>
+                            <th>@lang('ID')</th>
+                            <th>@lang('Doctor')</th>
+                      
+                            <th>@lang('Followup Date')</th> 
+                            {{-- <th>@lang('Appointment Time')</th> --}}
+                            <th data-orderable="false">@lang('Actions')</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        @foreach ($patientappointments as $patientAppointment)
+                        @if(isset($patientAppointment->patient))
+                        @if(isset($patientAppointment->followup_date))
+                            <tr>
+                                <td>{{ $patientAppointment->id }}</td>
+                                <td>{{ isset($patientAppointment->doctor) ? $patientAppointment->doctor->name : '' }}</td>
+                                
+                                {{-- <td>{{ isset($patientAppointment->patient) ? $patientAppointment->patient->name : ''}}</td> --}}
+                                
+                                <td>{{ $patientAppointment->followup_date }}</td>
+                                {{-- <td>{{ $patientAppointment->start_time . ' - ' . $patientAppointment->end_time }}</td> --}}
+                                <td>
+
+                                    @can('patient-appointment-read')
+                                    <a href="{{ route('followup-appointments.create', $patientAppointment->id) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('Create Appointment')"><i class="fa fa-plus-circle ambitious-padding-btn"></i></a>&nbsp;&nbsp;
+                                    @endcan
+                                    {{-- <a href="{{ route('print', [ $patientAppointment->id]) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('print')"><i class="fa fa-print ambitious-padding-btn"></i></a>&nbsp;&nbsp; --}}
+
+                                 
+                                                                 {{-- @endif --}}
+                                </td>
+                            </tr>
+                            @endif
+                            @endif
+                        @endforeach
+                        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
     </div>
 </div>
 @endsection

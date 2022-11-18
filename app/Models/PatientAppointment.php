@@ -16,7 +16,8 @@ class PatientAppointment extends Model
         'appointment_date',
         'problem',
         'status',
-        'payment'
+        'payment',
+        'followup_id'
     ];
 
     // user = patient

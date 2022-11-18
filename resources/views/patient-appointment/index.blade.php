@@ -122,9 +122,10 @@
 
                                         {{-- @if ($patientAppointment->relation) --}}
                                         @can('prescription-create')
+                                        <a href="{{route('checkinvoice', [ $patientAppointment->id])}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('Invoice')"><i class="fa fas fa-file-invoice-dollar ambitious-padding-btn"></i></a>&nbsp;&nbsp;
+                                       
                                         <a href="{{route('check', [ $patientAppointment->id])}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('prescription')"><i class="fa fas fa-pills ambitious-padding-btn"></i></a>&nbsp;&nbsp;
-                                        {{-- <a href="{{route('checkinvoice', [ $patientAppointment->id])}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('Invoice')"><i class="fa fas fa-file-invoice-dollar ambitious-padding-btn"></i></a>&nbsp;&nbsp; --}}
-
+                                        @endcan
                                                                      {{-- @endif --}}
 
                                     </td>

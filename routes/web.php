@@ -47,6 +47,10 @@ Route::get('/', function () {
     return view('frontend.index', ['contents' => json_decode(FrontEnd::find(1)->content)]);
 });
 
+Route::get('followupappointment-create/{id}', [App\Http\Controllers\PatientAppointmentController::class, 'followupCreate'])->name('followup-appointments.create');
+
+Route::get('invoice-create/{id}', [App\Http\Controllers\InvoiceController::class, 'mycreate'])->name('invoice2.create');
+Route::get('invoice-index/{id}', [App\Http\Controllers\InvoiceController::class, 'myindex'])->name('invoice2.index');
 Route::get('uom-index', [App\Http\Controllers\UomController::class, 'index'])->name('uom-index');
 Route::get('uom-create', [App\Http\Controllers\UomController::class, 'create'])->name('uom-create');
 Route::post('uom-store', [App\Http\Controllers\UomController::class, 'store'])->name('uom-store');
@@ -132,7 +136,7 @@ Route::get('/appointment-list', [App\Http\Controllers\PatientAppointmentControll
     Route::get('/paidpayments/{id}',[App\Http\Controllers\PatientAppointmentController::class, 'paidpayment'])->name('paidpayments');
     Route::get('/my-calendar',[App\Http\Controllers\PatientAppointmentController::class, 'calendar'])->name('my-calendar');
     Route::get('/check/{id}',[App\Http\Controllers\PatientAppointmentController::class, 'check_perscription'])->name('check');
-    // Route::get('/checkinvoice/{id}',[App\Http\Controllers\PatientAppointmentController::class, 'check_invoice'])->name('checkinvoice');
+    Route::get('/checkinvoice/{id}',[App\Http\Controllers\PatientAppointmentController::class, 'check_invoice'])->name('checkinvoice');
     
     Route::get('/showevent/{id}',[App\Http\Controllers\PatientAppointmentController::class, 'showevent'])->name('showevent');
     
