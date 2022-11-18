@@ -51,12 +51,12 @@
                     <div class="row mr_no" >
                         <div class="col-md-12">
                             <div class="form-group">
-                                <label for="name">@lang('MR_No') <b class="ambitious-crimson">*</b></label>
+                                <label for="name">@lang('MR_No/CNIC') <b class="ambitious-crimson">*</b></label>
                                 <div class="form-group input-group mb-3">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fas fa-signature"></i></span>
                                     </div>
-                                    <input type="text" id="mr_no" name="mr_no" style=" text-transform: uppercase;" value="{{ old('mr_no') }}" class="form-control @error('mr_no') is-invalid @enderror" placeholder="@lang('mr_no')" >
+                                    <input type="text" id="mr_no" name="mr_no" style=" text-transform: uppercase;" value="{{ old('mr_no') }}" class="form-control @error('mr_no') is-invalid @enderror" placeholder="@lang('mr_no/CNIC')" >
                                     
                                     @error('mr_no')
                                         <div class="invalid-feedback">

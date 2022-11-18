@@ -475,7 +475,7 @@ public function calendar(){
     public function patientdata(Request $request)
     {
         $no = $request->mr_no;
-        $conversion = User::where('mr_no',$no)->first();
+        $conversion = User::where('mr_no',$no )->orwhere('cnic',$no)->first();
         $array=[
         'name' => $conversion->name,
         'age' => $conversion->age,
