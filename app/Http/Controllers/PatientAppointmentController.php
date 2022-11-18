@@ -286,6 +286,8 @@ class PatientAppointmentController extends Controller
         $userData = $request->only([ 'name', 'blood_group','phone','gender','address','age','mr_no']);
         $userData['company_id'] = session('company_id');
         $userData['password'] = bcrypt($request->password);
+        if ($request->cnic)
+        $userData['cnic'] = $request->cnic;
        $check = $userData['mr_no'];
        $item = User::where('mr_no', $check)->first();
        $data = $request->only(['user_id', 'name', 'doctor_id', 'appointment_date', 'problem' ,'appointment_slot' ,'sequence','end_time','end_time','payment','status']);
@@ -475,9 +477,11 @@ public function calendar(){
     public function patientdata(Request $request)
     {
         $no = $request->mr_no;
+    //   dd( $no);
         $conversion = User::where('mr_no',$no )->orwhere('cnic',$no)->first();
         $array=[
         'name' => $conversion->name,
+        'cnic' => $conversion->cnic,
         'age' => $conversion->age,
         'blood_group' => $conversion->blood_group,
         'phone' => $conversion->phone,

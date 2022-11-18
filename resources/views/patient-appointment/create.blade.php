@@ -73,7 +73,7 @@
                     {{-- </div> --}}
 
                     <div class="row">
-                        <div class="col-md-12">
+                        <div class="col-md-6">
                             <div class="form-group">
                                 <label for="name">@lang('Name') <b class="ambitious-crimson">*</b></label>
                                 <div class="form-group input-group mb-3">
@@ -89,6 +89,22 @@
                                 </div>
                             </div>
                         </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="cnic">@lang('Cnic') <b class="ambitious-crimson"></b></label>
+                                <div class="input-group mb-3">
+                                  
+                                    <input type="text" id="cnic" name="cnic" value="{{ old('cnic') }}" class="form-control @error('cnic') is-invalid @enderror" placeholder="@lang('Cnic')">
+                                    @error('cnic')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                     <div class="row">
                         <div class="col-md-12">
