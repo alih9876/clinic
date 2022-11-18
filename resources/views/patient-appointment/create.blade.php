@@ -114,7 +114,7 @@
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fas fa-signature"></i></span>
                                     </div>
-                                    <input type="integer" id="name" name="age" value="{{ old('age') }}" class="form-control @error('age') is-invalid @enderror" placeholder="@lang('age')" required>
+                                    <input type="integer" id="name" name="age" value="{{ old('age') }}" class="form-control @error('age') is-invalid @enderror" placeholder="@lang('age')">
                                     @error('age')
                                         <div class="invalid-feedback">
                                             {{ $message }}

@@ -256,8 +256,9 @@ class PatientAppointmentController extends Controller
 
        if($item->mr_no != null)
        {
-        $data = $request->only(['user_id', 'name', 'doctor_id', 'appointment_date', 'problem' ,'appointment_slot' ,'sequence','end_time','end_time','payment','status']);
+        $data = $request->only(['user_id', 'name', 'doctor_id', 'appointment_date', 'problem' ,'appointment_slot' ,'sequence','start_time','end_time','payment','status']);
         $data['user_id'] = $item->id;
+        // dd( $request->appointment_slot);
         $appointment = PatientAppointment::create($data);
         $item = PatientAppointment::all()->last();
         if($item->status==1){
@@ -283,14 +284,14 @@ class PatientAppointmentController extends Controller
        }
        else{
 
-        $userData = $request->only([ 'name', 'blood_group','phone','gender','address','age','mr_no']);
+        $userData = $request->only([ 'name', 'blood_group','phone','gender','address','mr_no']);
         $userData['company_id'] = session('company_id');
         $userData['password'] = bcrypt($request->password);
         if ($request->cnic)
         $userData['cnic'] = $request->cnic;
-       $check = $userData['mr_no'];
-       $item = User::where('mr_no', $check)->first();
-       $data = $request->only(['user_id', 'name', 'doctor_id', 'appointment_date', 'problem' ,'appointment_slot' ,'sequence','end_time','end_time','payment','status']);
+    //    $check = $userData['mr_no'];
+    //    $item = User::where('mr_no', $check)->first();
+       $data = $request->only(['user_id', 'name', 'doctor_id', 'appointment_date', 'problem' ,'appointment_slot' ,'sequence','start_time','end_time','payment','status']);
            
        
         DB::transaction(function () use ($userData, $data) {
