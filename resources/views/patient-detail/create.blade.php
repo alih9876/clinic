@@ -75,6 +75,8 @@
                                 </div>
                             </div>
                         </div>
+
+                        
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label for="phone">@lang('Phone')</label>
@@ -196,6 +198,22 @@
                                         <option value="0" {{ old('status') === '0' ? 'selected' : '' }}>@lang('Inactive')</option>
                                     </select>
                                     @error('status')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="cnic">@lang('Cnic') <b class="ambitious-crimson">*</b></label>
+                                <div class="input-group mb-3">
+                                  
+                                    <input type="text" id="cnic" name="cnic" value="{{ old('cnic') }}" class="form-control @error('cnic') is-invalid @enderror" placeholder="@lang('Cnic')" required>
+                                    @error('cnic')
                                         <div class="invalid-feedback">
                                             {{ $message }}
                                         </div>

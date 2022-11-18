@@ -180,7 +180,7 @@
                                     </tbody>
                                     <tbody>
                                         <tr>
-                                            <td colspan="3"></td>
+                                            <td colspan="5"></td>
                                             <td class="ambitious-right">@lang('Total')</td>
                                             <td>
                                                 <input id="total" type="number" step=".01" name="total" class="form-control total" value="{{ old('total', '0.00') }}" placeholder="@lang('Total')" readonly>
@@ -188,7 +188,7 @@
                                             <td></td>
                                         </tr>
                                         <tr>
-                                            <td colspan="2"></td>
+                                            <td colspan="4"></td>
                                             <td class="text-right">@lang('Discount')</td>
                                             <td class="text-right">
                                                 <div class="input-group">
@@ -220,7 +220,7 @@
                                             <td></td>
                                         </tr>
                                         <tr>
-                                            <td colspan="3"></td>
+                                            <td colspan="5"></td>
                                             <td class="ambitious-right">@lang('Grand Total')</td>
                                             <td>
                                                 <input id="grand_total" type="number" step=".01" name="grand_total" class="form-control grand_total" value="{{ old('grand_total', '0.00') }}" placeholder="@lang('Grand Total')" readonly>
@@ -228,7 +228,7 @@
                                             <td></td>
                                         </tr>
                                         <tr>
-                                            <td colspan="3"></td>
+                                            <td colspan="5"></td>
                                             <td class="ambitious-right">@lang('Paid')<b class="ambitious-crimson">*</b></td>
                                             <td>
                                                 <input type="number" step=".01" name="paid" class="form-control paid" value="{{ old('paid') }}" placeholder="@lang('Paid')" required>
@@ -236,7 +236,7 @@
                                             <td></td>
                                         </tr>
                                         <tr>
-                                            <td colspan="3"></td>
+                                            <td colspan="5"></td>
                                             <td class="ambitious-right">@lang('Due')</td>
                                             <td>
                                                 <input id="due" type="number" step=".01" name="due" class="form-control due" value="{{ old('due') }}" placeholder="@lang('Due')" readonly>

@@ -97,7 +97,9 @@
                                     <td>{{ $prescription->appointment->id }}</td>
                                     <td>{{ date($companySettings->date_format ?? 'Y-m-d', strtotime($prescription->prescription_date)) }}</td>
                                     <td>
+                                        @can('prescription-read')
                                         <a href="{{ route('prescriptions.show', $prescription) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp;
+                                        @endcan
                                         @can('prescription-update')
                                             <a href="{{ route('prescriptions.edit', $prescription) }}?user_id={{ $prescription->user_id }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('Edit')"><i class="fa fa-edit ambitious-padding-btn"></i></a>&nbsp;&nbsp;
                                         @endcan

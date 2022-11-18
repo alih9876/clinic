@@ -5,6 +5,17 @@ $('#record_check').hide();
 $("input[type=radio]").on("change", function() {
     //check if radio is checked and value of checked one is `others`
     ($(this).val() == "0") ? $(".mr_no").show(): $(".mr_no").hide()
+
+    if($(this).val() == "1"){
+        $('#name').val('');
+        $('#cnic').val('');
+        $('#age').val('');
+        $('#blood_group').val('');
+        $('#phone').val('');
+        $('#gender').val('');
+        $('#address').val('');
+        $('#record_check').hide();
+    }
   })
 
 
@@ -28,6 +39,7 @@ $("input[type=radio]").on("change", function() {
               success: function (data) {
                 
                   $('#name').val(data.name);
+                  $('#cnic').val(data.cnic);
                   $('#age').val(data.age);
                   $('#blood_group').val(data.blood_group);
                   $('#phone').val(data.phone);
@@ -36,6 +48,13 @@ $("input[type=radio]").on("change", function() {
                   $('#record_check').hide();
               },
               error: function(data) {
+                $('#name').val('');
+                $('#cnic').val('');
+                $('#age').val('');
+                $('#blood_group').val('');
+                $('#phone').val('');
+                $('#gender').val('');
+                $('#address').val('');
                 $('#record_check').html("No Record Found!!!");
                 $('#record_check').show();
                 // console.log('An error occurred.');

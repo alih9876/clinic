@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Models\ApplicationSetting;
 use Illuminate\Http\Request;
 use App\Models\DoctorDetail;
 use App\Models\PatientAppointment;
@@ -10,6 +10,7 @@ use App\Models\Invoice;
 use App\Exports\ReportExport;
 use App\Models\InvoiceItem;
 use App\Models\Payment;
+use App\Models\Company;
 use App\Models\User;
 
 use Carbon\Carbon;
@@ -24,18 +25,46 @@ class DoctorReportController extends Controller
     public function index(Request $request)
     {
         $doctors = User::role('Doctor')->where('status', '1')->get(['id', 'name']);
+        $doctor_name = null;
+        $new_date_to_filter = null;
+        $new_date_from_filter = null;
         $currency = Currency::where('enabled',1)->first();
         $date_from = Carbon::parse($request->date_from)
         ->toDateTimeString();
         $date_to = Carbon::parse($request->date_to)
         ->toDateTimeString();
+        if($request->date_from != null)
+        $new_date_from =  date('Y-m-d', strtotime($request->date_from));
+        else{
+        $new_date_from = date('Y-m-1');
+        $new_date_from_filter = Carbon::parse($new_date_from)
+        ->toDateTimeString();
+        }
 
-        $doctor = $request->doctor_id;
+        if($request->date_to != null)
+        $new_date_to =  date('Y-m-d', strtotime($request->date_to));
+        else{
+        $new_date_to = date('Y-m-d');
+        $new_date_to_filter = Carbon::parse($new_date_to)
+        ->toDateTimeString();
+        }
+
+        // dd(  $new_date_to);
+        // exit;
+        $company = Company::find(1);
+        if($company != null)
+        $company->setSettings();
+
+        $data = ApplicationSetting::where('id',1)->first();
+        $doctor_id = $request->doctor_id;
       
-        if(isset($doctor)) {
+        if(isset($doctor_id)) {
+            $user = User::where('id',$doctor_id)->first();
+            $doctor_name = $user->name;
+
         $docs =  paid_payment::groupBy('doctor_id')
-        ->whereBetween('date', [$date_from, $date_to])
-        ->where('doctor_id', $doctor)
+        ->whereBetween('date', [$new_date_from, $new_date_to])
+        ->where('doctor_id', $doctor_id)
         ->where('invoice_id', null)
         ->selectRaw('sum(payment) as sum, doctor_id')
         ->selectRaw('sum(paid) as paid, doctor_id')
@@ -46,9 +75,9 @@ class DoctorReportController extends Controller
 
 
         $invoices =  paid_payment::groupBy('doctor_id')
-        ->whereBetween('date', [$date_from, $date_to])
+        ->whereBetween('date', [$new_date_from, $new_date_to])
         ->where('appointment_id', 0)
-        ->where('doctor_id', $doctor)
+        ->where('doctor_id', $doctor_id)
         ->select('invoice_id')
         ->selectRaw('sum(payment) as sum, doctor_id')
         ->selectRaw('sum(paid) as paid, doctor_id')
@@ -57,9 +86,10 @@ class DoctorReportController extends Controller
         
         ->get();
         }
-     else{
+    else{
+        $doctor_name = null;
         $docs =  paid_payment::groupBy('doctor_id')
-        ->whereBetween('date', [$date_from, $date_to])
+        ->whereBetween('date',[$new_date_from, $new_date_to])
         ->where('invoice_id', null)
        
         ->selectRaw('sum(payment) as sum, doctor_id')
@@ -69,14 +99,14 @@ class DoctorReportController extends Controller
         ->get(); 
 
         $invoices =  paid_payment::groupBy('doctor_id')
-        ->whereBetween('date', [$date_from, $date_to])
+        ->whereBetween('date', [$new_date_from, $new_date_to])
         ->where('appointment_id', 0)
         ->select('invoice_id')
         ->selectRaw('sum(payment) as sum, doctor_id')
         ->selectRaw('sum(paid) as paid, doctor_id')
         ->selectRaw('sum(unpaid) as unpaid, doctor_id')
         ->selectRaw('COUNT(doctor_id) as total')
-        
+        ->with('invoice')
         ->get();
          
 
@@ -87,7 +117,7 @@ class DoctorReportController extends Controller
      }
    
     
-        return view('doctor-reports.index', compact('docs','currency','doctors','invoices') );
+        return view('doctor-reports.index', compact('doctor_id','doctor_name','new_date_from','new_date_to','new_date_from_filter','new_date_to_filter','company','data','docs','currency','doctors','invoices') );
    }
 
 
@@ -95,26 +125,82 @@ class DoctorReportController extends Controller
 
    public function DailyReport(Request $request)
     {
-        $currency = Currency::where('enabled',1)->first();
-        $date = $request->date;
+
        
-        $docs =  Invoice::where('invoice_date', $date)->get();
-        // dd($docs);
-        $first_id =  Invoice::where('invoice_date', $date)->first();
-        if($first_id == !null){
-        $invoice_id = $first_id->id;
+        $currency = Currency::where('enabled',1)->first();
+        $new_date_to_filter = null;
+        $new_date_from_filter = null;
+        $date = $request->date;
+        $date_from = Carbon::parse($request->date_from)
+        ->toDateTimeString();
+        $date_to = Carbon::parse($request->date_to)
+        ->toDateTimeString();
+        if($request->date_from != null)
+        $new_date_from =  date('Y-m-d', strtotime($request->date_from));
+        
+        else{
+        $new_date_from = date('Y-m-1');
+        $new_date_from_filter = Carbon::parse($new_date_from)
+        ->toDateTimeString();
         }
+      
+        // $docs =  Invoice::where('invoice_date', $date)->get();
+        // // dd($docs);
+        // $first_id =  Invoice::where('invoice_date', $date)->first();
+        // if($first_id == !null){
+        // $invoice_id = $first_id->id;
+        // }
+
+        if($request->date_to != null)
+        $new_date_to =  date('Y-m-d', strtotime($request->date_to));
+        else{
+        $new_date_to = date('Y-m-d');
+        $new_date_to_filter = Carbon::parse($new_date_to)
+        ->toDateTimeString();
+        }
+    
+  
+        $company_id=0;
+       
+      
+        // if($date == null)
+        //     $date = date('d-m-Y');
+        // else
+        //      $date =  date('d-m-Y', strtotime($date));
+             
+
+        $docs =  Invoice::whereBetween('invoice_date',[$new_date_from, $new_date_to])->get();
+     
+        //   dd( $docs);
+        // exit;
+        $first_id =  Invoice::whereBetween('invoice_date',[$new_date_from, $new_date_to])->first();
+        if($first_id == !null){
+        // $invoice_id = $first_id->id;
+        $company_id = $first_id->company_id;
+        }
+        $company = Company::find($company_id);
+        
+        if($company != null){
+        $company->setSettings();
+        }
+        else{
+        $company = Company::find(1);
+        $company->setSettings();
+        }
+
         if($first_id == !null){
         $summary =  paid_payment::groupBy('date')
-        ->where('date', $date)
-        ->selectRaw('sum(paid) as sum, date')
+        ->whereBetween('date',[$new_date_from, $new_date_to])
+        ->selectRaw('sum(payment) as sum, date')
+        // ->where('date', $date)
+        // ->selectRaw('sum(paid) as sum, date')
         ->first();
         }
         else{
             $summary =  null; 
         }
-if($date != null){
-        $appointment =  paid_payment::where('date', $date)->where('invoice_id', null)->get();
+if($new_date_from != null && $new_date_to != null){
+        $appointment =  paid_payment::whereBetween('date', [$new_date_from, $new_date_to])->where('invoice_id', null)->get();
         // $first_id =  paid_payment::where('date', $date)->first();
         // dd( $appointment);
     }
@@ -123,11 +209,13 @@ if($date != null){
     }
 
         $debit =  Payment::groupBy('payment_date')
-        ->where('payment_date', $date)
+        ->whereBetween('payment_date',[$new_date_from, $new_date_to])
         ->selectRaw('sum(amount) as debit, payment_date')
         ->first();
-        return view('daily-report.index' ,compact('docs','currency', 'summary','debit','appointment') );
-   }
-   
-  
+
+      
+        $data = ApplicationSetting::where('id',1)->first();
+        return view('daily-report.index' ,compact('appointment','new_date_from_filter','new_date_to_filter','new_date_from','new_date_to','date','company','data','docs','currency', 'summary','debit') );
+    }
 }
+

@@ -91,7 +91,9 @@
                                         @endif
                                     </td>
                                     <td>
+                                        @can('patient-detail-read')
                                         <a href="{{ route('patient-details.show', $patientDetail) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp;
+                                        @endcan
                                         @can('patient-detail-update')
                                             <a href="{{ route('patient-details.edit', $patientDetail) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('Edit')"><i class="fa fa-edit ambitious-padding-btn"></i></a>&nbsp;&nbsp;
                                         @endcan

@@ -80,13 +80,21 @@
                             <div class="col-sm-4">
                                 <div class="form-group">
                                     <label>@lang('Date From')</label>
+                                    @if (isset($new_date_from_filter))
+                                    <input type="text" name="date_from" id="date_from" class="form-control flatpickr" placeholder="@lang('Date From')" value="{{ old('date_from', $new_date_from_filter) }}">
+                                    @else
                                     <input type="text" name="date_from" id="date_from" class="form-control flatpickr" placeholder="@lang('Date From')" value="{{ old('date_from', request()->date_from) }}">
+                                    @endif
                                 </div>
                             </div>
                             <div class="col-sm-4">
                                 <div class="form-group">
                                     <label>@lang('Date To')</label>
+                                    @if (isset($new_date_to_filter))
+                                    <input type="text" name="date_to" id="date_to" class="form-control flatpickr" placeholder="@lang('Date To')" value="{{ old('date_to', $new_date_to_filter) }}">
+                                    @else
                                     <input type="text" name="date_to" id="date_to" class="form-control flatpickr" placeholder="@lang('Date To')" value="{{ old('date_to', request()->date_to) }}">
+                                    @endif
                                 </div>
                             </div>
                             <div class="col-sm-2">
@@ -94,7 +102,11 @@
                                 <select name="doctor_id" class="form-control select2" id="doctor_id" >
                                     <option value="">--@lang('Select')--</option>
                                     @foreach ($doctors as $doctor)
-                                        <option value="{{ $doctor->id }}" >{{ $doctor->name }}</option>
+                                        <option value="{{ $doctor->id }}"<?php
+                                            if ($doctor->id == $doctor_id) {
+                                                echo "selected";
+                                            }
+                                            ?> >{{ $doctor->name }}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -109,7 +121,41 @@
                     <br>
                     <div id="print-area">
                     <div class="card-header ">
+                        <div class="text-center" style="text-align:center;">
+                            <h4>
+                                <img src="{{ asset('assets/images/'.$data->logo) }}" width="100px">
+                            </h4>
 
+                            <div class="row invoice-info text-center" style="width: 100%;text-align:center;">
+                                <div class="col-md-12 invoice-col text-center"  style="width: 100%;text-align:center;">
+                                    <address style="text-align: center;">
+                                        {!! str_replace(["script"], ["noscript"], $company->company_address) !!}
+                                        @lang('Email'): {{ $company->company_email }}<br>
+                                        @if ($company->company_phone)
+                                        @lang('Phone'): {{ $company->company_phone }}
+                                        @endif
+                                    </address>
+                                    @if (isset($doctor_name))
+                                    <h5 style="text-align: center">Doctor: {{ $doctor_name}}</h5>
+                                @endif
+                                @php
+                                $converted_from =  date('d-m-Y', strtotime($new_date_from));
+                                $converted_to =  date('d-m-Y', strtotime($new_date_to));
+                            @endphp
+                                    @if (isset($new_date_from) || isset($new_date_to))
+                                        <h5 style="text-align: center">From: {{ $converted_from}}  To: {{ $converted_to}}</h5>
+                                        {{-- <h5 style="text-align: center">To: {{ $converted_to}}</h5> --}}
+                                    @endif
+                                  
+                                   
+                  
+                                    {{-- @if(!empty($patientAppointment->followup_date))
+                                    @lang('Followup Date'): {{ !empty($patientAppointment->followup_date) ?  date("d-m-Y", strtotime($patientAppointment->followup_date)) : '' }}
+                                    @endif --}}
+                                </div>
+                            </div>
+
+                        </div>
                         <h3 class="card-title text-center" >@lang('Doctors Report')</h3>
                         {{-- <div class="card-tools">
               
@@ -172,13 +218,17 @@
                                        <tr>
                                         @php
                                         $summm=0;
+                            
+                                     
+                                        if($item->invoice != null){
                                          $a=$item->invoice->invoiceItems;
                                         foreach ($a as $key => $value) {
                                             if($value->procedure_id != null){
                                                 $summm += $value->total;
                                             }
                                         }
-                                        // echo $summm;
+                                    }
+                                     
                                         @endphp
                                         {{-- <td>{{ $item->invoice->invoiceItems}}</td> --}}
                                         {{-- <td>{{ $a}}</td> --}}

@@ -14,6 +14,9 @@ class DoctorDetail extends Model
         'biography',
         'doctor_share',
         'doctor_fees',
+        'cnic',
+        'license_no',
+
     ];
 
     public function hospitalDepartment()

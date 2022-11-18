@@ -95,10 +95,110 @@
                                 @endif
                             </p>
                         </div>
+                       
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="cnic">@lang('Cnic')</label>
+                            <p>{{ $patientDetail->cnic }}</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
+
+
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">@lang('Appointments')</h3>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped" id="laravel_datatable_appointments">
+                    <thead>
+                        <tr>
+                            <th>@lang('ID')</th>
+                            <th>@lang('Doctor')</th>
+                      
+                            <th>@lang('Appointment Date')</th> 
+                            <th>@lang('Appointment Time')</th>
+                            <th data-orderable="false">@lang('Actions')</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        @foreach ($patientappointments as $patientAppointment)
+                        @if(isset($patientAppointment->patient))
+                        
+                            <tr>
+                                <td>{{ $patientAppointment->id }}</td>
+                                <td>{{ isset($patientAppointment->doctor) ? $patientAppointment->doctor->name : '' }}</td>
+                                
+                                {{-- <td>{{ isset($patientAppointment->patient) ? $patientAppointment->patient->name : ''}}</td> --}}
+                                
+                                <td>{{ date($companySettings->date_format, strtotime($patientAppointment->appointment_date)) }}</td>
+                                <td>{{ $patientAppointment->start_time . ' - ' . $patientAppointment->end_time }}</td>
+                                <td>
+
+                                    @can('patient-appointment-read')
+                                    <a href="{{ route('patient-appointments.show', $patientAppointment) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp;
+                                    @endcan
+                                    {{-- <a href="{{ route('print', [ $patientAppointment->id]) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('print')"><i class="fa fa-print ambitious-padding-btn"></i></a>&nbsp;&nbsp; --}}
+
+                                 
+                                                                 {{-- @endif --}}
+                                </td>
+                            </tr>
+                            @endif
+                        @endforeach
+                        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">@lang('Invoices')</h3>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped" id="laravel_datatable">
+                    <thead>
+                        <tr>
+                            <th>@lang('ID')</th>
+                         
+                            <th>@lang('Date')</th>
+                            <th>@lang('Grand Total')</th>
+                            <th>@lang('Actions')</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($patientinvoices as $invoice)
+                            <tr>
+                                <td>{{ $invoice->id }}</td>
+                                {{-- <td>{{ $invoice->paidpayments }}</td> --}}
+                              
+                                <td> {{ date($companySettings->date_format ?? 'Y-m-d', strtotime($invoice->invoice_date)) }}</td>
+                                <td>{{ $invoice->grand_total }}</td>
+                                <td>
+                                    @can('invoice-read')
+                                    <a href="{{ route('invoices.show', $invoice) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp;
+                                    @endcan
+                                    @can('invoice-update')
+                                        <a href="{{ route('invoices.edit', $invoice) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('Edit')"><i class="fa fa-edit ambitious-padding-btn"></i></a>&nbsp;&nbsp;
+                                    @endcan
+                                    @can('invoice-delete')
+                                        <a href="#" data-href="{{ route('invoices.destroy', $invoice) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="modal" data-target="#myModal" title="@lang('Delete')"><i class="fa fa-trash ambitious-padding-btn"></i></a>
+                                    @endcan
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+                </table>
+            </div>
+        </div>
+
     </div>
 </div>
 @endsection

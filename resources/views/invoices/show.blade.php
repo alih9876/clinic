@@ -31,10 +31,13 @@
                         <div class="invoice p-3 mb-3">
                             <div class="row">
                                 <div class="col-12">
+
+                                    <div class="text-center" style="text-align:center;">
                                     <h4 >
                                         <img  src="{{ asset('assets/images/'.$data->logo) }}" width="100px">
                                         {{-- <img src="{{ $company->company_logo }}" class="custom-wi-he" alt=""> {{ $company->company_name }} --}}
                                     </h4>
+                                    </div>
                                 </div>
                             </div>
                             <div class="row invoice-info">
@@ -70,16 +73,10 @@
                                     <p class="">@lang('MR#') {{isset($invoice->user) ? $invoice->user->mr_no : ''}}<br></p>
                                     @endif
                                     Invoice Date: {{ date($companySettings->date_format ?? 'Y-m-d', strtotime($invoice->invoice_date)) }}<br>
-                                    @if ($invoice->doctor_details->user != null)
-                                    <div style="font-weight: bold; float:left; padding-right:3px">Doctor:</div>   <div>{{ $invoice->doctor_details->user->name}}</div><br>
-                                    @else
-                                    <div style="font-weight: bold; float:left; padding-right:3px">Doctor:</div> {{""}}<br>
-                                    @endif
                                     @if ($invoice->doctor_details != null)
-                                    <div style="font-weight: bold; float:left; padding-right:3px">Doctor Share:</div>   <div>{{ $invoice->doctor_details->doctor_share}}</div><br>
-                                    @else
-                                    <div style="font-weight: bold; float:left; padding-right:3px">Doctor Share:</div> {{""}}<br>
+                                    <div style="font-weight: bold; float:left; padding-right:3px">Doctor:</div>   <div>{{ $invoice->doctor_details->user->name}}</div><br>
                                     @endif
+
                                   
                                 </div>
                                 

@@ -66,7 +66,9 @@
                             <td>{{ $labReportTemplate->id }}</td>
                             <td>{{ $labReportTemplate->name }}</td>
                             <td>
+                                @can('lab-report-template-read')
                                 <a href="{{ route('lab-report-templates.show', $labReportTemplate) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp;
+                                @endcan
                                 @can('lab-report-template-update')
                                     <a href="{{ route('lab-report-templates.edit', $labReportTemplate) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('Edit')"><i class="fa fa-edit ambitious-padding-btn"></i></a>&nbsp;&nbsp;
                                 @endcan
