@@ -137,19 +137,20 @@
                         
                          <?php $i++ ?>
                                     <tr>
+                                        {{-- <td>{{ $item->Share->sum-$item->total_discount}}</td> --}}
                                         <td>{{ $i}}</td>
                                         <td>Invc# {{ $item->id}}</td>
                                     <td>{{ isset($item->user) ? $item->user->name : ""}}</td>
                 
                                     <td>{{isset($item->doctor_details) ? $item->doctor_details->user->name : ""}}</td>
-                                    <td>{{ isset($currency) ? $currency->symbol : ""}}{{$item->total}}</td>
+                                    <td>{{ isset($currency) ? $currency->symbol : ""}}{{$item->grand_total}}</td>
                                     @php
                                     if($item->Share &&  $item->doctor_details != null){
-                                    $summ += ($item->doctor_details->doctor_share /100 ) * $item->Share->sum;
+                                    $summ += ($item->doctor_details->doctor_share /100 ) * ($item->Share->sum-$item->total_discount);
                                     }
                                     @endphp
                                     @if($item->Share && $item->doctor_details != null)
-                                    <td>{{ isset($currency) ? $currency->symbol : ""}}{{ (($item->doctor_details->doctor_share /100 ) * $item->Share->sum); }}</td>
+                                    <td>{{ isset($currency) ? $currency->symbol : ""}}{{ (($item->doctor_details->doctor_share /100 ) * ($item->Share->sum - $item->total_discount)); }}</td>
                                    @endif
                                                                                  {{-- <td>{{ $item->doctor_details->doctor_share }}%</td> --}}
                                    

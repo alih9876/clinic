@@ -336,7 +336,7 @@ $roleName = Auth::user()->getRoleNames();
                                     <i class="fas fa-folder-open"></i>
                                     <p>@lang('Financial Report')</p>
                                 </a>
-                            </li>
+                            </li> 
                         @endcanany
                         @canany(['doctor-report-read'])
                         <li class="nav-item">

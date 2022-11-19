@@ -59,6 +59,7 @@ class DoctorReportController extends Controller
         $doctor_id = $request->doctor_id;
       
         if(isset($doctor_id)) {
+            
             $user = User::where('id',$doctor_id)->first();
             $doctor_name = $user->name;
 
@@ -72,19 +73,21 @@ class DoctorReportController extends Controller
        
         ->selectRaw('COUNT(doctor_id) as total')
         ->get();
-
+// dd($docs);
 
         $invoices =  paid_payment::groupBy('doctor_id')
         ->whereBetween('date', [$new_date_from, $new_date_to])
         ->where('appointment_id', 0)
         ->where('doctor_id', $doctor_id)
-        ->select('invoice_id')
+        ->select('invoice_id','payment')
         ->selectRaw('sum(payment) as sum, doctor_id')
         ->selectRaw('sum(paid) as paid, doctor_id')
         ->selectRaw('sum(unpaid) as unpaid, doctor_id')
         ->selectRaw('COUNT(doctor_id) as total')
         
         ->get();
+        // dd($invoices);
+        // exit;
         }
     else{
         $doctor_name = null;
@@ -101,7 +104,7 @@ class DoctorReportController extends Controller
         $invoices =  paid_payment::groupBy('doctor_id')
         ->whereBetween('date', [$new_date_from, $new_date_to])
         ->where('appointment_id', 0)
-        ->select('invoice_id')
+        ->select('invoice_id', 'payment')
         ->selectRaw('sum(payment) as sum, doctor_id')
         ->selectRaw('sum(paid) as paid, doctor_id')
         ->selectRaw('sum(unpaid) as unpaid, doctor_id')
@@ -110,10 +113,9 @@ class DoctorReportController extends Controller
         ->get();
          
 
-        // dd($invoices);
-        // exit;
+      
 
-        // dd($invoices);
+        
      }
    
     

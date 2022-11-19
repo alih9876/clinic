@@ -668,6 +668,7 @@ class InvoiceController extends Controller
            'payment' => $grandTotal,
            'collected_by' => auth()->user()->id,
            'paid' =>$request->paid,
+        //    'paid' => 0,
            'unpaid' =>$grandTotal - $request->paid,
            'status' => $status,
            'date' => Carbon::parse($request->invoice_date),
