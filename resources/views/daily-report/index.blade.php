@@ -135,9 +135,30 @@
                     @if($docs)
                          @foreach ($docs as  $item)
                         
+                         <tr>
+
+                            @php
+                            $som=0;
+                
+                            if($item->invoiceItems != null){
+                             $a=$item->invoiceItems;
+                            //  dd($a);
+                            foreach ($a as $key => $value) {
+                                if($value->procedure_id != null){
+                                    // $doctor_share =  $value->procedure->doctor_share;
+                                    $som += ($value->doctor_share /100 ) * $value->total;
+                                }
+                            }
+                          
+                            
+                          
+                        }
+                         
+                            @endphp
+
                          <?php $i++ ?>
                                     <tr>
-                                        {{-- <td>{{ $item->Share->sum-$item->total_discount}}</td> --}}
+                                        {{-- <td>{{ $som}}</td> --}}
                                         <td>{{ $i}}</td>
                                         <td>Invc# {{ $item->id}}</td>
                                     <td>{{ isset($item->user) ? $item->user->name : ""}}</td>
@@ -146,11 +167,11 @@
                                     <td>{{ isset($currency) ? $currency->symbol : ""}}{{$item->grand_total}}</td>
                                     @php
                                     if($item->Share &&  $item->doctor_details != null){
-                                    $summ += ($item->doctor_details->doctor_share /100 ) * ($item->Share->sum-$item->total_discount);
+                                    $summ += $som - $item->total_discount;;
                                     }
                                     @endphp
                                     @if($item->Share && $item->doctor_details != null)
-                                    <td>{{ isset($currency) ? $currency->symbol : ""}}{{ (($item->doctor_details->doctor_share /100 ) * ($item->Share->sum - $item->total_discount)); }}</td>
+                                    <td>{{ isset($currency) ? $currency->symbol : ""}}{{ $som - $item->total_discount; }}</td>
                                    @endif
                                                                                  {{-- <td>{{ $item->doctor_details->doctor_share }}%</td> --}}
                                    
@@ -171,6 +192,8 @@
                             @foreach ($appointment as $paid )
                             <?php $i++ ?>
                             <tr>
+                               
+                                {{-- <td>{{ $paid->doct_share}}</td> --}}
                                 <td>{{ $i}}</td>
                                 <td>App# {{ $paid->appointment_id}}</td>
                             <td>{{ isset($paid->user) ? $paid->user->name : ""}}</td>
@@ -181,8 +204,7 @@
                             $summ += ($paid->doctor_details->doctor_share /100 ) * $paid->paid;
                             @endphp
                             
-                            <td>{{ isset($currency) ? $currency->symbol : ""}}{{ (($paid->doctor_details->doctor_share /100 ) * $paid->paid); }}</td>
-                           
+                            <td>{{ isset($currency) ? $currency->symbol : ""}}{{ (($paid->doc_share->doctor_share /100 ) * $paid->paid); }}</td>
                                                                          {{-- <td>{{ $item->doctor_details->doctor_share }}%</td> --}}
                            
                            

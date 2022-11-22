@@ -21,7 +21,7 @@ class Invoice extends Model
         'paid',
         'due',
         'doctor_details',
-        'appointment_id'
+        'appointment_id',
     ];
 
     public function inventoryconsumes()
@@ -50,6 +50,8 @@ class Invoice extends Model
         return $this->belongsTo(DoctorDetail::class,'doctor_id', 'user_id');
     }
 
+    
+
     public function insurance()
     {
         return $this->belongsTo(Insurance::class);
@@ -71,6 +73,7 @@ public function getShareAttribute()
             $Share =  InvoiceItem::groupBy('invoice_id')
             ->where('invoice_id', $Sharee)
             ->where('inventory_id', null)
+            ->select('procedure_id')
             ->selectRaw('sum(total) as sum, invoice_id')
             ->first();
 

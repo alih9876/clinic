@@ -34,6 +34,7 @@
                                 <th>@lang('Price')</th>
                                 <th>@lang('UOM')</th>
                                 <th>@lang('Category Procedure')</th>
+                                <th>@lang('Doctor Share')</th>
                                 <th data-orderable="false">@lang('Actions')</th>
                             </tr>
                         </thead>
@@ -46,7 +47,7 @@
                                     <td>{{ $uoms->price }}</td>
                                     <td>{{ $uoms->uom->name }}</td>
                                     <td>{{ $uoms->category->name }}</td>
-                                   
+                                    <td>{{ $uoms->doctor_share }}</td>
                                     <td>
                                         {{-- <a href="{{ route('inventory-category.show', $uoms) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp; --}}
                                        

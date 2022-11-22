@@ -376,12 +376,16 @@ class InvoiceController extends Controller
                     //     'invoice_date' => Carbon::parse($request->invoice_date)
                     // ]);
                 $itemTotal = round(($request->quantity[$key] * $request->price[$key]), 2);
+            $idd= $request->procedure_id[$key];
+             $doctor_share = Procedure::where('id', $idd)->first();
+            //  dd($doctor_share->doctor_share);
                 $invoiceItems = [
                     'company_id' => session('company_id'),
                     'invoice_id' => $invoice->id,
                     'account_name' => 'None',
                     'invoice_type' => $request->account_name[$key],
                     'procedure_id' => $request->procedure_id[$key],
+                    'doctor_share' => $doctor_share->doctor_share,
                     'account_type' => 'Debit',
                     'quantity' => round($request->quantity[$key], 2),
                     'price' => round($request->price[$key], 2),
@@ -469,6 +473,7 @@ class InvoiceController extends Controller
             'invoice_type' => $request->account_name[$key],
             'inventory_id' => $request->in_id[$key],
             'account_type' => 'Debit',
+            'doctor_share' => $doctor_share->doctor_share,
             'quantity' => round($request->quantity[$key], 2),
             'price' => round($request->price[$key], 2),
             'total' => round($itemTotal, 2),
@@ -583,6 +588,7 @@ class InvoiceController extends Controller
             'invoice_type' => $request->account_name[$key],
             'inventory_id' => $request->in_id[$key],
             'account_type' => 'Debit',
+            // 'doctor_share' => $doctor_share->doctor_share,
             'quantity' => round($request->quantity[$key], 2),
             'price' => round($request->price[$key], 2),
             'total' => round($itemTotal, 2),

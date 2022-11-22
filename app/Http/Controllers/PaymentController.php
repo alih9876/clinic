@@ -101,41 +101,16 @@ class PaymentController extends Controller
     {
         
         $payments = paid_payment::where('doctor_id',$id)->get();
-    //  foreach($blog as $pay){
-    //     $pay->status=1;
-    //     $pay->paid=$pay->payment;
-    //     $pay->unpaid=0;
-    //     $pay->save();
-    // }
-       
-    //      $data = new Payment;
-
-    //      $accountHeader = AccountHeader::find(1);
+    
+        return view('doctor-reports.show', compact('payments')); 
+    }
 
 
-    //      $data->account_name=$accountHeader->name;
-    //      $data->account_type=$accountHeader->type;
-
-    //      $data->company_id=session('company_id');
-         
-    //      $data->receiver_id=$id;
-    //      $data->amount=$id;
-        
-    //      $data->payment_date=date('Y-m-d');
-
-    //      $blog2 = paid_payment::where('doctor_id',$id)->first();
-
-    //      $data->receiver_name=$blog2->doctor->name;
-
-    //      $totalpayments =  paid_payment::groupBy('doctor_id')
-    //     ->where('doctor_id', $id)
-    //     ->selectRaw('sum(paid) as paid, doctor_id')
-    //     ->first();
-
-       
-
-    //      $data->save();
-        // return redirect()->route('patient-appointments.index')->with('success', trans('Paid payment Created Successfully'));
+    public function procedureview($id)
+    {
+        dd($id);
+        $payments = paid_payment::where('doctor_id',$id)->get();
+    
         return view('doctor-reports.show', compact('payments')); 
     }
     

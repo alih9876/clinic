@@ -15,6 +15,7 @@ class Procedure extends Model
         'price',
         'uom_id',
         'category_id',
+        'doctor_share',
         
     ];
 

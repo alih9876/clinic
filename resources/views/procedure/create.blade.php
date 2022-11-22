@@ -63,6 +63,25 @@
                             </div>
                         </div>
                        </div>
+
+                       <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="name">@lang('Doctor Share') <b class="ambitious-crimson">*</b></label>
+                                <div class="form-group input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-signature"></i></span>
+                                    </div>
+                                    <input type="text" id="doctor_share" name="doctor_share" value="{{ old('doctor_share') }}" class="form-control @error('doctor_share') is-invalid @enderror" placeholder="@lang('Doctor Share')" required>
+                                    @error('doctor_share')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
+                       </div>
                        
                        <div class="row">
                         <div class="col-md-12">

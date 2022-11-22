@@ -131,6 +131,8 @@ Route::get('/appointment-list', [App\Http\Controllers\PatientAppointmentControll
     Route::post('/patientdata',[App\Http\Controllers\PatientAppointmentController::class, 'patientdata']);
     Route::get('/print/{id}',[App\Http\Controllers\PatientAppointmentController::class, 'print'])->name('print');
     Route::get('/paymentsview/{id}',[App\Http\Controllers\PaymentController::class, 'paymentsview'])->name('paymentsview');
+    Route::get('/procedureview/{id}',[App\Http\Controllers\PaymentController::class, 'procedureview'])->name('procedureview');
+
     Route::get('/paymentstodoctors/{id}',[App\Http\Controllers\PaymentController::class, 'paymentstodoctors'])->name('paymentstodoctors');
     Route::get('/singlepayments/{id}',[App\Http\Controllers\PaymentController::class, 'singlepayments'])->name('singlepayments');
     Route::get('/paidpayments/{id}',[App\Http\Controllers\PatientAppointmentController::class, 'paidpayment'])->name('paidpayments');

@@ -28,6 +28,17 @@ class paid_payment extends Model
         return $this->belongsTo(PatientAppointment::class,'appointment_id','id');
     }
 
+
+    public function doc_share()
+    {
+        return $this->belongsTo(PatientAppointment::class,'appointment_id','id');
+    }
+
+    public function doct_share()
+    {
+        return $this->belongsTo(PatientAppointment::class,'doctor_id',);
+    }
+
     public function invoice()
     {
         return $this->belongsTo(Invoice::class);

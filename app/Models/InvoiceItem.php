@@ -16,7 +16,8 @@ class InvoiceItem extends Model
         'description',
         'account_type',
         'quantity',
-        'price'
+        'price',
+        'doctor_share',
     ];
 
     public function invoice()

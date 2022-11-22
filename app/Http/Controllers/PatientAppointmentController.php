@@ -271,7 +271,11 @@ class PatientAppointmentController extends Controller
 
        if($item->mr_no != null)
        {
-        $data = $request->only(['user_id', 'name', 'doctor_id', 'appointment_date', 'problem' ,'appointment_slot' ,'sequence','start_time','end_time','payment','status','followup_id']);
+        $data = $request->only(['user_id', 'name',  'appointment_date', 'problem' ,'appointment_slot' ,'sequence','start_time','end_time','payment','status','followup_id']);
+       $data['doctor_id'] = $request->doctor_id;
+        $id=$data['doctor_id'];
+        $doctor = DoctorDetail::where('user_id',$id)->first();
+       $data['doctor_share'] = $doctor->doctor_share;
         $data['user_id'] = $item->id;
         $slots = explode('-', $request->appointment_slot);
         $data['start_time'] = $slots[1];
@@ -310,8 +314,11 @@ class PatientAppointmentController extends Controller
         $userData['cnic'] = $request->cnic;
     //    $check = $userData['mr_no'];
     //    $item = User::where('mr_no', $check)->first();
-       $data = $request->only(['user_id', 'name', 'doctor_id', 'appointment_date', 'problem' ,'appointment_slot' ,'sequence','start_time','end_time','payment','status','followup_id']);
-           
+       $data = $request->only(['user_id', 'name',  'appointment_date', 'problem' ,'appointment_slot' ,'sequence','start_time','end_time','payment','status','followup_id']);
+       $data['doctor_id'] = $request->doctor_id;
+       $id=$data['doctor_id'];
+       $doctor = DoctorDetail::where('user_id',$id)->first();
+       $data['doctor_share'] = $doctor->doctor_share;
         $slots = explode('-', $request->appointment_slot);
         $data['start_time'] = $slots[1];
         $data['end_time'] = $slots[2];
@@ -332,6 +339,8 @@ class PatientAppointmentController extends Controller
             $role = Role::where('name', 'Patient')->first();
             $user->assignRole([$role->id]);
             $user->companies()->attach(session('company_id'));
+           
+          
             $data['user_id'] = $user->id;
             $appointment = PatientAppointment::create($data);
 

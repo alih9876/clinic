@@ -63,16 +63,21 @@ class DoctorReportController extends Controller
             $user = User::where('id',$doctor_id)->first();
             $doctor_name = $user->name;
 
-        $docs =  paid_payment::groupBy('doctor_id')
-        ->whereBetween('date', [$new_date_from, $new_date_to])
-        ->where('doctor_id', $doctor_id)
-        ->where('invoice_id', null)
-        ->selectRaw('sum(payment) as sum, doctor_id')
-        ->selectRaw('sum(paid) as paid, doctor_id')
-        ->selectRaw('sum(unpaid) as unpaid, doctor_id')
-       
-        ->selectRaw('COUNT(doctor_id) as total')
-        ->get();
+            $docs =  paid_payment::where('invoice_id', null)
+            ->join('patient_appointments', 'patient_appointments.id', '=', 'paid_payments.appointment_id')
+            ->whereBetween('date',[$new_date_from, $new_date_to])
+            ->where('paid_payments.doctor_id', $doctor_id)
+            ->select('paid_payments.*','patient_appointments.*')
+            ->selectRaw('sum(paid_payments.payment) as sum')
+            ->selectRaw('sum(paid_payments.paid) as paid')
+            ->selectRaw('sum(paid_payments.unpaid) as unpaid')
+            ->selectRaw('COUNT(paid_payments.doctor_id) as total')
+            ->groupBy('paid_payments.doctor_id')
+            ->groupBy('patient_appointments.doctor_share')
+    
+          
+         
+            ->get();
 // dd($docs);
 
         $invoices =  paid_payment::groupBy('doctor_id')
@@ -91,16 +96,71 @@ class DoctorReportController extends Controller
         }
     else{
         $doctor_name = null;
-        $docs =  paid_payment::groupBy('doctor_id')
+        $docs =  paid_payment::where('invoice_id', null)
+        ->join('patient_appointments', 'patient_appointments.id', '=', 'paid_payments.appointment_id')
         ->whereBetween('date',[$new_date_from, $new_date_to])
-        ->where('invoice_id', null)
-       
-        ->selectRaw('sum(payment) as sum, doctor_id')
-        ->selectRaw('sum(paid) as paid, doctor_id')
-        ->selectRaw('sum(unpaid) as unpaid, doctor_id')
-        ->selectRaw('COUNT(doctor_id) as total')
+        ->select('paid_payments.*','patient_appointments.*')
+        ->selectRaw('sum(paid_payments.payment) as sum')
+        ->selectRaw('sum(paid_payments.paid) as paid')
+        ->selectRaw('sum(paid_payments.unpaid) as unpaid')
+        ->selectRaw('COUNT(paid_payments.doctor_id) as total')
+        ->groupBy('paid_payments.doctor_id')
+        ->groupBy('patient_appointments.doctor_share')
         ->get(); 
+// dd($docs);
+$sum=0;
+$share=0;
+$paid=0;
+$total=0;
+$unpaid=0;
+$doc_id=0;
+$doctor_name='';
+         foreach($docs as $item ){
+             $id[] = $item->doctor_id;
+    //   $id = $item->doctor_id;
+         }
+         $id=array_unique($id);
 
+        //  dd($id);
+
+         foreach($id as $i ){
+            foreach($docs as $item ){
+                
+      if($item->doctor_id==$i){
+        $sum += $item->sum;
+        $doc_id = $item->doctor_id;
+        $doctor_name = $item->doctor->name;
+        $paid += $item->paid;
+        $total += $item->total;
+        $unpaid += $item->unpaid;
+      $share += ($item->doc_share->doctor_share /100 ) * $item->sum;
+    
+    }
+     }
+    // $temp =$id;
+    $appoint[] = [
+        'doctor_id' => $doc_id,
+        'doctor_name' => $doctor_name,
+        'total' => $total,
+        'sum' => $sum,
+        'paid' => $paid,
+        'unpaid' => $unpaid,
+        'doctor_share' => $share,
+        
+        ];
+$sum=0;
+$share =0;
+$paid=0;
+$doc_id=0;
+$total=0;
+$unpaid=0;
+$doctor_name='';
+         }
+        
+        
+ 
+//    dd($appoint);
+         
         $invoices =  paid_payment::groupBy('doctor_id')
         ->whereBetween('date', [$new_date_from, $new_date_to])
         ->where('appointment_id', 0)
@@ -113,13 +173,13 @@ class DoctorReportController extends Controller
         ->get();
          
 
-      
+    //   dd($docs);
 
         
      }
    
     
-        return view('doctor-reports.index', compact('doctor_id','doctor_name','new_date_from','new_date_to','new_date_from_filter','new_date_to_filter','company','data','docs','currency','doctors','invoices') );
+        return view('doctor-reports.index', compact('doctor_id','doctor_name','new_date_from','new_date_to','new_date_from_filter','new_date_to_filter','company','data','docs','currency','doctors','invoices','appoint') );
    }
 
 
