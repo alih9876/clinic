@@ -172,8 +172,8 @@
                                 <th>@lang('Doctor name')</th>
                                 <th>@lang('Appointments')</th>
                                 <th>@lang('Payments')</th>
-                                <th>@lang('Paid')</th>
-                                <th>@lang('Unpaid')</th>
+                                {{-- <th>@lang('Paid')</th> --}}
+                                {{-- <th>@lang('Unpaid')</th> --}}
                                 <th>@lang('Doctor Share')</th>
                                 {{-- <th>@lang('Share Percentage')</th> --}}
                                 {{-- <th data-orderable="false">@lang('Actions')</th> --}}
@@ -218,8 +218,8 @@
                                     {{-- <td>{{ $som }}</td> --}}
                                     <td>{{ $item['total'] }}</td>
                                     <td>{{$currency->symbol. ' '}}{{ $item['sum'] }}</td>
-                                    <td>{{$currency->symbol. ' '}}{{ $item['paid'] }}</td>
-                                    <td>{{$currency->symbol. ' '}}{{ $item['unpaid']}}</td>
+                                    {{-- <td>{{$currency->symbol. ' '}}{{ $item['paid'] }}</td> --}}
+                                    {{-- <td>{{$currency->symbol. ' '}}{{ $item['unpaid']}}</td> --}}
                                    
                                         <td> {{$currency->symbol. ' '}}{{ ($item['doctor_share']) }}</td>
                                        
@@ -272,8 +272,8 @@
                                        <td>{{ $item['doctor_name'] }}</td>
                                        <td>{{'Invoice'}}</td>
                                        <td>{{$currency->symbol. ' '}}{{ $item['sum'] }}</td>
-                                       <td>{{$currency->symbol. ' '}}{{ $item['paid'] }}</td>
-                                       <td>{{$currency->symbol. ' '}}{{ $item['unpaid'] }}</td>
+                                       {{-- <td>{{$currency->symbol. ' '}}{{ $item['paid'] }}</td> --}}
+                                       {{-- <td>{{$currency->symbol. ' '}}{{ $item['unpaid'] }}</td> --}}
                                        <td>{{$currency->symbol. ' '}}{{ $item['doctor_share'] }}</td>
                                     
                                       {{-- @php

@@ -54,7 +54,7 @@
                                 {{-- <th>@lang('ID')</th> --}}
                                 {{-- <th>@lang('payment')</th> --}}
                                 <th>@lang('Doctor name')</th>
-                                <th>@lang('Appointments')</th>
+                                <th>@lang('Procedure')</th>
                                 <th>@lang('Payments')</th>
                                 {{-- <th>@lang('paid')</th> --}}
                                 {{-- <th>@lang('Paid')</th> --}}
@@ -78,11 +78,11 @@
                                         // $name= $item->doctor_id;
                                         $invoice_items= $item->invoice->invoiceItems;
                                      
-                                //    dd( $invoice_items)
+                                //    dd( $val2)
                                         //  $a=$item->invoice->invoiceItems;
                                        
                                         foreach ($invoice_items as $val) {
-                                            // dd($val->invoice_type);
+                                            // dd($val->procedure_id);
                                             if($val->invoice_type == "Procedures"){
                                                 $doctor_share =  $val->doctor_share;
                                                 $som += ($doctor_share /100 ) * $val->total;
@@ -100,7 +100,7 @@
 
                                     <td>{{ $item->doctor->name }}</td>
                                     {{-- <td>{{ $item->invoice->invoiceItems->doctor_share }}</td> --}}
-                                    <td>{{ $item->appointment_id }}</td>
+                                    <td>{{ $val2->procedure->name }}</td>
                                     <td>{{ $val2->total }}</td>
                                     {{-- @if ($item->status == '1') --}}
                                     {{-- <td>{{ $item->paid }}</td> --}}
