@@ -36,7 +36,7 @@ class paid_payment extends Model
 
     public function doct_share()
     {
-        return $this->belongsTo(PatientAppointment::class,'doctor_id',);
+        return $this->belongsTo(PatientAppointment::class,'doctor_id');
     }
 
     public function invoice()

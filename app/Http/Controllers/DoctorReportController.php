@@ -59,8 +59,10 @@ class DoctorReportController extends Controller
         $doctor_id = $request->doctor_id;
       
         if(isset($doctor_id)) {
+           
             
             $user = User::where('id',$doctor_id)->first();
+           
             $doctor_name = $user->name;
 
             $docs =  paid_payment::where('invoice_id', null)
@@ -74,26 +76,166 @@ class DoctorReportController extends Controller
             ->selectRaw('COUNT(paid_payments.doctor_id) as total')
             ->groupBy('paid_payments.doctor_id')
             ->groupBy('patient_appointments.doctor_share')
-    
-          
-         
             ->get();
-// dd($docs);
 
-        $invoices =  paid_payment::groupBy('doctor_id')
-        ->whereBetween('date', [$new_date_from, $new_date_to])
-        ->where('appointment_id', 0)
-        ->where('doctor_id', $doctor_id)
-        ->select('invoice_id','payment')
-        ->selectRaw('sum(payment) as sum, doctor_id')
-        ->selectRaw('sum(paid) as paid, doctor_id')
-        ->selectRaw('sum(unpaid) as unpaid, doctor_id')
-        ->selectRaw('COUNT(doctor_id) as total')
-        
-        ->get();
-        // dd($invoices);
-        // exit;
+            // dd( $docs);
+            $sum=0;
+            $share=0;
+            $paid=0;
+            $total=0;
+            $unpaid=0;
+            $doc_id=0;
+            $doctor_name='';
+            if(!$docs->isEmpty()){
+             
+                     foreach($docs as $item ){
+                         $id[] = $item->doctor_id;
+                //   $id = $item->doctor_id;
+                     }
+                     $id=array_unique($id);
+            
+                    //  dd($id);
+            
+                     foreach($id as $i ){
+                        foreach($docs as $item ){
+                            
+                  if($item->doctor_id==$i){
+                    $sum += $item->sum;
+                    $doc_id = $item->doctor_id;
+                    $doctor_name = $item->doctor->name;
+                    $paid += $item->paid;
+                    $total += $item->total;
+                    $unpaid += $item->unpaid;
+                  $share += ($item->doc_share->doctor_share /100 ) * $item->sum;
+                
+                }
+                 }
+                // $temp =$id;
+                $appoint[] = [
+                    'doctor_id' => $doc_id,
+                    'doctor_name' => $doctor_name,
+                    'total' => $total,
+                    'sum' => $sum,
+                    'paid' => $paid,
+                    'unpaid' => $unpaid,
+                    'doctor_share' => $share,
+                    
+                    ];
+            $sum=0;
+            $share =0;
+            $paid=0;
+            $doc_id=0;
+            $total=0;
+            $unpaid=0;
+            $doctor_name='';
+                     }
+
+                    }
+                    else{
+                        $appoint=[];
+                    }
+                    // dd("3");
+$invoices =  paid_payment::where('paid_payments.appointment_id', 0)
+->where('invoice_items.inventory_id', null)
+// ->join('invoices', 'invoices.id', '=', 'paid_payments.invoice_id')
+->join('invoice_items', 'invoice_items.invoice_id', '=', 'paid_payments.invoice_id')
+->whereBetween('date', [$new_date_from, $new_date_to])
+// ->where('invoice_items.inventory_id', null)
+->where('paid_payments.doctor_id', $doctor_id)
+->select('paid_payments.*','invoice_items.*')
+->selectRaw('sum(invoice_items.total) as sum')
+// ->selectRaw('sum(paid_payments.paid) as paid')
+->selectRaw('sum(paid_payments.unpaid) as unpaid')
+->selectRaw('COUNT(paid_payments.doctor_id) as total')
+->groupBy('paid_payments.doctor_id')
+->groupBy('paid_payments.invoice_id')
+->groupBy('invoice_items.doctor_share')
+// ->groupBy('invoice_items.invoice_id')
+->get();
+
+// dd($invoices);
+
+$sum=0;
+$share=0;
+$paid=0;
+$total=0;
+$unpaid=0;
+$doc_id=0;
+$doctor_name='';
+        if(!$invoices->isEmpty()){
+         foreach($invoices as $item ){
+             $id_invoice[] = $item->doctor_id;
+    //   $id = $item->doctor_id;
+         }
+         $id_invoice=array_unique($id_invoice);
+
+         foreach($invoices as $item ){
+            $invoice_ids[] = $item->invoice_id;
+   
         }
+        $invoice_ids=array_unique($invoice_ids);
+         
+
+        //  dd($invoice_ids);
+         foreach($id_invoice as $i ){
+            foreach($invoice_ids as $in ){
+            foreach($invoices as $item ){
+                
+      if($item->doctor_id==$i && $item->invoice_id==$in){
+        // if($item->invoice_id == $in){
+        $sum += $item->sum;
+        $doc_id = $item->doctor_id;
+        $doctor_name = $item->doctor->name;
+        $paid += $item->paid;
+        $total += $item->total;
+        $unpaid += $item->unpaid;
+      $share += ($item->doctor_share /100 ) * $item->sum;
+    
+    // }
+}
+            }
+     }
+    
+    // $temp =$id;
+    $all_invoices[] = [
+        'doctor_id' => $doc_id,
+        'doctor_name' => $doctor_name,
+        'total' => $total,
+        'sum' => $sum,
+        'paid' => $paid,
+        'unpaid' => $unpaid,
+        'doctor_share' => $share,
+        
+        ];
+
+      
+$sum=0;
+$share =0;
+$paid=0;
+$doc_id=0;
+$total=0;
+$unpaid=0;
+$doctor_name='';
+         }
+
+        }else{
+            $all_invoices=[];  
+        }
+
+        // $invoices =  paid_payment::groupBy('doctor_id')
+        // ->whereBetween('date', [$new_date_from, $new_date_to])
+        // ->where('appointment_id', 0)
+        // ->where('doctor_id', $doctor_id)
+        // ->select('invoice_id','payment')
+        // ->selectRaw('sum(payment) as sum, doctor_id')
+        // ->selectRaw('sum(paid) as paid, doctor_id')
+        // ->selectRaw('sum(unpaid) as unpaid, doctor_id')
+        // ->selectRaw('COUNT(doctor_id) as total')
+        
+        // ->get();
+        }
+
+
     else{
         $doctor_name = null;
         $docs =  paid_payment::where('invoice_id', null)
@@ -160,17 +302,106 @@ $doctor_name='';
         
  
 //    dd($appoint);
+
+
+
+$invoices =  paid_payment::where('paid_payments.appointment_id', 0)
+
+// ->join('invoices', 'invoices.id', '=', 'paid_payments.invoice_id')
+->join('invoice_items', 'invoice_items.invoice_id', '=', 'paid_payments.invoice_id')
+->whereBetween('date', [$new_date_from, $new_date_to])
+->where('invoice_items.inventory_id', null)
+->select('paid_payments.*','invoice_items.*')
+->selectRaw('sum(invoice_items.total) as sum')
+// ->selectRaw('sum(paid_payments.payment) as payment')
+->selectRaw('sum(paid_payments.paid) as paid')
+->selectRaw('sum(paid_payments.unpaid) as unpaid')
+->selectRaw('COUNT(paid_payments.doctor_id) as total')
+->groupBy('paid_payments.doctor_id')
+// ->groupBy('paid_payments.invoice_id')
+->groupBy('invoice_items.doctor_share')
+// ->groupBy('invoice_items.invoice_id')
+->get();
+
+// dd($invoices);
+
+$sum=0;
+$share=0;
+$paid=0;
+$total=0;
+$unpaid=0;
+$doc_id=0;
+$doctor_name='';
+         foreach($invoices as $item ){
+             $id_invoice[] = $item->doctor_id;
+    //   $id = $item->doctor_id;
+         }
+         $id_invoice=array_unique($id_invoice);
+
+        //  foreach($invoices as $item ){
+        //     $invoice_ids[] = $item->invoice_id;
+   
+        // }
+       
          
-        $invoices =  paid_payment::groupBy('doctor_id')
-        ->whereBetween('date', [$new_date_from, $new_date_to])
-        ->where('appointment_id', 0)
-        ->select('invoice_id', 'payment')
-        ->selectRaw('sum(payment) as sum, doctor_id')
-        ->selectRaw('sum(paid) as paid, doctor_id')
-        ->selectRaw('sum(unpaid) as unpaid, doctor_id')
-        ->selectRaw('COUNT(doctor_id) as total')
-        ->with('invoice')
-        ->get();
+
+        //  dd($invoice_ids);
+         foreach($id_invoice as $i ){
+          
+            foreach($invoices as $item ){
+                
+      if($item->doctor_id==$i){
+        // if($item->invoice_id == $in){
+        $sum += $item->sum;
+        $doc_id = $item->doctor_id;
+        $doctor_name = $item->doctor->name;
+        $paid += $item->paid;
+        $total += $item->total;
+        $unpaid += $item->unpaid;
+      $share += ($item->doctor_share /100 ) * $item->sum;
+    
+    // }
+}
+
+
+            }
+     
+    //  dd($item->total);
+    
+    // $temp =$id;
+    $all_invoices[] = [
+        'doctor_id' => $doc_id,
+        'doctor_name' => $doctor_name,
+        'total' => $total,
+        'sum' => $sum,
+        'paid' => $paid,
+        'unpaid' => $unpaid,
+        'doctor_share' => $share,
+        
+        ];
+$sum=0;
+$share =0;
+$paid=0;
+$doc_id=0;
+$total=0;
+$unpaid=0;
+$doctor_name='';
+         }
+
+
+
+// dd($all_invoices);
+
+        // $invoices =  paid_payment::groupBy('doctor_id')
+        // ->whereBetween('date', [$new_date_from, $new_date_to])
+        // ->where('appointment_id', 0)
+        // ->select('invoice_id', 'payment')
+        // ->selectRaw('sum(payment) as sum, doctor_id')
+        // ->selectRaw('sum(paid) as paid, doctor_id')
+        // ->selectRaw('sum(unpaid) as unpaid, doctor_id')
+        // ->selectRaw('COUNT(doctor_id) as total')
+        // ->with('invoice')
+        // ->get();
          
 
     //   dd($docs);
@@ -179,7 +410,7 @@ $doctor_name='';
      }
    
     
-        return view('doctor-reports.index', compact('doctor_id','doctor_name','new_date_from','new_date_to','new_date_from_filter','new_date_to_filter','company','data','docs','currency','doctors','invoices','appoint') );
+        return view('doctor-reports.index', compact('doctor_id','doctor_name','new_date_from','new_date_to','new_date_from_filter','new_date_to_filter','company','data','docs','currency','doctors','invoices','appoint','all_invoices') );
    }
 
 

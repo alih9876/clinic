@@ -199,12 +199,12 @@
                             <td>{{ isset($paid->user) ? $paid->user->name : ""}}</td>
         
                             <td>{{isset($paid->doctor_details->user) ? $paid->doctor_details->user->name : ""}}</td>
-                            <td>{{ isset($currency) ? $currency->symbol : ""}}{{$paid->paid}}</td>
+                            <td>{{ isset($currency) ? $currency->symbol : ""}}{{$paid->payment}}</td>
                             @php
                             $summ += ($paid->doctor_details->doctor_share /100 ) * $paid->paid;
                             @endphp
                             
-                            <td>{{ isset($currency) ? $currency->symbol : ""}}{{ (($paid->doc_share->doctor_share /100 ) * $paid->paid); }}</td>
+                            <td>{{ isset($currency) ? $currency->symbol : ""}}{{ (($paid->doc_share->doctor_share /100 ) * $paid->payment); }}</td>
                                                                          {{-- <td>{{ $item->doctor_details->doctor_share }}%</td> --}}
                            
                            

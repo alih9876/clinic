@@ -97,21 +97,26 @@ class PaymentController extends Controller
    
 
 
-    public function paymentsview($id)
+    public function paymentsview($id,$date_from,$date_to)
     {
         
-        $payments = paid_payment::where('doctor_id',$id)->get();
-    
+        // $payments = paid_payment::where('doctor_id',$id)->get();
+        $payments = paid_payment::where('doctor_id',$id)->where('invoice_id',null)
+        ->whereBetween('date',[$date_from, $date_to])
+        ->get();
+        // dd( $payments);
         return view('doctor-reports.show', compact('payments')); 
     }
 
 
-    public function procedureview($id)
+    public function procedureview($id,$date_from,$date_to)
     {
-        dd($id);
-        $payments = paid_payment::where('doctor_id',$id)->get();
-    
-        return view('doctor-reports.show', compact('payments')); 
+        // dd($date_to);
+        $invoices = paid_payment::where('doctor_id',$id)->where('invoice_id','<>',null)
+        ->whereBetween('date',[$date_from, $date_to])
+        ->get();
+    // dd($invoices);
+        return view('doctor-reports.doctor-reports-invoice', compact('invoices')); 
     }
     
 

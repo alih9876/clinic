@@ -68,8 +68,11 @@
                         </thead>
                         <tbody>
                          @foreach ($payments as $item)
-
+                            
                                     <tr>
+                                        {{-- @php
+                                        dd($item);
+                                        @endphp --}}
                                     <td>{{ $item->doctor->name }}</td>
                                     <td>{{ $item->appointment_id }}</td>
                                     <td>{{ $item->payment }}</td>
@@ -77,8 +80,8 @@
                                     {{-- <td>{{ $item->paid }}</td> --}}
                                     {{-- @endif --}}
                                     {{-- <td>{{ $item->unpaid }}</td> --}}
-                                    <td>{{ (($item->doctor->doctor_share /100 ) * $item->payment); }}</td>
-                                    <td>{{ $item->doctor->doctor_share }}%</td>
+                                    <td>{{ (($item->doc_share->doctor_share /100 ) * $item->payment); }}</td>
+                                    <td>{{ $item->doc_share->doctor_share }}%</td>
                                     @if ($item->status == '1')
                                     <td>{{"PAID"}}</td>
                                     @else
@@ -97,6 +100,7 @@
                                     
                                     </td>
                                 </tr>
+                              
                             @endforeach
                         </tbody>
                     </table>

@@ -224,7 +224,7 @@
                                         <td> {{$currency->symbol. ' '}}{{ ($item['doctor_share']) }}</td>
                                        
                                         <td>
-                                            <a href="{{route('paymentsview', [ $item['doctor_id']])}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp;
+                                            <a href="{{route('paymentsview', [ $item['doctor_id'],'date_from'=>$new_date_from,'date_to'=>$new_date_to])}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp;
                                              {{-- <a href="#" data-href="{{ route('paid-payment.destroy',$payment) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="modal" data-target="#myModal" title="@lang('Delete')"><i class="fa fa-trash ambitious-padding-btn"></i></a> --}}
                                              @if ($item['unpaid'] == 0)
                                              {{-- <a href="#"  data-toggle="tooltip" title="DONE">DONE</a> --}}
@@ -243,44 +243,43 @@
 
 
 
-                            @foreach ($invoices as $item)
-                            @if($item->doctor)
+                            @foreach ($all_invoices as $item)
+                            
                                        <tr>
-                                        @php
+                                        {{-- @php
                                         $summm=0;
                             
                                      
                                         if($item->invoice != null){
                                          $a=$item->invoice->invoiceItems;
-                                        //  dd($a);
+                                        
                                         foreach ($a as $key => $value) {
                                             if($value->procedure_id != null){
-                                                // $doctor_share =  $value->procedure->doctor_share;
+                                               
                                                 $summm += ($value->doctor_share /100 ) * $value->total;
                                             }
                                         }
                                        
-                                        // $doctor_share_from_procedure =  $value->procedure->doctor_share;
-                                      
+                                       
                                     }
 
+                                        @endphp --}}
 
-
-                                     
-                                        @endphp
                                         {{-- <td>{{ ($doctor_share_from_procedure /100 ) * ($summm)}}</td> --}}
                                         {{-- <td>{{ $summm}}</td> --}}
                                        {{-- <td>{{$item->invoice->total_discount}}</td> --}}
-                                       <td>{{ $item->doctor->name }}</td>
-                                       <td>{{ $item->total }}</td>
-                                       <td>{{$currency->symbol. ' '}}{{ $item->sum }}</td>
-                                       <td>{{$currency->symbol. ' '}}{{ $item->paid }}</td>
-                                       <td>{{$currency->symbol. ' '}}{{ (($item->doctor->doctor_share /100 ) * $item->unpaid); }}</td>
+                                      
+                                       <td>{{ $item['doctor_name'] }}</td>
+                                       <td>{{'Invoice'}}</td>
+                                       <td>{{$currency->symbol. ' '}}{{ $item['sum'] }}</td>
+                                       <td>{{$currency->symbol. ' '}}{{ $item['paid'] }}</td>
+                                       <td>{{$currency->symbol. ' '}}{{ $item['unpaid'] }}</td>
+                                       <td>{{$currency->symbol. ' '}}{{ $item['doctor_share'] }}</td>
                                     
-                                      @php
+                                      {{-- @php
                                         $discount =  !empty($item->invoice->total_discount) ?  $item->invoice->total_discount : '0' ;
                                       @endphp      
-                                      <td> {{$currency->symbol. ' '}}{{ $summm -  $discount ; }}</td>
+                                      <td> {{$currency->symbol. ' '}}{{ $summm -  $discount ; }}</td> --}}
                                       {{-- $item->Share->procedure->doctor_share --}}
                                            
                                            {{-- <td>{{ $item->doctor->doctor_share }}%</td> --}}
@@ -288,19 +287,17 @@
                                       
                                    
                                        <td>
-                                           <a href="{{route('paymentsview', [ $item->doctor_id])}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp;
-                                            {{-- <a href="#" data-href="{{ route('paid-payment.destroy',$payment) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="modal" data-target="#myModal" title="@lang('Delete')"><i class="fa fa-trash ambitious-padding-btn"></i></a> --}}
-                                            @if ($item->unpaid == '0')
-                                            {{-- <a href="#"  data-toggle="tooltip" title="DONE">DONE</a> --}}
+                                           {{-- <a href="{{route('paymentsview', [ $item['doctor_id']])}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp; --}}
+                                             @if ($item['unpaid'] == '0')
                                            @else
-                                           <a href="{{route('paymentstodoctors', [ $item->doctor_id])}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('Mark as paid')"><i class="fa fas fa-hand-holding-usd ambitious-padding-btn"></i></a>&nbsp;&nbsp;
+                                           <a href="{{route('paymentstodoctors', [ $item['doctor_id']])}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('Mark as paid')"><i class="fa fas fa-hand-holding-usd ambitious-padding-btn"></i></a>&nbsp;&nbsp;
                                             @endif
-                                            <a href="{{route('procedureview', [ $item->doctor_id])}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('Procedure View')"><i class="fa fa-flask ambitious-padding-btn"></i></a>&nbsp;&nbsp;
+                                            <a href="{{route('procedureview', [ $item['doctor_id'],'date_from'=>$new_date_from,'date_to'=>$new_date_to])}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('Procedure View')"><i class="fa fa-flask ambitious-padding-btn"></i></a>&nbsp;&nbsp;
                                           
                                        
                                        </td>
                                    </tr>
-                                   @endif
+                                   
                                @endforeach
                         </tbody>
                     </table>
