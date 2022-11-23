@@ -39,13 +39,35 @@
                     <br>
                     <div id="print-area">
                     <div class="card-header ">
-
-                        <h3 class="card-title text-center" >@lang('Individual Doctor Payments')</h3>
-                        {{-- <div class="card-tools">
-              
-                        <button id="doPrint" class="btn btn-default"><i class="fas fa-print float-right"></i> Print</button>
-        
-                        </div> --}}
+                        <div class="text-center" style="text-align:center;">
+                            <h4>
+                                <img src="{{ asset('assets/images/'.$data->logo) }}" width="100px">
+                            </h4>
+                            <div class="row invoice-info text-center" style="width: 100%;text-align:center;">
+                                <div class="col-md-12 invoice-col text-center"  style="width: 100%;text-align:center;">
+                                    <address style="text-align: center;">
+                                        {!! str_replace(["script"], ["noscript"], $company->company_address) !!}
+                                        @lang('Email'): {{ $company->company_email }}<br>
+                                        @if ($company->company_phone)
+                                        @lang('Phone'): {{ $company->company_phone }}
+                                        @endif
+                                    </address>
+                                    @php
+                                        $converted_from =  date('d-m-Y', strtotime($date_from));
+                                        $converted_to =  date('d-m-Y', strtotime($date_to));
+                                    @endphp
+                                     <h4 style="text-align: center">Procedure Wise Doctor Report</h4>
+                                    @if (isset($date_from) || isset($date_to))
+                                    <h5 style="text-align: center">From: {{ $converted_from}}  To: {{ $converted_to}}</h5>
+                                    {{-- <h5 style="text-align: center">To: {{ $converted_to}}</h5> --}}
+                                @endif
+                                    {{-- @if(!empty($patientAppointment->followup_date))
+                                    @lang('Followup Date'): {{ !empty($patientAppointment->followup_date) ?  date("d-m-Y", strtotime($patientAppointment->followup_date)) : '' }}
+                                    @endif --}}
+                                </div>
+                            </div>
+                        </div>
+                        
                     </div>
                    
                     <table class="table table-striped" id="laravel_datatable">
@@ -67,14 +89,21 @@
                             </tr>
                         </thead>
                         <tbody>
+                            @php
+                            $total_payment=0;
+                            $total_doctor_share=0;
+                        @endphp
                          @foreach ($invoices as $item)
-                      
+                 
                             @foreach ($item->invoice->invoiceItems as $val2)
+                         
                              @if ($val2->invoice_type == "Procedures")
                                     <tr>
+                                     
                                      @php
                                    
                                         $som=0;
+                                        
                                         // $name= $item->doctor_id;
                                         $invoice_items= $item->invoice->invoiceItems;
                                      
@@ -96,11 +125,16 @@
                                         // }
                                        
                                         // $doctor_share_from_procedure =  $value->procedure->doctor_share;
-                                        @endphp
+                                      
+                                      @endphp
 
                                     <td>{{ $item->doctor->name }}</td>
                                     {{-- <td>{{ $item->invoice->invoiceItems->doctor_share }}</td> --}}
                                     <td>{{ $val2->procedure->name }}</td>
+                                    @php
+                                        $total_payment = $total_payment + $val2->total;
+                                        $total_doctor_share += $val2->doctor_share /100 * $val2->total;
+                                    @endphp
                                     <td>{{ $val2->total }}</td>
                                     {{-- @if ($item->status == '1') --}}
                                     {{-- <td>{{ $item->paid }}</td> --}}
@@ -126,6 +160,13 @@
                                 @endif
                                 @endforeach
                             @endforeach
+                            <tr></tr>
+                            <tr>
+                                <td>{{  '' }}</td>
+                                <td>{{  '' }}</td>
+                                <td style="font-weight:bold">{{'Total Payment: '}}{{  $total_payment }}</td>
+                                <td style="font-weight:bold">{{'Total Doctor Share: '}}{{ $total_doctor_share }}</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>

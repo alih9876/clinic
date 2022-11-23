@@ -293,8 +293,7 @@
                                            <a href="{{route('paymentstodoctors', [ $item['doctor_id']])}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('Mark as paid')"><i class="fa fas fa-hand-holding-usd ambitious-padding-btn"></i></a>&nbsp;&nbsp;
                                             @endif
                                             <a href="{{route('procedureview', [ $item['doctor_id'],'date_from'=>$new_date_from,'date_to'=>$new_date_to])}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('Procedure View')"><i class="fa fa-flask ambitious-padding-btn"></i></a>&nbsp;&nbsp;
-                                          
-                                       
+                                      
                                        </td>
                                    </tr>
                                    

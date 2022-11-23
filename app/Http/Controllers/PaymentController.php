@@ -6,6 +6,8 @@ use App\Exports\PaymentExport;
 use App\Models\AccountHeader;
 use App\Models\Payment;
 use App\Models\Currency;
+use App\Models\Company;
+use App\Models\ApplicationSetting;
 use App\Models\paid_payment;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
@@ -111,12 +113,17 @@ class PaymentController extends Controller
 
     public function procedureview($id,$date_from,$date_to)
     {
-        // dd($date_to);
+        $company = Company::find(1);
+        if($company != null)
+        $company->setSettings();
+
+        $data = ApplicationSetting::where('id',1)->first();
+        // $doctor_id = $request->doctor_id;
         $invoices = paid_payment::where('doctor_id',$id)->where('invoice_id','<>',null)
         ->whereBetween('date',[$date_from, $date_to])
         ->get();
     // dd($invoices);
-        return view('doctor-reports.doctor-reports-invoice', compact('invoices')); 
+        return view('doctor-reports.doctor-reports-invoice', compact('invoices','company','data','date_from','date_to')); 
     }
     
 

@@ -258,9 +258,13 @@ $unpaid=0;
 $doc_id=0;
 $doctor_name='';
          foreach($docs as $item ){
+
              $id[] = $item->doctor_id;
     //   $id = $item->doctor_id;
          }
+         if(empty($id)){
+            $appoint=[];
+         }else{
          $id=array_unique($id);
 
         //  dd($id);
@@ -298,9 +302,9 @@ $total=0;
 $unpaid=0;
 $doctor_name='';
          }
+    }
         
-        
- 
+    
 //    dd($appoint);
 
 
@@ -337,6 +341,10 @@ $doctor_name='';
              $id_invoice[] = $item->doctor_id;
     //   $id = $item->doctor_id;
          }
+         if(empty($id_invoice)){
+            $all_invoices=[];
+        }else{
+         
          $id_invoice=array_unique($id_invoice);
 
         //  foreach($invoices as $item ){
@@ -388,7 +396,7 @@ $total=0;
 $unpaid=0;
 $doctor_name='';
          }
-
+        }
 
 
 // dd($all_invoices);
@@ -483,16 +491,18 @@ $doctor_name='';
         }
 
         if($first_id == !null){
-        $summary =  paid_payment::groupBy('date')
+        $summary =  paid_payment::groupBy('collected_by')
         ->whereBetween('date',[$new_date_from, $new_date_to])
-        ->selectRaw('sum(payment) as sum, date')
+        ->selectRaw('sum(payment) as sum, collected_by')
         // ->where('date', $date)
         // ->selectRaw('sum(paid) as sum, date')
         ->first();
         }
+       
         else{
             $summary =  null; 
         }
+        // dd($summary);
 if($new_date_from != null && $new_date_to != null){
         $appointment =  paid_payment::whereBetween('date', [$new_date_from, $new_date_to])->where('invoice_id', null)->get();
         // $first_id =  paid_payment::where('date', $date)->first();

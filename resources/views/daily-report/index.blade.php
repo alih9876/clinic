@@ -131,6 +131,7 @@
                         
                     <?php $i = 0 ;
                     $summ =0;
+                    $appointment_summ=0;
                     ?>
                     @if($docs)
                          @foreach ($docs as  $item)
@@ -167,7 +168,7 @@
                                     <td>{{ isset($currency) ? $currency->symbol : ""}}{{$item->grand_total}}</td>
                                     @php
                                     if($item->Share &&  $item->doctor_details != null){
-                                    $summ += $som - $item->total_discount;;
+                                    $summ += $som - $item->total_discount;
                                     }
                                     @endphp
                                     @if($item->Share && $item->doctor_details != null)
@@ -201,7 +202,7 @@
                             <td>{{isset($paid->doctor_details->user) ? $paid->doctor_details->user->name : ""}}</td>
                             <td>{{ isset($currency) ? $currency->symbol : ""}}{{$paid->payment}}</td>
                             @php
-                            $summ += ($paid->doctor_details->doctor_share /100 ) * $paid->paid;
+                            $appointment_summ += ($paid->doc_share->doctor_share /100 ) * $paid->payment;
                             @endphp
                             
                             <td>{{ isset($currency) ? $currency->symbol : ""}}{{ (($paid->doc_share->doctor_share /100 ) * $paid->payment); }}</td>
@@ -233,7 +234,7 @@
                         </div>
                     
                 </div>
-                <div class="row">
+                   <div class="row">
                     <div class="col-sm-2">
                       <div class="form-group" style="padding: 25px">
                           <label for="total">@lang('Credit')</label>
@@ -246,17 +247,19 @@
                           <p>{{$currency->symbol. ' '}}{{ isset($debit->debit) ? $debit->debit : '0'}}</p>
                       </div>
                     </div>
-
+                    @php
+                    $total_doctor_share = $summ +  $appointment_summ;
+                  @endphp
                     <div class="col-sm-2">
                         <div class="form-group" style="padding: 25px">
                             <label for="total">@lang('Owner Share')</label>
-                            <p>{{$currency->symbol. ' '}}{{ isset($summary->sum) ? $summary->sum - $summ : '0'}}</p>
+                            <p>{{$currency->symbol. ' '}}{{ isset($summary->sum) ? $summary->sum -  $total_doctor_share : '0'}}</p>
                         </div>
                       </div>
                       <div class="col-sm-2">
                         <div class="form-group" style="padding: 25px">
                             <label for="Paid">@lang('Doctor Share')</label>
-                            <p>{{$currency->symbol. ' '}}{{ isset($summ) ? $summ : '0'}}</p>
+                            <p>{{$currency->symbol. ' '}}{{ isset($total_doctor_share) ? $total_doctor_share : '0'}}</p>
                         </div>
                       </div>
                    
