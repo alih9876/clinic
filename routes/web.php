@@ -37,14 +37,12 @@ Route::get('/lang',[
 Route::get('/', function () {
     try {
         DB::connection()->getPdo();
-        // if (!Schema::hasTable('application_settings'))
-            // return redirect('/install');
     } catch (\Exception $e) {
         print_r($e);
-        // return redirect('/install');
+       
     }
-
-    return view('frontend.index', ['contents' => json_decode(FrontEnd::find(1)->content)]);
+    return view('page.login');
+    // return view('frontend.index', ['contents' => json_decode(FrontEnd::find(1)->content)]);
 });
 
 Route::get('followupappointment-create/{id}', [App\Http\Controllers\PatientAppointmentController::class, 'followupCreate'])->name('followup-appointments.create');
