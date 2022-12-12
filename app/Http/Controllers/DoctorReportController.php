@@ -517,7 +517,7 @@ if($new_date_from != null && $new_date_to != null){
         ->selectRaw('sum(amount) as debit, payment_date')
         ->first();
 
-      
+    //   dd($appointment->doc_share);
         $data = ApplicationSetting::where('id',1)->first();
         return view('daily-report.index' ,compact('appointment','new_date_from_filter','new_date_to_filter','new_date_from','new_date_to','date','company','data','docs','currency', 'summary','debit') );
     }

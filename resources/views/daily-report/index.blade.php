@@ -143,11 +143,13 @@
                 
                             if($item->invoiceItems != null){
                              $a=$item->invoiceItems;
-                            //  dd($a);
+                              // dd($a);
                             foreach ($a as $key => $value) {
                                 if($value->procedure_id != null){
+                                   
                                     // $doctor_share =  $value->procedure->doctor_share;
                                     $som += ($value->doctor_share /100 ) * $value->total;
+                                    
                                 }
                             }
                           
@@ -159,7 +161,7 @@
 
                          <?php $i++ ?>
                                     <tr>
-                                        {{-- <td>{{ $som}}</td> --}}
+                                   
                                         <td>{{ $i}}</td>
                                         <td>Invc# {{ $item->id}}</td>
                                     <td>{{ isset($item->user) ? $item->user->name : ""}}</td>
@@ -191,6 +193,7 @@
 
                             @if($appointment)
                             @foreach ($appointment as $paid )
+                            @if(isset($paid->doc_share))
                             <?php $i++ ?>
                             <tr>
                                
@@ -202,6 +205,7 @@
                             <td>{{isset($paid->doctor_details->user) ? $paid->doctor_details->user->name : ""}}</td>
                             <td>{{ isset($currency) ? $currency->symbol : ""}}{{$paid->payment}}</td>
                             @php
+                           
                             $appointment_summ += ($paid->doc_share->doctor_share /100 ) * $paid->payment;
                             @endphp
                             
@@ -216,6 +220,7 @@
                             
                             </td>
                         </tr>
+                        @endif
                             @endforeach
                             @endif
                         {{--/ </tbody>  --}}
