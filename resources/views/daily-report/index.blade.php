@@ -193,6 +193,7 @@
 
                             @if($appointment)
                             @foreach ($appointment as $paid )
+                            {{-- if appointment exist  --}}
                             @if(isset($paid->doc_share))
                             <?php $i++ ?>
                             <tr>
