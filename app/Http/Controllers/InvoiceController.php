@@ -38,7 +38,6 @@ class InvoiceController extends Controller
                 'check'=>$id
             );
             return response()->json($output);
-          
         }
         else{
             $html='<option value="">'.__("Select").'</option>';
