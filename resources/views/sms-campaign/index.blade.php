@@ -4,7 +4,7 @@
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
-                @can('sms-template-create')
+                @can('sms-campaign-create')
                     <h3><a href="{{ route('sms-campaigns.create') }}" class="btn btn-outline btn-info">+ @lang('SMS Campaign')</a>
                         <span class="pull-right"></span>
                     </h3>
@@ -86,10 +86,14 @@
                                 {{ date($companySettings->date_format ?? 'Y-m-d', strtotime($smsCampaign->created_at)) }}
                             </td>
                             <td>
+                                @can('sms-campaign-read')
                                 @if($smsCampaign->status == 'Completed')
                                 <a href="{{ route('sms-campaigns.show', $smsCampaign) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-list ambitious-padding-btn"></i></a>&nbsp;&nbsp;
                                 @endif
+                                @endcan
+                                @can('sms-campaign-delete')
                                 <a href="#" data-href="{{ route('sms-campaigns.destroy', $smsCampaign) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="modal" data-target="#myModal" title="@lang('Delete')"><i class="fa fa-trash ambitious-padding-btn"></i></a>
+                                @endcan
                             </td>
                         </tr>
                         @endforeach

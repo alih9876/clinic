@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use App\Http\Controller\HospitalInventoryController;
 use App\Http\Controller\PaidPaymentController;
+use App\Http\Controller\UomController;
 
 
 use App\Http\Controller\PatientAppointmentController;
@@ -36,15 +37,47 @@ Route::get('/lang',[
 Route::get('/', function () {
     try {
         DB::connection()->getPdo();
-        // if (!Schema::hasTable('application_settings'))
-            // return redirect('/install');
     } catch (\Exception $e) {
         print_r($e);
-        // return redirect('/install');
+       
     }
-
-    return view('frontend.index', ['contents' => json_decode(FrontEnd::find(1)->content)]);
+    return view('page.login');
+    // return view('frontend.index', ['contents' => json_decode(FrontEnd::find(1)->content)]);
 });
+
+Route::get('followupappointment-create/{id}', [App\Http\Controllers\PatientAppointmentController::class, 'followupCreate'])->name('followup-appointments.create');
+
+Route::get('invoice-create/{id}', [App\Http\Controllers\InvoiceController::class, 'mycreate'])->name('invoice2.create');
+Route::get('invoice-index/{id}', [App\Http\Controllers\InvoiceController::class, 'myindex'])->name('invoice2.index');
+Route::get('uom-index', [App\Http\Controllers\UomController::class, 'index'])->name('uom-index');
+Route::get('uom-create', [App\Http\Controllers\UomController::class, 'create'])->name('uom-create');
+Route::post('uom-store', [App\Http\Controllers\UomController::class, 'store'])->name('uom-store');
+Route::get('uom-edit/{id}', [App\Http\Controllers\UomController::class, 'edit'])->name('uom-edit');
+Route::post('uom-update/{id}', [App\Http\Controllers\UomController::class, 'update'])->name('uom-updatee');
+Route::post('uom-delete/{id}', [App\Http\Controllers\UomController::class, 'delete'])->name('uom-delete');
+
+
+// category  procedurecategory
+Route::get('procedurecategory-index', [App\Http\Controllers\ProcedureCategoryController::class, 'index'])->name('procedurecategory-index');
+Route::get('procedurecategory-create', [App\Http\Controllers\ProcedureCategoryController::class, 'create'])->name('procedurecategory-create');
+Route::post('procedurecategory-store', [App\Http\Controllers\ProcedureCategoryController::class, 'store'])->name('procedurecategory-store');
+Route::get('procedurecategory-edit/{id}', [App\Http\Controllers\ProcedureCategoryController::class, 'edit'])->name('procedurecategory-edit');
+Route::post('procedurecategory-update/{id}', [App\Http\Controllers\ProcedureCategoryController::class, 'update'])->name('procedurecategory-updatee');
+Route::post('procedurecategory-delete/{id}', [App\Http\Controllers\ProcedureCategoryController::class, 'delete'])->name('procedurecategory-delete');
+
+
+
+// procedure 
+
+
+Route::get('procedure-index', [App\Http\Controllers\ProcedureController::class, 'index'])->name('procedure-index');
+Route::get('procedure-create', [App\Http\Controllers\ProcedureController::class, 'create'])->name('procedure-create');
+Route::post('procedure-store', [App\Http\Controllers\ProcedureController::class, 'store'])->name('procedure-store');
+Route::get('procedure-edit/{id}', [App\Http\Controllers\ProcedureController::class, 'edit'])->name('procedure-edit');
+Route::post('procedure-update/{id}', [App\Http\Controllers\ProcedureController::class, 'update'])->name('procedure-updatee');
+Route::post('procedure-delete/{id}', [App\Http\Controllers\ProcedureController::class, 'delete'])->name('procedure-delete');
+
+
 
 Route::get('/about', function () {
     return view('frontend.about', ['contents' => json_decode(FrontEnd::find(2)->content)]);
@@ -74,6 +107,13 @@ Route::post('/install',[
 
 
 Route::group(['middleware' => ['auth']], function() {
+
+    Route::get('/stock/index/{inventory_id}',[App\Http\Controllers\StocksController::class, 'index'])->name('stock.index');
+    Route::get('/stock/create/{inventory_id}',[App\Http\Controllers\StocksController::class, 'create'])->name('stock.create');
+    Route::post('/stock/store/{inventory_id}',[App\Http\Controllers\StocksController::class, 'store'])->name('stock.store');
+    Route::get('/stock/edit/{id}/{inventory_id}',[App\Http\Controllers\StocksController::class, 'edit'])->name('stock.edit');
+    Route::post('/stock/update/{id}/{inventory_id}',[App\Http\Controllers\StocksController::class, 'update'])->name('stock.update');
+    Route::post('/stock/destroy/{id}/{inventory_id}',[App\Http\Controllers\StocksController::class, 'destroy'])->name('stock.destroy');
     Route::get('/company/companyAccountSwitch', [
         'uses' => 'App\Http\Controllers\CompanyController@companyAccountSwitch',
         'as' => 'company.companyAccountSwitch'
@@ -81,17 +121,25 @@ Route::group(['middleware' => ['auth']], function() {
 
     Route::get('/financial-reports', [App\Http\Controllers\FinancialReportController::class, 'index'])->name('financial-reports.index');
     Route::get('/doctor-reports', [App\Http\Controllers\DoctorReportController::class, 'index'])->name('doctor-reports.index');
+Route::get('/dailyreport', [App\Http\Controllers\DoctorReportController::class, 'DailyReport'])->name('dailyreport.index');
+Route::get('/appointment-list', [App\Http\Controllers\PatientAppointmentController::class, 'report'])->name('appointment-list.index');
+
     // Route::get('/doctor-reports', [App\Http\Controllers\DoctorReportController::class, 'filter'])->name('doctor-reports.filter');
     Route::get('/payment',[App\Http\Controllers\PatientAppointmentController::class, 'payment']);
+    Route::post('/patientdata',[App\Http\Controllers\PatientAppointmentController::class, 'patientdata']);
     Route::get('/print/{id}',[App\Http\Controllers\PatientAppointmentController::class, 'print'])->name('print');
-    Route::get('/paymentsview/{id}',[App\Http\Controllers\PaymentController::class, 'paymentsview'])->name('paymentsview');
+    Route::get('/paymentsview/{id}/{date_from}/{date_to}',[App\Http\Controllers\PaymentController::class, 'paymentsview'])->name('paymentsview');
+    Route::get('/procedureview/{id}/{date_from}/{date_to}',[App\Http\Controllers\PaymentController::class, 'procedureview'])->name('procedureview');
+
     Route::get('/paymentstodoctors/{id}',[App\Http\Controllers\PaymentController::class, 'paymentstodoctors'])->name('paymentstodoctors');
     Route::get('/singlepayments/{id}',[App\Http\Controllers\PaymentController::class, 'singlepayments'])->name('singlepayments');
     Route::get('/paidpayments/{id}',[App\Http\Controllers\PatientAppointmentController::class, 'paidpayment'])->name('paidpayments');
     Route::get('/my-calendar',[App\Http\Controllers\PatientAppointmentController::class, 'calendar'])->name('my-calendar');
     Route::get('/check/{id}',[App\Http\Controllers\PatientAppointmentController::class, 'check_perscription'])->name('check');
+    Route::get('/checkinvoice/{id}',[App\Http\Controllers\PatientAppointmentController::class, 'check_invoice'])->name('checkinvoice');
+    
     Route::get('/showevent/{id}',[App\Http\Controllers\PatientAppointmentController::class, 'showevent'])->name('showevent');
-
+    
     // Route::get('/indexpaidpayments',[App\Http\Controllers\PatientAppointmentController::class, 'index_paid_payment'])->name('indexpaidpayments');
     Route::GET('/deletepaidpayments/{id}',[App\Http\Controllers\PatientAppointmentController::class, 'delete_paid_payment'])->name('deletepaidpayments');
 
@@ -104,8 +152,6 @@ Route::group(['middleware' => ['auth']], function() {
         'inventory-allotment' => App\Http\Controllers\InventoryAllotmentController::class,
         'paid-payment' => App\Http\Controllers\PaidPaymentController::class,
 
-
-        
         'doctor-details' => App\Http\Controllers\DoctorDetailController::class,
         'patient-details' => App\Http\Controllers\PatientDetailController::class,
         'doctor-schedules' => App\Http\Controllers\DoctorScheduleController::class,
@@ -138,7 +184,9 @@ Route::group(['middleware' => ['auth']], function() {
 
     Route::get('/patient-appointments/get-schedule/doctorwise', [App\Http\Controllers\PatientAppointmentController::class, 'getScheduleDoctorWise'])->name('patient-appointments.getScheduleDoctorWise');
     Route::get('/get-schedule', [App\Http\Controllers\PatientAppointmentController::class, 'getSchedulee'])->name('get-schedule');
-   
+    Route::post('/get-data', [App\Http\Controllers\InvoiceController::class, 'getData'])->name('get-data');
+    Route::post('/get-price', [App\Http\Controllers\InvoiceController::class, 'getPrice'])->name('get-price');
+    // Route::post('invoices/create', [App\Http\Controllers\InvoiceController::class, 'create'])->name('invoices.create');
     Route::post('/labreport/generateTemplateData',[
         'uses' => 'App\Http\Controllers\LabReportController@generateTemplateData',
         'as' => 'labreport.generateTemplateData'

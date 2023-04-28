@@ -39,6 +39,8 @@ class User extends Authenticatable
         'blood_group',
         'status',
         'doctor_share',
+        'mr_no',
+        'cnic',
     ];
 
     /**
@@ -95,6 +97,8 @@ class User extends Authenticatable
         return $this->hasMany(paid_payment::class,'user_id');
     }
 
+
+    
 
     public function patient()
     {

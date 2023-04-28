@@ -22,12 +22,12 @@
                 <div class="text-center">
                     @php
                         if($user->photo == null) {
-                            $photo = "assets/images/profile/male.png";
+                            $photo = "male.png";
                         } else {
                             $photo = $user->photo;
                         }
                     @endphp
-                    <img class="profile-user-img img-fluid img-circle" src="{{ asset($photo) }}" alt="" />
+                    <img class="profile-user-img img-fluid img-circle" src="{{ asset('/image/'.$photo) }}" alt="" />
                 </div>
                 <h3 class="profile-username text-center">{{  strtok(Auth::user()->name, " ") }}</h3>
             </div>

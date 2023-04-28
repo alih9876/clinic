@@ -14,7 +14,7 @@ $roleName = Auth::user()->getRoleNames();
         <?php
             if(Auth::user()->photo == NULL)
             {
-                $photo = "assets/images/profile/male.png";
+                $photo = "male.png";
             } else {
                 $photo = Auth::user()->photo;
             }
@@ -43,10 +43,18 @@ $roleName = Auth::user()->getRoleNames();
                     </a>
                 </li>
             @endcanany
+            @canany(['invoice-read', 'invoice-create', 'invoice-update', 'invoice-delete'])
+            <li class="nav-item">
+                <a href="{{ route('invoices.index') }}" class="nav-link @if($c == 'invoices') active @endif ">
+                    <i class="nav-icon fas fa-file-invoice-dollar"></i>
+                    <p>@lang('Invoices')</p>
+                </a>
+            </li>
+        @endcanany
 
-
-            <li class="nav-item has-treeview @if($c == 'hospital-inventory' || $c == 'inventory-categories' || $c == 'inventory-allotment') menu-open @endif">
-                <a href="javascript:void(0)" class="nav-link @if($c == 'hospital-inventory' || $c == 'inventory-categories' || $c == 'inventory-allotment') active @endif">
+        @canany(['doctor-detail-read', 'doctor-detail-create', 'doctor-detail-update', 'doctor-detail-delete','doctor-schedule-read', 'doctor-schedule-create', 'doctor-schedule-update', 'doctor-schedule-delete'])
+            <li class="nav-item has-treeview @if($c == 'doctor-details' || $c == 'doctor-schedules') menu-open @endif">
+                <a href="javascript:void(0)" class="nav-link @if($c == 'doctor-details' || $c == 'doctor-schedules') active @endif">
                     <i class="nav-icon fas fa-flask"></i>
                     <p>
                         @lang('Doctors')
@@ -54,29 +62,38 @@ $roleName = Auth::user()->getRoleNames();
                     </p>
                 </a>
                 <ul class="nav nav-treeview">
+                    @canany(['doctor-detail-read', 'doctor-detail-create', 'doctor-detail-update', 'doctor-detail-delete'])
                    <li class="nav-item">
                         <a href="{{ route('doctor-details.index') }}" class="nav-link @if($c == 'doctor-details') active @endif">
                             <i class="nav-icon fas fa-user-md"></i>
                             <p>@lang('Doctors List')</p>
                         </a>
                     </li>
-               
+                    @endcanany
 
+                    @canany(['doctor-schedule-read', 'doctor-schedule-create', 'doctor-schedule-update', 'doctor-schedule-delete'])
                     <li class="nav-item">
                         <a href="{{ route('doctor-schedules.index') }}" class="nav-link @if($c == 'doctor-schedules') active @endif">
                             <i class="nav-icon fas fa-calendar-alt"></i>
                             <p>@lang('Doctor Schedule')</p>
                         </a>
                     </li>
-           
+                    @endcanany
                 </ul>
             </li>
+            @endcanany
 
 
 
-             
-                <li class="nav-item has-treeview @if($c == 'hospital-inventory' || $c == 'inventory-categories' || $c == 'inventory-allotment') menu-open @endif">
-                    <a href="javascript:void(0)" class="nav-link @if($c == 'hospital-inventory' || $c == 'inventory-categories' || $c == 'inventory-allotment') active @endif">
+
+
+         
+            @canany(['inventory-category-read', 'inventory-category-create', 'inventory-category-update', 'inventory-category-delete','inventory-read', 'inventory-create', 'inventory-update', 'inventory-delete','inventory-allotment-read', 'inventory-allotment-create', 'inventory-allotment-update', 'inventory-allotment-delete'])
+            {{-- @php
+            echo "2"
+        @endphp --}}
+            <li class="nav-item has-treeview @if($c == 'hospital-inventory' || $c == 'inventory-category' || $c == 'inventory-allotment') menu-open @endif">
+                    <a href="javascript:void(0)" class="nav-link @if($c == 'hospital-inventory' || $c == 'inventory-category' || $c == 'inventory-allotment') active @endif">
                         <i class="nav-icon fas fa-flask"></i>
                         <p>
                             @lang('Inventory')
@@ -84,27 +101,77 @@ $roleName = Auth::user()->getRoleNames();
                         </p>
                     </a>
                     <ul class="nav nav-treeview">
+                        @canany(['inventory-read', 'inventory-create', 'inventory-update', 'inventory-delete'])
                 <li class="nav-item">
-                    <a href="{{ route('hospital-inventory.index') }}" class="nav-link @if($c == 'hospital-departments') active @endif">
+                    <a href="{{ route('hospital-inventory.index') }}" class="nav-link @if($c == 'hospital-inventory') active @endif">
                         <i class="nav-icon fas fa-bezier-curve"></i>
                         <p>@lang('Inventory List')</p>
                     </a>
                 </li>
+                @endcanany
 
+                @canany(['inventory-category-read', 'inventory-category-create', 'inventory-category-update', 'inventory-category-delete'])
                 <li class="nav-item">
-                    <a href="{{ route('inventory-category.index') }}" class="nav-link @if($c == 'hospital-departments') active @endif">
+                    <a href="{{ route('inventory-category.index') }}" class="nav-link @if($c == 'inventory-category') active @endif">
                         <i class="nav-icon fas fa-bezier-curve"></i>
                         <p>@lang('Inventory Category')</p>
                     </a>
                 </li>
+                @endcanany
+                @canany(['inventory-allotment-read', 'inventory-allotment-create', 'inventory-allotment-update', 'inventory-allotment-delete'])
                 <li class="nav-item">
-                    <a href="{{ route('inventory-allotment.index') }}" class="nav-link @if($c == 'hospital-departments') active @endif">
+                    <a href="{{ route('inventory-allotment.index') }}" class="nav-link @if($c == 'inventory-allotment') active @endif">
                         <i class="nav-icon fas fa-bezier-curve"></i>
                         <p>@lang('Inventory Allotment')</p>
                     </a>
                 </li>
+                @endcanany
                     </ul>
                 </li>
+                @endcanany
+
+              
+
+
+
+
+{{-- uommmmmmmmmmm --}}
+@canany(['procedure-read', 'procedure-create', 'procedure-update', 'procedure-delete','procedure-category-read', 'procedure-category-create', 'procedure-category-update', 'procedure-category-delete'])
+<li class="nav-item has-treeview @if($c == 'procedure-index' || $c == 'procedurecategory-index') menu-open @endif">
+    <a href="javascript:void(0)" class="nav-link @if($c == 'procedure-index' || $c == 'procedurecategory-index' || $c == 'inventory-allotment') active @endif">
+        <i class="nav-icon fas fa-flask"></i>
+        <p>
+            @lang('Procedure')
+            <i class="right fas fa-angle-left"></i>
+        </p>
+    </a>
+    <ul class="nav nav-treeview">
+        @canany(['procedure-read', 'procedure-create', 'procedure-update', 'procedure-delete'])
+        <li class="nav-item">
+            <a href="{{ route('procedure-index') }}" class="nav-link @if($c == 'procedure-index') active @endif">
+                <i class="nav-icon fas fa-calendar-alt"></i>
+                <p>@lang('Procedure List')</p>
+            </a>
+        </li>
+        @endcanany
+   
+        @canany(['procedure-category-read', 'procedure-category-create', 'procedure-category-update', 'procedure-category-delete'])
+        <li class="nav-item">
+            <a href="{{ route('procedurecategory-index') }}" class="nav-link @if($c == 'procedurecategory-index') active @endif">
+                <i class="nav-icon fas fa-calendar-alt"></i>
+                <p>@lang('Procedure Category')</p>
+            </a>
+        </li>
+        @endcanany
+     
+
+    </ul>
+</li>
+@endcanany
+
+
+
+
                 @canany(['hospital-department-read', 'hospital-department-create', 'hospital-department-update', 'hospital-department-delete'])
                 <li class="nav-item">
                     <a href="{{ route('hospital-departments.index') }}" class="nav-link @if($c == 'hospital-departments') active @endif">
@@ -116,9 +183,9 @@ $roleName = Auth::user()->getRoleNames();
 
 
 
-
-            <li class="nav-item has-treeview @if($c == 'hospital-inventory' || $c == 'inventory-categories' || $c == 'inventory-allotment') menu-open @endif">
-                <a href="javascript:void(0)" class="nav-link @if($c == 'hospital-inventory' || $c == 'inventory-categories' || $c == 'inventory-allotment') active @endif">
+            @canany(['patient-detail-read', 'patient-detail-create', 'patient-detail-update', 'patient-detail-delete','patient-case-studies-read', 'patient-case-studies-create', 'patient-case-studies-update', 'patient-case-studies-delete'])
+            <li class="nav-item has-treeview @if($c == 'patient_details' || $c == 'patient_case_studies') menu-open @endif">
+                <a href="javascript:void(0)" class="nav-link @if($c == 'patient_details' || $c == 'patient_case_studies') active @endif">
                     <i class="nav-icon fas fa-flask"></i>
                     <p>
                         @lang('Patients')
@@ -147,6 +214,7 @@ $roleName = Auth::user()->getRoleNames();
            
                 </ul>
             </li>
+            @endcanany
 
 
              
@@ -200,9 +268,9 @@ $roleName = Auth::user()->getRoleNames();
                         </ul>
                     </li>
                 @endcanany
-                @canany(['account-header-read', 'account-header-create', 'account-header-update', 'account-header-delete', 'payment-read', 'payment-create', 'payment-update', 'payment-delete', 'invoice-read', 'invoice-create', 'invoice-update', 'invoice-delete', 'financial-report-read'])
-                    <li class="nav-item has-treeview @if($c == 'account-headers' || $c == 'invoices' || $c == 'payments' || $c == 'financial-reports') menu-open @endif">
-                        <a href="javascript:void(0)" class="nav-link @if($c == 'account-headers' || $c == 'invoices' || $c == 'payments' || $c == 'financial-reports') active @endif">
+                @canany(['account-header-read', 'account-header-create', 'account-header-update', 'account-header-delete', 'payment-read', 'payment-create', 'payment-update', 'payment-delete','paid-payment-read','paid-payment-delete','paid-payment-create'])
+                    <li class="nav-item has-treeview @if($c == 'account-headers' || $c == 'payments' || $c == 'paid-payment') menu-open @endif">
+                        <a href="javascript:void(0)" class="nav-link @if($c == 'account-headers' || $c == 'payments' || $c == 'paid-payment') active @endif">
                             <i class="nav-icon fas fa-hand-holding-usd"></i>
                             <p>
                                 @lang('Financial Activities')
@@ -218,14 +286,8 @@ $roleName = Auth::user()->getRoleNames();
                                     </a>
                                 </li>
                             @endcanany
-                            @canany(['invoice-read', 'invoice-create', 'invoice-update', 'invoice-delete'])
-                                <li class="nav-item">
-                                    <a href="{{ route('invoices.index') }}" class="nav-link @if($c == 'invoices') active @endif ">
-                                        <i class="fas fa-file-invoice-dollar"></i>
-                                        <p>@lang('Invoice')</p>
-                                    </a>
-                                </li>
-                            @endcanany
+                         
+
                             @canany(['payment-read', 'payment-create', 'payment-update', 'payment-delete'])
                                 <li class="nav-item">
                                     <a href="{{ route('payments.index') }}" class="nav-link @if($c == 'payments') active @endif ">
@@ -235,29 +297,68 @@ $roleName = Auth::user()->getRoleNames();
                                 </li>
                             @endcanany
 
+                            @canany(['paid-payment-read','paid-payment-delete','paid-payment-create'])
                             <li class="nav-item">
                                 <a href="{{ route('paid-payment.index') }}" class="nav-link @if($c == 'paid-payment') active @endif ">
                                     <i class="fas fa-money-check"></i>
                                     <p>@lang('Patient Payments')</p>
                                 </a>
                             </li>
-                            @canany(['financial-report-read'])
-                                <li class="nav-item">
-                                    <a href="{{ route('financial-reports.index') }}" class="nav-link @if($c == 'financial-reports') active @endif ">
-                                        <i class="fas fa-folder-open"></i>
-                                        <p>@lang('Report')</p>
-                                    </a>
-                                </li>
                             @endcanany
-                            <li class="nav-item">
-                                <a href="{{ route('doctor-reports.index') }}" class="nav-link @if($c == 'financial-reports') active @endif ">
-                                    <i class="fas fa-folder-open"></i>
-                                    <p>@lang('Doctor Reports')</p>
-                                </a>
-                            </li>
                         </ul>
                     </li>
                 @endcanany
+
+
+
+                {{-- @canany(['financial-report-read','daily-report-read','doctor-report-read','appointment-list-read']) --}}
+                <li class="nav-item has-treeview @if($c == 'dailyreport' || $c == 'financial-reports' || $c == 'doctor-reports' || $c == 'appointment-list') menu-open @endif">
+                    <a href="javascript:void(0)" class="nav-link @if($c == 'dailyreport' || $c == 'financial-reports' || $c == 'doctor-reports' || $c == 'appointment-list') active @endif">
+                        <i class="nav-icon fas fa-money-check"></i>
+                        <p>
+                            @lang('Reports')
+                            <i class="right fas fa-angle-left"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        {{-- @canany(['daily-report-read']) --}}
+                        <li class="nav-item">
+                            <a href="{{ route('dailyreport.index') }}" class="nav-link @if($c == 'dailyreport') active @endif ">
+                                <i class="fas fa-money-check"></i>
+                                <p>@lang('Daily Report')</p>
+                            </a>
+                        </li>
+                        {{-- @endcanany --}}
+
+                        @canany(['financial-report-read'])
+                            <li class="nav-item">
+                                <a href="{{ route('financial-reports.index') }}" class="nav-link @if($c == 'financial-reports') active @endif ">
+                                    <i class="fas fa-folder-open"></i>
+                                    <p>@lang('Financial Report')</p>
+                                </a>
+                            </li> 
+                        @endcanany
+                        {{-- @canany(['doctor-report-read']) --}}
+                        <li class="nav-item">
+                            <a href="{{ route('doctor-reports.index') }}" class="nav-link @if($c == 'doctor-reports') active @endif ">
+                                <i class="fas fa-folder-open"></i>
+                                <p>@lang('Doctor Reports')</p>
+                            </a>
+                        </li>
+                        {{-- @endcanany --}}
+                        @canany(['appointment-list-read'])
+                        <li class="nav-item">
+                            <a href="{{ route('appointment-list.index') }}" class="nav-link @if($c == 'appointment-list') active @endif ">
+                                <i class="fas fa-folder-open"></i>
+                                <p>@lang('Appointment List')</p>
+                            </a>
+                        </li>
+                        @endcanany
+                    </ul>
+                </li>
+            {{-- @endcanany --}}
+
+
                 @canany(['front-end-read', 'front-end-create', 'front-end-update', 'front-end-delete'])
                     <li class="nav-item">
                         <a href="{{ route('front-ends.index') }}" class="nav-link @if($c == 'front-ends') active @endif">
@@ -340,9 +441,9 @@ $roleName = Auth::user()->getRoleNames();
                         </ul>
                     </li>
                 @endcanany
-                @canany(['role-read', 'role-create', 'role-update', 'role-delete', 'user-read', 'user-create', 'user-update', 'user-delete', 'smtp-read', 'smtp-create', 'smtp-update', 'smtp-delete','company-read', 'company-create', 'company-update', 'company-delete', 'currencies-read', 'currencies-create', 'currencies-update', 'currencies-delete','tax-rate-read', 'tax-rate-create', 'tax-rate-update', 'tax-rate-delete'])
-                    <li class="nav-item has-treeview @if($c == 'roles' || $c == 'users' || $c == 'apsetting' || $c == 'smtp-configurations' || $c == 'general' || $c == 'currency' || $c == 'tax' ) menu-open @endif">
-                        <a href="javascript:void(0)" class="nav-link @if($c == 'roles' || $c == 'users' || $c == 'apsetting' || $c == 'smtp-configurations' || $c == 'general' || $c == 'currency' || $c == 'tax'  ) active @endif">
+                @canany(['uom-read','uom-create','uom-update','uom-delete','role-read', 'role-create', 'role-update', 'role-delete', 'user-read', 'user-create', 'user-update', 'user-delete', 'smtp-read', 'smtp-create', 'smtp-update', 'smtp-delete','company-read', 'company-create', 'company-update', 'company-delete', 'currencies-read', 'currencies-create', 'currencies-update', 'currencies-delete','tax-rate-read', 'tax-rate-create', 'tax-rate-update', 'tax-rate-delete'])
+                    <li class="nav-item has-treeview @if($c == 'roles' || $c == 'uom-index' || $c == 'users' || $c == 'apsetting' || $c == 'smtp-configurations' || $c == 'general' || $c == 'currency' || $c == 'tax' ) menu-open @endif">
+                        <a href="javascript:void(0)" class="nav-link @if($c == 'roles' || $c == 'uom_index'  || $c == 'users' || $c == 'apsetting' || $c == 'smtp-configurations' || $c == 'general' || $c == 'currency' || $c == 'tax'  ) active @endif">
                             <i class="nav-icon fa fa-cogs"></i>
                             <p>
                                 @lang('Settings')
@@ -357,6 +458,15 @@ $roleName = Auth::user()->getRoleNames();
                                         <p>@lang('Role Management')</p>
                                     </a>
                                 </li>
+                            @endcanany
+
+                            @canany(['uom-read', 'uom-create', 'uom-update', 'uom-delete'])
+                            <li class="nav-item">
+                                <a href="{{ route('uom-index') }}" class="nav-link @if($c == 'uom-index') active @endif">
+                                    <i class="nav-icon fas fa-user-md"></i>
+                                    <p>@lang('UOM')</p>
+                                </a>
+                            </li>
                             @endcanany
                             @canany(['user-read', 'user-create', 'user-update', 'user-delete'])
                                 <li class="nav-item">

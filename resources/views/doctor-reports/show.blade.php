@@ -56,9 +56,9 @@
                                 <th>@lang('Doctor name')</th>
                                 <th>@lang('Appointments')</th>
                                 <th>@lang('Payments')</th>
-                                <th>@lang('paid')</th>
+                                {{-- <th>@lang('paid')</th> --}}
                                 {{-- <th>@lang('Paid')</th> --}}
-                                <th>@lang('Unpaid')</th>
+                                {{-- <th>@lang('Unpaid')</th> --}}
                                 <th>@lang('Doctor Share')</th>
                                 <th>@lang('Share Percentage')</th>
                                 <th>@lang('Status')</th>
@@ -68,17 +68,20 @@
                         </thead>
                         <tbody>
                          @foreach ($payments as $item)
-
+                            
                                     <tr>
+                                        {{-- @php
+                                        dd($item);
+                                        @endphp --}}
                                     <td>{{ $item->doctor->name }}</td>
                                     <td>{{ $item->appointment_id }}</td>
                                     <td>{{ $item->payment }}</td>
                                     {{-- @if ($item->status == '1') --}}
-                                    <td>{{ $item->paid }}</td>
+                                    {{-- <td>{{ $item->paid }}</td> --}}
                                     {{-- @endif --}}
-                                    <td>{{ $item->unpaid }}</td>
-                                    <td>{{ (($item->doctor->doctor_share /100 ) * $item->payment); }}</td>
-                                    <td>{{ $item->doctor->doctor_share }}%</td>
+                                    {{-- <td>{{ $item->unpaid }}</td> --}}
+                                    <td>{{ (($item->doc_share->doctor_share /100 ) * $item->payment); }}</td>
+                                    <td>{{ $item->doc_share->doctor_share }}%</td>
                                     @if ($item->status == '1')
                                     <td>{{"PAID"}}</td>
                                     @else
@@ -89,7 +92,7 @@
                                         {{-- <a href="#" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp; --}}
                                          {{-- <a href="#" data-href="{{ route('paid-payment.destroy',$payment) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="modal" data-target="#myModal" title="@lang('Delete')"><i class="fa fa-trash ambitious-padding-btn"></i></a> --}}
                                          @if ($item->status == '1')
-                                         <a href="#"  data-toggle="tooltip" title="DONE">DONE</a>
+                                         {{-- <a href="#"  data-toggle="tooltip" title="DONE">DONE</a> --}}
                                          @else
                                          <a href="{{route('singlepayments', [ $item->id])}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('Mark as paid')"><i class="fa fas fa-hand-holding-usd ambitious-padding-btn"></i></a>&nbsp;&nbsp;
                                          @endif
@@ -97,6 +100,7 @@
                                     
                                     </td>
                                 </tr>
+                              
                             @endforeach
                         </tbody>
                     </table>

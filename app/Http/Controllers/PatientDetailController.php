@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Exports\UserExport;
 use Spatie\Permission\Models\Role;
 use App\Models\User;
+use App\Models\PatientAppointment;
+use App\Models\Invoice;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -103,6 +105,10 @@ class PatientDetailController extends Controller
             $userData['date_of_birth'] = Carbon::parse($request->date_of_birth);
         }
 
+        if ($request->cnic) {
+            $userData['cnic'] = $request->cnic;
+        }
+
         DB::transaction(function () use ($userData) {
             $user = User::create($userData);
             $role = Role::where('name', 'Patient')->first();
@@ -123,7 +129,15 @@ class PatientDetailController extends Controller
         if (auth()->user()->hasRole('Patient') && auth()->id() != $patientDetail->id)
             return redirect()->route('dashboard');
 
-        return view('patient-detail.show', compact('patientDetail'));
+            $patient_id = $patientDetail->id;
+            $patientappointments = PatientAppointment::where('user_id',$patient_id)->get();
+            // $followup = PatientAppointment::where('user_id',$patient_id)->where('folloup_date')->get();
+            
+            $patientinvoices = Invoice::where('user_id',$patient_id)->get();
+            // dd(  $patientappointments);
+        return view('patient-detail.show', compact('patientDetail','patientappointments','patientinvoices'));
+
+       
     }
 
     /**
@@ -157,6 +171,9 @@ class PatientDetailController extends Controller
 
         if ($request->date_of_birth)
             $userData['date_of_birth'] = Carbon::parse($request->date_of_birth);
+
+            if ($request->cnic)
+            $userData['cnic'] = $request->cnic;
 
         DB::transaction(function () use ($patientDetail, $userData) {
             $patientDetail->update($userData);

@@ -89,6 +89,7 @@
                         <tbody>
                             @foreach ($paidpayments as $payment)
                             @if(isset($payment->user))
+                            @if(isset($payment->doctor))
                                 <tr>
                                     <td>{{ $payment->id }}</td>
                                     <td>{{$currency->symbol. ' '}}{{ $payment->payment }}</td>
@@ -96,20 +97,26 @@
                                     <td>{{ $payment->user->name}}</td>
                                   
 
-                                    <td> <a class="text-dark" href="{{ route('patient-appointments.show', $payment->appointment_id) }}">{{ $payment->appointment_id}}</a></td>
+                                    <td>
+                                        @can('paid-payment-read')
+                                         <a class="" href="{{ route('patient-appointments.show', $payment->appointment_id) }}">{{ $payment->appointment_id}}</a>
+                                         @endcan
+                                        </td>
                                     <td>{{ $payment->collected->name }}</td>
                                     
                                                                <td>
+                                         @can('paid-payment-read')
                                         <a href="{{ route('paid-payment.show', $payment) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp;
-                                       
-                                        {{-- @can('payment-delete') --}}
+                                        @endcan
+                                        @can('paid-payment-delete')
                                             <a href="#" data-href="{{ route('paid-payment.destroy',$payment) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="modal" data-target="#myModal" title="@lang('Delete')"><i class="fa fa-trash ambitious-padding-btn"></i></a>
-                                        {{-- @endcan --}}
+                                        @endcan
 
           {{-- <a class=" btn btn-danger" onclick="return confirm('Are you sure?')" href = "{{ route('deletepaidpayments',$payment ['id'])}}">delete</a><br> --}}
 
                                     </td>
                                 </tr>
+                                @endif
                                 @endif
                             @endforeach
                         </tbody>

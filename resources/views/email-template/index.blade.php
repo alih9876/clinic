@@ -4,7 +4,7 @@
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
-                @can('sms-template-create')
+                @can('email-template-create')
                     <h3><a href="{{ route('email-templates.create') }}" class="btn btn-outline btn-info">+ @lang('Email Template')</a>
                         <span class="pull-right"></span>
                     </h3>

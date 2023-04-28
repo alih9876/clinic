@@ -32,13 +32,14 @@
             <div class="card-body">
                 <form class="form-material form-horizontal" action="{{ route('invoices.store') }}" method="POST">
                     @csrf
+                    {{-- @if($hospitalInventory->type=="Fixed") selected @endif --}}
                     <div class="row">
-                        <div class="col-md-4">
+                        <div class="col-md-3">
                             <div class="form-group">
                                 <label for="user_id">@lang('Select Patient') <b class="ambitious-crimson">*</b></label>
                                 <select name="user_id" id="user_id" class="form-control custom-width-100 select2 @error('user_id') is-invalid @enderror" required>
                                     <option value="">--@lang('Select')--</option>
-                                    @foreach($patients as $patient) {
+                                    @foreach($patients as $patient)
                                         <option value="{{ $patient->id }}" @if($patient->id == old('user_id')) selected @endif>{{ $patient->id.'. '.$patient->name }}</option>
                                     @endforeach
                                 </select>
@@ -49,23 +50,39 @@
                                 @enderror
                             </div>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-md-3">
                             <div class="form-group">
-                                <label for="insurance_id">@lang('Select Insurance')</label>
-                                <select name="insurance_id" id="insurance_id" class="form-control custom-width-100 select2 @error('insurance_id') is-invalid @enderror">
+                                <label for="doctor_id">@lang('Select Doctor')<b class="ambitious-crimson">*</b></label>
+                                <select name="doctor_id" id="doctor_id" class="form-control custom-width-100 select2 @error('doctor_id') is-invalid @enderror" required>
                                     <option value="">--@lang('Select')--</option>
-                                    @foreach($insurances as $insurance) {
-                                        <option value="{{ $insurance->id }}" @if($insurance->id == old('insurance_id')) selected @endif>{{ $insurance->id.'. '.$insurance->name }}</option>
+                                    @foreach($doctors as $doctor)
+                                        <option value="{{ $doctor->id }}" @if($doctor->id == old('doctor_id')) selected @endif>{{ $doctor->id.'. '.$doctor->name }}</option>
                                     @endforeach
                                 </select>
-                                @error('insurance_id')
+                                @error('doctor_id')
                                     <div class="invalid-feedback">
                                         {{ $message }}
                                     </div>
                                 @enderror
                             </div>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="doctor_id">@lang('Select Appointment')<b class="ambitious-crimson"></b></label>
+                                <select name="appointment_id" id="appointment_id" class="form-control custom-width-100 select2 @error('appointment_id') is-invalid @enderror" >
+                                    <option value="">--@lang('Select')--</option>
+                                    @foreach($appointment as $appointments)
+                                        <option value="{{ $appointments->id }}" @if($id==$appointments->id) selected @endif>{{ $appointments->id}}</option>
+                                    @endforeach
+                                </select>
+                                @error('doctor_id')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+                        </div>
+                        <div class="col-md-3">
                             <div class="form-group">
                                 <label>@lang('Invoice Date') <b class="ambitious-crimson">*</b></label>
                                 <input type="text" name="invoice_date" id="invoice_date" class="form-control flatpickr @error('invoice_date') is-invalid @enderror" placeholder="@lang('Invoice Date')" value="{{ old('invoice_date', date('Y-m-d')) }}" required>
@@ -83,15 +100,16 @@
                                 <table id="t1" class="table">
                                     <thead>
                                         <tr>
-                                            <th scope="col" class="custom-th-width-20">@lang('Account Name')</th>
-                                            <th scope="col" class="custom-th-width-25">@lang('Description')</th>
-                                            <th scope="col">@lang('Quantity')</th>
+                                            <th scope="col" class="custom-th-width-20">Item Type</th>
+                                            <th scope="col" class="custom-th-width-20">Items</th>
+                                            <th scope="col" class="custom-th-width-12">Available</th>
+                                            <th scope="col" class="custom-th-width-15">@lang('Quantity')</th>
                                             <th scope="col" class="custom-th-width-15">@lang('Price')</th>
                                             <th scope="col" class="custom-th-width-15">@lang('Sub Total')</th>
                                             <th scope="col" class="custom-white-space">@lang('Add / Remove')</th>
                                         </tr>
                                     </thead>
-                                    <tbody>
+                                    {{-- <tbody>
                                         @if (old('account_name'))
                                             @foreach (old('account_name') as $key => $value)
                                                 <tr>
@@ -122,28 +140,54 @@
                                                 </tr>
                                             @endforeach
                                         @endif
-                                    </tbody>
+                                    </tbody> --}}
+                                  
                                     <tbody id="invoice">
                                         <tr>
                                             <td>
-                                                <select name="account_name[]" class="form-control select2" required>
-                                                    <option value="">--@lang('Select')--</option>
-                                                    @foreach ($accountHeaders as $accountHeader)
-                                                        <option value="{{ $accountHeader->name }}">{{ $accountHeader->name }}</option>
-                                                    @endforeach
+                                                <select  id="account_name_0" data-id="0" name="account_name[]" class="form-control account_name" required>
+                                                    <option value="">Select</option>
+                                                    <option value="Procedures">Procedures</option>
+                                                    <option value="Inventories">Inventories</option>
                                                 </select>
                                             </td>
                                             <td>
-                                                <textarea name="description[]" class="form-control" rows="1" placeholder="@lang('Description')"></textarea>
+                                                <input  id="check" type="hidden"  name="check" class="form-control check" value="">
+                                                <select style="width: 80%" id="procedure_id_0" data-id="0" name="procedure_id[]" class="form-control custom-width-50 procedure_id procedure_id_0">
+                                                    <option value="">Select</option>
+                                                    {{-- <option value="0">Procedures</option>
+                                                    <option value="1">Inventories</option> --}}
+                                                </select>
+                                                <select style="width: 80%" id="in_id_0" data-id="0" name="in_id[]" class="form-control custom-width-50 in_id in_id_0">
+                                                    <option value="">Select</option>
+                                                    {{-- <option value="0">Procedures</option>
+                                                    <option value="1">Inventories</option> --}}
+                                                </select>
+                                                
+                                            </td>
+
+                                            
+                                            <td>
+                                                <input  id="check_consume_0" type="text"  name="check_consume[]" class="form-control check_consume_0" value="" readonly> 
+                                            </td>
+                                            {{-- <td>
+                                               
+                                                
+                                            </td> --}}
+                                            <td>
+                                            
+                                                <input data_id="0"  id="quantity_0" type="number" step=".01" name="quantity[]" class="form-control quantity quantity_0" value="" placeholder="@lang('Quantity')" required>
+                                                <input  id="uom_0" type="text" step=".01" name="uom[]" class="form-control uom_0" value="" disabled>
+                                                {{-- <label style="display:inline">a</label> --}}
+                                        
                                             </td>
                                             <td>
-                                                <input type="number" step=".01" name="quantity[]" class="form-control quantity" value="" placeholder="@lang('Quantity')" required>
+                                              
+                                                <input id="price_0" type="number" step=".01" name="price[]" class="form-control price price_0" value="" placeholder="@lang('Price')" required>
+                                             
                                             </td>
                                             <td>
-                                                <input type="number" step=".01" name="price[]" class="form-control price" value="" placeholder="@lang('Price')" required>
-                                            </td>
-                                            <td>
-                                                <input type="number" step=".01" name="sub_total[]" class="form-control sub_total" value="0.00" placeholder="@lang('Sub Total')" readonly>
+                                                <input id="sub_total_0" type="number" step=".01" name="sub_total[]" class="form-control sub_total" value="0.00" placeholder="@lang('Sub Total')" readonly>
                                             </td>
                                             <td>
                                                 <button type="button" class="btn btn-info m-add"><i class="fas fa-plus"></i></button>
@@ -153,15 +197,15 @@
                                     </tbody>
                                     <tbody>
                                         <tr>
-                                            <td colspan="3"></td>
+                                            <td colspan="5"></td>
                                             <td class="ambitious-right">@lang('Total')</td>
                                             <td>
-                                                <input type="number" step=".01" name="total" class="form-control total" value="{{ old('total', '0.00') }}" placeholder="@lang('Total')" readonly>
+                                                <input id="total" type="number" step=".01" name="total" class="form-control total" value="{{ old('total', '0.00') }}" placeholder="@lang('Total')" readonly>
                                             </td>
                                             <td></td>
                                         </tr>
                                         <tr>
-                                            <td colspan="2"></td>
+                                            <td colspan="4"></td>
                                             <td class="text-right">@lang('Discount')</td>
                                             <td class="text-right">
                                                 <div class="input-group">
@@ -176,7 +220,7 @@
                                             </td>
                                             <td></td>
                                         </tr>
-                                        <tr>
+                                        <tr hidden>
                                             <td colspan="2"></td>
                                             <td class="text-right">@lang('Vat')</td>
                                             <td class="text-right">
@@ -193,26 +237,26 @@
                                             <td></td>
                                         </tr>
                                         <tr>
-                                            <td colspan="3"></td>
+                                            <td colspan="5"></td>
                                             <td class="ambitious-right">@lang('Grand Total')</td>
                                             <td>
-                                                <input type="number" step=".01" name="grand_total" class="form-control grand_total" value="{{ old('grand_total', '0.00') }}" placeholder="@lang('Grand Total')" readonly>
+                                                <input id="grand_total" type="number" step=".01" name="grand_total" class="form-control grand_total" value="{{ old('grand_total', '0.00') }}" placeholder="@lang('Grand Total')" readonly>
                                             </td>
                                             <td></td>
                                         </tr>
                                         <tr>
-                                            <td colspan="3"></td>
-                                            <td class="ambitious-right">@lang('Paid')</td>
+                                            <td colspan="5"></td>
+                                            <td class="ambitious-right">@lang('Paid')<b class="ambitious-crimson">*</b></td>
                                             <td>
-                                                <input type="number" step=".01" name="paid" class="form-control paid" value="{{ old('paid') }}" placeholder="@lang('Paid')">
+                                                <input type="number" step=".01" name="paid" class="form-control paid" value="{{ old('paid') }}" placeholder="@lang('Paid')" required>
                                             </td>
                                             <td></td>
                                         </tr>
                                         <tr>
-                                            <td colspan="3"></td>
+                                            <td colspan="5"></td>
                                             <td class="ambitious-right">@lang('Due')</td>
                                             <td>
-                                                <input type="number" step=".01" name="due" class="form-control due" value="{{ old('due') }}" placeholder="@lang('Due')" readonly>
+                                                <input id="due" type="number" step=".01" name="due" class="form-control due" value="{{ old('due') }}" placeholder="@lang('Due')" readonly>
                                             </td>
                                             <td></td>
                                         </tr>

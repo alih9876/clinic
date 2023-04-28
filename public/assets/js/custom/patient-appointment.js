@@ -1,4 +1,69 @@
 $(document).ready(function() {
+$('.mr_no').hide();
+$('#record_check').hide();
+
+$("input[type=radio]").on("change", function() {
+    //check if radio is checked and value of checked one is `others`
+    ($(this).val() == "0") ? $(".mr_no").show(): $(".mr_no").hide()
+
+    if($(this).val() == "1"){
+        $('#name').val('');
+        $('#cnic').val('');
+        $('#age').val('');
+        $('#blood_group').val('');
+        $('#phone').val('');
+        $('#gender').val('');
+        $('#address').val('');
+        $('#record_check').hide();
+    }
+  })
+
+
+
+//   $(document).on('keyup', '#mr_no', function () {
+    $('#mr_no').keydown(function (e){
+        if (e.keyCode == 13) {
+    var val = $(this).val();
+    // alert(val);
+     $.ajax({
+              type: "post",
+              dataType: 'JSON',
+              url: '/patientdata',
+              headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+              data: {
+                // "_token": "{{ csrf_token() }}",
+              mr_no: val,
+            },
+              
+  
+              success: function (data) {
+                
+                  $('#name').val(data.name);
+                  $('#cnic').val(data.cnic);
+                  $('#age').val(data.age);
+                  $('#blood_group').val(data.blood_group);
+                  $('#phone').val(data.phone);
+                  $('#gender').val(data.gender);
+                  $('#address').val(data.address);
+                  $('#record_check').hide();
+              },
+              error: function(data) {
+                $('#name').val('');
+                $('#cnic').val('');
+                $('#age').val('');
+                $('#blood_group').val('');
+                $('#phone').val('');
+                $('#gender').val('');
+                $('#address').val('');
+                $('#record_check').html("No Record Found!!!");
+                $('#record_check').show();
+                // console.log('An error occurred.');
+                // console.log(xhr);
+              }
+          });
+        }
+  })
+
     // "use strict";
     $(document).on('change', '#doctor_id, #appointment_date', function() {
         let userId = $('#doctor_id').val();

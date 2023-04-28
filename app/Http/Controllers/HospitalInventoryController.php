@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 use App\Models\HospitalInventory;
 use App\Models\InventoryCategory;
+use App\Models\Uom;
 
 
 use Illuminate\Http\Request;
@@ -12,13 +13,13 @@ class HospitalInventoryController extends Controller
     /**
      * Constructor
      */
-    // function __construct()
-    // {
-    //     $this->middleware('permission:hospital-inventory-read|hospital-inventory-create|hospital-inventory-update|hospital-inventory-delete', ['only' => ['index','show']]);
-    //     $this->middleware('permission:hospital-inventory-create', ['only' => ['create','store']]);
-    //     $this->middleware('permission:hospital-inventory-update', ['only' => ['edit','update']]);
-    //     $this->middleware('permission:hospital-inventory-delete', ['only' => ['destroy']]);
-    // }
+    function __construct()
+    {
+        $this->middleware('permission:inventory-read|inventory-create|inventory-update|inventory-delete', ['only' => ['index','show']]);
+        $this->middleware('permission:inventory-create', ['only' => ['create','store']]);
+        $this->middleware('permission:inventory-update', ['only' => ['edit','update']]);
+        $this->middleware('permission:inventory-delete', ['only' => ['destroy']]);
+    }
 
     /**
      * Display a listing of the resource.
@@ -46,8 +47,9 @@ class HospitalInventoryController extends Controller
     public function create()
     {
         $data = InventoryCategory::all();
+        $Uom = Uom::all();
 
-        return view('hospital-inventory.create', ['data'=>$data]);
+        return view('hospital-inventory.create', ['data'=>$data,'Uom' => $Uom]);
     }
 
     /**
@@ -60,8 +62,16 @@ class HospitalInventoryController extends Controller
     {
         // $this->validation($request);
 
-        $data = $request->only(['name', 'quantity', 'category_id']);
+        $data = $request->only(['name','category_id']);
+    
         $data['company_id'] = session('company_id');
+        $data['quantity'] = 0;
+        $data['cost'] = 0;
+        $data['price'] = 0;
+        $data['type'] = $request->in_type;
+        $data['uom_id'] = $request->uom_id;
+        // dd($data);
+        // exit;
         HospitalInventory::create($data);
 
         return redirect()->route('hospital-inventory.index')->with('success', trans('inventory Created Successfully'));
@@ -87,9 +97,10 @@ class HospitalInventoryController extends Controller
     public function edit(HospitalInventory $hospitalInventory)
     {
         $data = InventoryCategory::all();
+        $Uom = Uom::all();
        
 
-        return view('hospital-inventory.edit',compact('hospitalInventory','data'));
+        return view('hospital-inventory.edit',compact('hospitalInventory','data','Uom'));
     }
 
     /**
@@ -103,7 +114,14 @@ class HospitalInventoryController extends Controller
     {
         $this->validation($request, $hospitalInventory->id);
         // $data = $request->all();
-        $data = $request->only(['name', 'quantity', 'category_id']);
+        $data = $request->only(['name', 'category_id']);
+        // $data['quantity'] = 0;
+        $data['cost'] = 0;
+        $data['price'] = 0;
+        $data['type'] = $request->in_type;
+        $data['uom_id'] = $request->uom_id;
+        // dd( $data);
+        // exit;
         $hospitalInventory->update($data);
         return redirect()->route('hospital-inventory.index')->with('success', trans('Inventory Updated Successfully'));
     }

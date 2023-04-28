@@ -23,7 +23,7 @@
 <!-- overlayScrollbars -->
 <script src="{{ asset('assets/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js') }}"></script>
 
-<script>
+{{-- <script>
 
     $(document).ready(function () {
     
@@ -42,7 +42,66 @@
 
     });
 })
-    </script>
+    </script> --}}
+
+    {{-- <script>
+
+        $(document).ready(function () {
+        
+        var event = @json($data);
+           
+        var calendar = $('#calendar').fullCalendar({
+            
+            editable:true,
+            header:{
+                left:'prev,next today',
+                center:'title',
+                right:'month,agendaWeek,agendaDay'
+            },
+            displayEventEnd: {
+                    month: true,
+                    basicWeek: true,
+                    "default": true
+                },
+        
+            navLinks: true, // can click day/week names to navigate views
+        editable: true,
+        eventLimit: true,
+            events: event,
+        
+            dayClick: function(date, allDay, jsEvent, view) {
+                  var eventsCount = 0;
+                 var date = date.format('YYYY-MM-DD');
+                  $('#calendar').fullCalendar('clientEvents', function(event) {
+                    var start = moment(event.start).format("YYYY-MM-DD");
+                    var end = moment(event.end).format("YYYY-MM-DD");
+                    if(date == start)
+                    {
+                      eventsCount++;
+                    }
+                  });
+        
+                  alert("Total Appointment= "+eventsCount);
+        },
+        eventClick: function(event){
+        var id = event.id;
+        
+        
+        
+        var url= "{{route('showevent', '') }}" +'/'+ id;
+        // method: "GET",
+        
+        window.location.href=url;
+        
+        
+        
+        }
+        
+        });
+        
+        })
+        </script>
+         --}}
 
 
 <script>
@@ -57,13 +116,7 @@
 
 
         $(".appointment_pickr").flatpickr({
-            enableTime: false,
-            dateFormat: "d-m-Y",
-        });
-
-        $(".followup_pickr").flatpickr({
-            enableTime: false,
-            dateFormat: "d-m-Y",
+            enableTime: false
         });
 
         $(".flatpickr-pick-time").flatpickr({

@@ -23,8 +23,57 @@
             <div class="card-body">
                 <form id="scheduleForm" class="form-material form-horizontal" action="{{ route('patient-appointments.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
+
+
                     <div class="row">
                         <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="name">@lang('Patient') <b class="ambitious-crimson">*</b></label>
+                                {{-- <div class="form-group input-group mb-3"> --}}
+
+                                    <!-- Group of default radios - option 1 -->
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="check" id="check1" value="1" checked>
+                                        <label class="form-check-label" style="margin-left: 20px" for="check1">
+                                          New
+                                        </label>
+                                      </div>
+                                      <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="check" id="check2" value="0" >
+                                        <label class="form-check-label" style="margin-left: 20px" for="check2">
+                                          Existing
+                                        </label>
+                                      </div>  
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="followup_id" name="followup_id" value="{{$id}}" class="form-control"  >
+                    <div class="row mr_no" >
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="name">@lang('MR_No/CNIC') <b class="ambitious-crimson">*</b></label>
+                                <div class="form-group input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-signature"></i></span>
+                                    </div>
+                                    <input type="text" id="mr_no" name="mr_no" style=" text-transform: uppercase;" value="{{ old('mr_no') }}" class="form-control @error('mr_no') is-invalid @enderror" placeholder="@lang('mr_no/CNIC')" >
+                                    
+                                    @error('mr_no')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{-- <div> --}}
+                        <p  id="record_check"  style=" text-transform: uppercase;" value="" class="text-danger">
+                        
+                    {{-- </div> --}}
+
+                    <div class="row">
+                        <div class="col-md-6">
                             <div class="form-group">
                                 <label for="name">@lang('Name') <b class="ambitious-crimson">*</b></label>
                                 <div class="form-group input-group mb-3">
@@ -40,6 +89,22 @@
                                 </div>
                             </div>
                         </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="cnic">@lang('Cnic') <b class="ambitious-crimson"></b></label>
+                                <div class="input-group mb-3">
+                                  
+                                    <input type="text" id="cnic" name="cnic" value="{{ old('cnic') }}" class="form-control @error('cnic') is-invalid @enderror" placeholder="@lang('Cnic')">
+                                    @error('cnic')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                     <div class="row">
                         <div class="col-md-12">
@@ -49,7 +114,7 @@
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fas fa-signature"></i></span>
                                     </div>
-                                    <input type="integer" id="name" name="age" value="{{ old('age') }}" class="form-control @error('age') is-invalid @enderror" placeholder="@lang('age')" required>
+                                    <input type="integer" id="name" name="age" value="{{ old('age') }}" class="form-control @error('age') is-invalid @enderror" placeholder="@lang('age')">
                                     @error('age')
                                         <div class="invalid-feedback">
                                             {{ $message }}
@@ -216,7 +281,7 @@
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="far fa-calendar-check"></i></span>
                                     </div>
-                                    <input type="text" name="followup_date" id="followup_date" class="form-control followup_pickr @error('followup_date') is-invalid @enderror" placeholder="@lang('Followup Date')" value="">
+                                    <input type="date" name="followup_date" id="followup_date" class="form-control followup_pickr @error('followup_date') is-invalid @enderror" placeholder="@lang('Followup Date')" value="">
                                     @error('followup_date')
                                         <div class="invalid-feedback">
                                             {{ $message }}

@@ -6,6 +6,8 @@ use App\Exports\PaymentExport;
 use App\Models\AccountHeader;
 use App\Models\Payment;
 use App\Models\Currency;
+use App\Models\Company;
+use App\Models\ApplicationSetting;
 use App\Models\paid_payment;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
@@ -27,6 +29,9 @@ class PaymentController extends Controller
         $currency = Currency::where('enabled',1)->first();
         return view('payments.index', compact('payments', 'accountHeaders','currency'));
     }
+
+
+    
 
     /**
      * Performs exporting
@@ -94,46 +99,31 @@ class PaymentController extends Controller
    
 
 
-    public function paymentsview($id)
+    public function paymentsview($id,$date_from,$date_to)
     {
         
-        $payments = paid_payment::where('doctor_id',$id)->get();
-    //  foreach($blog as $pay){
-    //     $pay->status=1;
-    //     $pay->paid=$pay->payment;
-    //     $pay->unpaid=0;
-    //     $pay->save();
-    // }
-       
-    //      $data = new Payment;
-
-    //      $accountHeader = AccountHeader::find(1);
-
-
-    //      $data->account_name=$accountHeader->name;
-    //      $data->account_type=$accountHeader->type;
-
-    //      $data->company_id=session('company_id');
-         
-    //      $data->receiver_id=$id;
-    //      $data->amount=$id;
-        
-    //      $data->payment_date=date('Y-m-d');
-
-    //      $blog2 = paid_payment::where('doctor_id',$id)->first();
-
-    //      $data->receiver_name=$blog2->doctor->name;
-
-    //      $totalpayments =  paid_payment::groupBy('doctor_id')
-    //     ->where('doctor_id', $id)
-    //     ->selectRaw('sum(paid) as paid, doctor_id')
-    //     ->first();
-
-       
-
-    //      $data->save();
-        // return redirect()->route('patient-appointments.index')->with('success', trans('Paid payment Created Successfully'));
+        // $payments = paid_payment::where('doctor_id',$id)->get();
+        $payments = paid_payment::where('doctor_id',$id)->where('invoice_id',null)
+        ->whereBetween('date',[$date_from, $date_to])
+        ->get();
+        // dd( $payments);
         return view('doctor-reports.show', compact('payments')); 
+    }
+
+
+    public function procedureview($id,$date_from,$date_to)
+    {
+        $company = Company::find(1);
+        if($company != null)
+        $company->setSettings();
+
+        $data = ApplicationSetting::where('id',1)->first();
+        // $doctor_id = $request->doctor_id;
+        $invoices = paid_payment::where('doctor_id',$id)->where('invoice_id','<>',null)
+        ->whereBetween('date',[$date_from, $date_to])
+        ->get();
+    // dd($invoices);
+        return view('doctor-reports.doctor-reports-invoice', compact('invoices','company','data','date_from','date_to')); 
     }
     
 
@@ -166,16 +156,26 @@ class PaymentController extends Controller
         ->selectRaw('sum(unpaid) as unpaid, doctor_id')
         ->first();
 
+        $actualpayment = $totalpayments->unpaid;
 
-        $data->amount=$totalpayments->unpaid;
+        $share = paid_payment::where('doctor_id',$id)->first();
+        $d_share = (($share->doctor->doctor_share /100 ) * $actualpayment); 
+// dd($d_share);
+// exit;
+        $data->amount=$d_share;
 
 
          $data->save();
 
          foreach($blog as $pay){
             $pay->status=1;
-            $pay->paid=$pay->payment;
+            $pay_share = (($share->doctor->doctor_share /100 ) * $pay->payment); 
+
+            $pay->paid=$pay_share;
             $pay->unpaid=0;
+
+            // dd($pay);
+            // exit;
             $pay->save();
         }
 
@@ -190,7 +190,9 @@ class PaymentController extends Controller
        
         $blog = paid_payment::where('id',$id)->first();
         $blog->status=1;
-        $blog->paid=$blog->payment;
+// dd($blog);
+        $pay_share = (($blog->doctor->doctor_share /100 ) * $blog->payment);
+        $blog->paid=$pay_share;
         $blog->unpaid=0;
         $blog->save();
         

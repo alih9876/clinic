@@ -14,6 +14,9 @@ class DoctorDetail extends Model
         'biography',
         'doctor_share',
         'doctor_fees',
+        'cnic',
+        'license_no',
+
     ];
 
     public function hospitalDepartment()
@@ -33,6 +36,16 @@ class DoctorDetail extends Model
     public function inventories()
     {
         return $this->hasMany(InventoryAllotment::class);
+    }
+
+    public function Invoice()
+    {
+        return $this->hasMany(Invoice::class);
+    }
+
+    public function doctor_details()
+    {
+        return $this->hasMany(paid_payment::class);
     }
 
     public function share()

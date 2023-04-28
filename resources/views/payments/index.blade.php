@@ -93,7 +93,9 @@
                                     <td>{{$currency->symbol}}{{ $payment->amount }}</td>
                                     <td>{{ date($companySettings->date_format ?? 'Y-m-d', strtotime($payment->payment_date)) }}</td>
                                     <td>
+                                        @can('payment-read')
                                         <a href="{{ route('payments.show', $payment) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp;
+                                        @endcan
                                         @can('payment-update')
                                             <a href="{{ route('payments.edit', $payment) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('Edit')"><i class="fa fa-edit ambitious-padding-btn"></i></a>&nbsp;&nbsp;
                                         @endcan

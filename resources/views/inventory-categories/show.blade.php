@@ -22,7 +22,7 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header">
-                    <h3 class="card-title">@lang('Department Info')</h3>
+                    <h3 class="card-title">@lang('Inventory Info')</h3>
                     @can('hospital-department-update')
                         <div class="card-tools">
                             {{-- <a href="{{ route('inventory-category.edit',$InventoryCategorys) }}" class="btn btn-info">@lang('Edit')</a> --}}

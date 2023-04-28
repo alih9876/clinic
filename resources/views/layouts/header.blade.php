@@ -46,7 +46,7 @@
             <?php
                 if(Auth::user()->photo == NULL)
                 {
-                    $photo = "assets/images/profile/male.png";
+                    $photo = "male.png";
                 } else {
                     $photo = Auth::user()->photo;
                     

@@ -16,7 +16,9 @@ class PatientAppointment extends Model
         'appointment_date',
         'problem',
         'status',
-        'payment'
+        'payment',
+        'followup_id',
+        'doctor_share'
     ];
 
     // user = patient
@@ -38,6 +40,16 @@ class PatientAppointment extends Model
     public function appointment_id()
     {
         return $this->hasMany(paid_payment::class,'appointment_id');
+    }
+
+    public function doc_share()
+    {
+        return $this->hasMany(paid_payment::class);
+    }
+
+    public function doct_share()
+    {
+        return $this->hasMany(paid_payment::class,'doctor_id');
     }
 
     public function appointment()

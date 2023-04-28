@@ -128,9 +128,18 @@ class DoctorDetailController extends Controller
         if ($request->date_of_birth)
             $userData['date_of_birth'] = Carbon::parse($request->date_of_birth);
 
+      
+
+          
+
+
         $doctorData = $request->only(['specialist', 'designation', 'biography','doctor_share','doctor_fees']);
         $doctorData['hospital_department_id'] = $request->hospital_department_id;
+        if ($request->cnic)
+        $doctorData['cnic'] = $request->cnic;
 
+        if ($request->license_no)
+        $doctorData['license_no'] = $request->license_no;   
         DB::transaction(function () use ($userData, $doctorData) {
             $user = User::create($userData);  
             $role = Role::where('name', 'Doctor')->first();
@@ -138,7 +147,8 @@ class DoctorDetailController extends Controller
             $user->companies()->attach(session('company_id'));
             $doctorData['user_id'] = $user->id;
             DoctorDetail::create($doctorData);
-            
+          
+            // dd( $doctorData);
         });
 
         return redirect()->route('doctor-details.index')->with('success', trans('Doctor Added Successfully'));
@@ -179,7 +189,7 @@ class DoctorDetailController extends Controller
     {
         $this->validation($request, $doctorDetail->user_id);
 
-        $userData = $request->only(['name', 'email', 'phone', 'address', 'gender', 'blood_group', 'status']);
+        $userData = $request->only(['name', 'email', 'phone', 'address', 'gender', 'blood_group', 'status','doctor_share']);
 
         if ($request->password)
             $userData['password'] = bcrypt($request->password);
@@ -192,6 +202,11 @@ class DoctorDetailController extends Controller
 
         $doctorData = $request->only(['specialist', 'designation', 'biography','doctor_share','doctor_fees']);
         $doctorData['hospital_department_id'] = $request->hospital_department_id;
+        if ($request->cnic)
+        $doctorData['cnic'] = $request->cnic;
+
+        if ($request->license_no)
+        $doctorData['license_no'] = $request->license_no; 
 
         DB::transaction(function () use ($userData, $doctorData, $doctorDetail) {
             $doctorDetail->user->update($userData);
@@ -235,7 +250,7 @@ class DoctorDetailController extends Controller
             'address' => ['nullable', 'string', 'max:1000'],
             'date_of_birth' => ['nullable', 'date'],
             'biography' => ['nullable', 'string', 'max:1000'],
-            'hospital_department_id' => ['required', 'exists:hospital_departments,id'],
+            // 'hospital_department_id' => ['required', 'exists:hospital_departments,id'],
             'status' => ['required', 'in:0,1']
         ]);
 

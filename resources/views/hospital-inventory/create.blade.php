@@ -44,7 +44,24 @@
                                 </div>
                             </div>
                         </div>
+
                         <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="name">Type<b class="ambitious-crimson">*</b></b></label>
+
+                                    <select name="in_type" id="in_type" class="form-control custom-width-100 generate_report_template @error('in_type') is-invalid @enderror" required>
+                                        <option value="">Select Inventory Type</option>
+                                       <option value="Fixed">Fixed</option>
+                                       <option value="Consumable">Consumable</option> 
+                                    </select>
+
+                                   
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label for="name">@lang('Quantity') </b></label>
@@ -61,7 +78,26 @@
                                     </div>
                                 </div>
                             </div>
+                        </div> --}}
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="name">Unit of measurement<b class="ambitious-crimson"></b></label>
+
+                                    <select name="uom_id" id="uom_id" class="form-control custom-width-100 generate_report_template @error('uom_id') is-invalid @enderror">
+                                        <option value="">Select Measurement</option>
+                                       @foreach ($Uom as $row)
+                                       <option value="{{$row->id}} ">{{$row->name}}</option>
+                                           
+                                       @endforeach
+                                       
+                                    </select>
+
+                                   
+                                </div>
+                            </div>
                         </div>
+
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">

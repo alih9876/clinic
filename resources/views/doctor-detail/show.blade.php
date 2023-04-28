@@ -19,9 +19,9 @@
         <div class="card card-primary card-outline">
             <div class="card-body box-profile">
                 <div class="text-center">
-                    <img class="profile-user-img img-fluid img-circle" src="{{ $doctorDetail->user->photo_url }}" alt="" />
+                    <img class="profile-user-img img-fluid img-circle" src="{{asset('/image/'.$doctorDetail->user->photo)}}" alt="" />
                 </div>
-                <h3 class="profile-username text-center">{{ $doctorDetail->user->name }}</h3>
+                <h3 class="profile-username text-center">{{$doctorDetail->user->name }}</h3>
                 <p class="text-muted text-center">{{ $doctorDetail->specialist }}</p>
             </div>
         </div>
@@ -138,6 +138,22 @@
                         </div>
                     </div>
 
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="cnic">@lang('Cnic')</label>
+                            <p>{{ $doctorDetail->cnic }}</p>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="license">@lang('License No.')</label>
+                            <p>{{ $doctorDetail->license_no }}</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
