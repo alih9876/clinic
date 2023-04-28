@@ -269,7 +269,7 @@ class PatientAppointmentController extends Controller
        $item = User::where('mr_no', $check)->first();
 
 
-       if($item->mr_no != null)
+       if(isset($item->mr_no) && $item->mr_no != null)
        {
         $data = $request->only(['user_id', 'name',  'appointment_date', 'problem' ,'appointment_slot' ,'sequence','start_time','end_time','payment','status','followup_id']);
        $data['doctor_id'] = $request->doctor_id;

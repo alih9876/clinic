@@ -234,8 +234,9 @@ class InvoiceController extends Controller
         
         $company = Company::find($invoice->company_id);
         $data = ApplicationSetting::where('id',1)->first();
+        $gst_tax = $data->gst_tax;
         $company->setSettings();
-        return view('invoices.show', compact('company', 'invoice','data'));
+        return view('invoices.show', compact('company', 'invoice','data','gst_tax'));
     }
 
     /**

@@ -90,6 +90,8 @@
                                                 <th scope="col" class="custom-th-width-25">Item Name</th>
                                                 <th scope="col">@lang('Quantity')</th>
                                                 <th scope="col">@lang('Price')</th>
+                                                <th scope="col">@lang('GST')({{($gst_tax)}}%)</th>
+                                                {{-- <th scope="col">@lang('Gst Total')</th> --}}
                                                 <th scope="col" class="custom-th-width-15">@lang('Sub Total')</th>
                                             </tr>
                                         </thead>
@@ -119,8 +121,10 @@
                                                      <td>{{ $invoiceItem->quantity }}</td>
                                                     {{-- @endif --}}
                                                   @endif
-                                                 
-                                                    <td>{{ $invoiceItem->price }}</td>
+                                                  {{-- <td>{{ $invoiceItem->price }}</td> --}}
+                                                  <td>{{ $invoiceItem->GstTotal }}</td>
+                                                  <td>{{ $invoiceItem->GstPrice }}</td>
+                                               
                                                     <td>{{ $invoiceItem->total }}</td>
                                                 </tr>
                                             @endforeach
@@ -139,7 +143,12 @@
                                             <tbody>
                                                 <tr>
                                                     <th>@lang('Total')</th>
-                                                    <td>{{ $invoice->total }}</td>
+                                                    {{-- <td>{{ $invoice->total }}</td> --}}
+                                                    <td>{{ $invoice->GstTotal }}</td>
+                                                </tr>
+                                                <tr>
+                                                    <th>@lang('GST')({{($gst_tax)}}%)</th>
+                                                    <td>{{ $invoice->GstPrice }}</td>
                                                 </tr>
                                                 @if($invoice->total_discount > 0)
                                                 <tr>
@@ -155,6 +164,11 @@
                                                     <th>@lang('Grand Total')</th>
                                                     <td>{{ $invoice->grand_total }}</td>
                                                 </tr>
+                                             
+                                                {{-- <tr>
+                                                    <th>@lang('Gst Total')</th>
+                                                    <td>{{ $invoice->GstTotal }}</td>
+                                                </tr> --}}
                                                 <tr>
                                                     <th>@lang('Paid')</th>
                                                     <td>{{ $invoice->paid }}</td>

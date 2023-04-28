@@ -54,6 +54,7 @@ class ApplicationSettingController extends Controller
         $this->validate($request,[
             'item_name' => 'required',
             'item_short_name' => 'required',
+            'gst_tax' => 'required',
             'company_name' => 'required',
             'time_zone' => 'required',
             'language' => 'required',
@@ -91,6 +92,7 @@ class ApplicationSettingController extends Controller
             'company_email' => $request->company_email,
             'language' => $request->language,
             'time_zone' => $request->time_zone,
+            'gst_tax' => $request->gst_tax,
             // 'logo' => $request->$logo_text,
             'favicon' => $favicon,
         ]);

@@ -25,6 +25,7 @@ class ApplicationSetting extends Model
         'company_email',
         'company_address',
         'developed_by',
+        'gst_tax',
         'developed_by_href',
         'developed_by_title',
         'developed_by_prefix',

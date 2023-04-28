@@ -36,5 +36,50 @@ class InvoiceItem extends Model
     }
 
 
+    public function getGstPriceAttribute()
+    {
+        // $share = $this->invoiceItems()->pluck('invoice_id');
+    $invoice_id = $this->id;
+            $invoice_item =  InvoiceItem::where('id', $invoice_id)
+            ->select('*')
+            ->first();
+        $original_price = $invoice_item->price;
+        $setting = ApplicationSetting::find(1);
+        $gst_tax = $setting->gst_tax;
+        if($gst_tax){
+            $temp = $gst_tax/100;
+            $gst_price = $temp*$original_price;
+        }
+        else{
+            return 0;
+        }
+
+        return $gst_price; 
+    }
+
+
+    public function getGstTotalAttribute()
+    {
+        // $share = $this->invoiceItems()->pluck('invoice_id');
+    $invoice_id = $this->id;
+            $invoice_item =  InvoiceItem::where('id', $invoice_id)
+            ->select('*')
+            ->first();
+        $original_price = $invoice_item->price;
+        $setting = ApplicationSetting::find(1);
+        $gst_tax = $setting->gst_tax;
+        if($gst_tax){
+            $temp = $gst_tax/100;
+            $gst_price = $temp*$original_price;
+            $gst_total = $original_price - $gst_price;
+        }
+        else{
+            return 0;
+        }
+
+        return $gst_total; 
+    }
+
+
     
 }
