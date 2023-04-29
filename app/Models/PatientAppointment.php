@@ -78,6 +78,29 @@ class PatientAppointment extends Model
     }
 
 
+    // public function getDoctorShareAttribute(){
+    //     $appointment_id = $this->id;
+    //     $patient_appointment =  PatientAppointment::where('id', $appointment_id)
+    //     ->select('*')
+    //     ->first();
+    //     $doc_shares = $patient_appointment->doctor_share;
+    //     // dd($doctor_shares);
+    //     $original_price = $patient_appointment->payment;
+    //     $setting = ApplicationSetting::find(1);
+    //     $gst_tax = $setting->gst_tax;
+     
+    //     if($doc_shares &&  $gst_tax){
+    //         $temp = $gst_tax/100;
+    //         $gst_price = $temp*$original_price;
+    //         $gst_total = $original_price - $gst_price;
+    //         $doc_share_per = $doctor_share/100;
+    //         $doctor_share =  $doc_share_per * $gst_total;
+    //     }
+    //     else{
+    //         return 0;
+    //     }
+    //     return $doctor_share;
+    // }
 
     public function getGstTotalAttribute()
     {

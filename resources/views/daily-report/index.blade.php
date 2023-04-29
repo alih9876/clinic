@@ -150,7 +150,8 @@
                                 if($value->procedure_id != null){
                                    
                                     // $doctor_share =  $value->procedure->doctor_share;
-                                    $som += ($value->doctor_share /100 ) * $value->total;
+                                    // $som += ($value->doctor_share /100 ) * $value->total;
+                                    $som += ($value->doctor_share /100 ) * $value->GstTotal;
                                     
                                 }
                             }
@@ -213,10 +214,11 @@
                             <td>{{ isset($currency) ? $currency->symbol : ""}}{{$paid->payment}}</td>
                             @php
                            
-                            $appointment_summ += ($paid->doc_share->doctor_share /100 ) * $paid->payment;
+                            $appointment_summ += ($paid->doc_share->doctor_share /100 ) * $paid->appointment_ids->GstTotal;
                             @endphp
                             
-                            <td>{{ isset($currency) ? $currency->symbol : ""}}{{ (($paid->doc_share->doctor_share /100 ) * $paid->payment); }}</td>
+                            {{-- <td>{{ isset($currency) ? $currency->symbol : ""}}{{ (($paid->doc_share->doctor_share /100 ) * $paid->payment); }}</td> --}}
+                            <td>{{ isset($currency) ? $currency->symbol : ""}}{{ (($paid->doc_share->doctor_share /100 ) * $paid->appointment_ids->GstTotal); }}</td>
                                                                          {{-- <td>{{ $item->doctor_details->doctor_share }}%</td> --}}
                            
                            
