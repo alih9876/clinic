@@ -58,7 +58,7 @@
                                             <th>@lang('Receiver Name')</th>
                                             <th>@lang('Date')</th>
                                             <th>@lang('Payment')</th>
-                                            <th>@lang('GST')({{($gst_tax)}}%)</th>
+                                            <th>@lang('GST')</th>
                                             <th>@lang('Grand Total')</th>
                                         </tr>
                                     </thead>
@@ -73,13 +73,13 @@
                                                 <td>{{ $credit->account_name }}</td>
                                                 <td>{{ $credit->receiver_name }}</td>
                                                 <td>{{ date($companySettings->date_format ?? 'Y-m-d', strtotime($credit->payment_date)) }}</td>
-                                                <td>{{ isset($credit->GstTotal) ?  $credit->GstTotal:0}}</td>
-                                                <td>{{ isset($credit->GstPrice) ?  $credit->GstPrice:0}}</td>
+                                                <td>{{ isset($credit->total_minus_gst) ?  $credit->total_minus_gst:0}}</td>
+                                                <td>{{ isset($credit->gst_price) ?  $credit->gst_price:0}}({{ $credit->gst_tax}}%)</td>
                                                 <td>{{ $credit->amount }}</td>
                                             </tr>
                                             @php
-                                                 $totalGst2 += isset($credit->GstTotal) ?  $credit->GstTotal:0;
-                                              $totalGstPrice2 += isset($credit->GstPrice) ?  $credit->GstPrice:0;
+                                                 $totalGst2 += isset($credit->total_minus_gst) ?  $credit->total_minus_gst:0;
+                                              $totalGstPrice2 += isset($credit->gst_price) ?  $credit->gst_price:0;
                                                 $totalCredit += $credit->amount;
                                             @endphp
                                         @endforeach
@@ -97,7 +97,7 @@
                                             <td></td>
                                             <td></td>
                                             <td></td>
-                                            <th>@lang('GST')({{($gst_tax)}}%)</th>
+                                            <th>@lang('GST')</th>
                                             <th>{{ $totalGstPrice2 }}</th>
                                         </tr>
 
@@ -123,7 +123,7 @@
                                             <th>@lang('Patient Name')</th>
                                             <th>@lang('Date')</th>
                                             <th>@lang('Payment')</th>
-                                            <th>@lang('GST')({{($gst_tax)}}%)</th>
+                                            <th>@lang('GST')</th>
                                             <th>@lang('Grand Total')</th>
                                         </tr>
                                     </thead>
@@ -138,13 +138,13 @@
                                                 <td>{{ $debits->account_name }}</td>
                                                 <td>{{ $debits->invoice->user->name }}</td>
                                                 <td>{{ date($companySettings->date_format ?? 'Y-m-d', strtotime($debits->invoice->invoice_date)) }}</td>
-                                                <td>{{ isset($debits->GstTotal) ?  $debits->GstTotal:0}}</td>
-                                                <td>{{ isset($debits->GstPrice) ?  $debits->GstPrice:0}}</td>
+                                                <td>{{ isset($debits->GstTotal) ?  $debits->total_minus_gst:0}}</td>
+                                                <td>{{ isset($debits->GstPrice) ?  $debits->gst_price:0}}({{$debits->gst_tax}}%)</td>
                                                 <td>{{ $debits->total }}</td>
                                             </tr>
                                             @php
-                                              $totalGst += isset($debits->GstTotal) ?  $debits->GstTotal:0;
-                                              $totalGstPrice += isset($debits->GstPrice) ?  $debits->GstPrice:0;
+                                              $totalGst += isset($debits->total_minus_gst) ?  $debits->total_minus_gst:0;
+                                              $totalGstPrice += isset($debits->gst_price) ?  $debits->gst_price:0;
                                                 $totalDebit += $debits->total;
                                             @endphp
                                         @endforeach
@@ -161,7 +161,7 @@
                                             <td></td>
                                             <td></td>
                                             <td></td>
-                                            <th>@lang('GST')({{($gst_tax)}}%)</th>
+                                            <th>@lang('GST')</th>
                                             <th>{{ $totalGstPrice }}</th>
                                         </tr>
                                         <tr>

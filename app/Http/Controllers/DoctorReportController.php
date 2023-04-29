@@ -396,10 +396,11 @@ $doctor_name='';
         $paid += $item->paid;
         $total += $item->total;
         $unpaid += $item->unpaid;
-        $gstprice += isset($item->invoice) ? $item->invoice->GstPrice:0;
-        $gsttotal += isset($item->invoice) ? $item->invoice->GstTotal:0;
+        $gstprice = isset($item->invoice) ? $item->invoice->GstPrice:0;
+        $gsttotal = isset($item->invoice) ? $item->invoice->GstTotal:0;
     //   $share += ($item->doctor_share /100 ) * $item->sum;
-      $share += ($item->doctor_share /100 ) *$item->invoice->GstTotal;
+    //   $share = ($item->doctor_share /100 ) *$item->invoice->GstTotal;
+      $share = ($item->doctor_share /100 ) *$item->invoice->GstTotal;
     
     // }
 }

@@ -156,7 +156,7 @@
                                     @endif
                                 </p>  --}}
                                 {{-- <p style="font-size: 20px">{{$currency->symbol}}{{ $patientAppointment->payment }}</p> --}}
-                                <span style="font-size:18px;" class="badge badge-pill">{{$currency->symbol}}{{ $patientAppointment->GstTotal }}</span>
+                                <span style="font-size:18px;" class="badge badge-pill">{{$currency->symbol}}{{ $patientAppointment->total_minus_gst }}</span>
                             </div>
                             </div>
                         </div>
@@ -164,7 +164,7 @@
                         <div class="row" style="bottom: 0;">
                             <div class="col-sm-12">
                                <div class="form-group">
-                               <label for="payment">@lang('GST')({{($gst_tax)}}%)</label>
+                               <label for="payment">@lang('GST')</label>
                                {{-- <p style="font-size: 20px">
                                    @if($patientAppointment->status == 1)
                                    <span class="badge badge-pill badge-success">@lang('Paid')</span>
@@ -173,7 +173,7 @@
                                    @endif
                                </p>  --}}
                                {{-- <p style="font-size: 20px">{{$currency->symbol}}{{ $patientAppointment->payment }}</p> --}}
-                               <span style="font-size:18px;" class="badge badge-pill">{{$currency->symbol}}{{ $patientAppointment->GstPrice }}</span>
+                               <span style="font-size:18px;" class="badge badge-pill">{{$currency->symbol}}{{ $patientAppointment->gst_price }}({{ $patientAppointment->gst_tax }}%)</span>
                            </div>
                            </div>
                        </div>

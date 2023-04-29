@@ -272,7 +272,8 @@ class PatientAppointmentController extends Controller
        if(isset($item->mr_no) && $item->mr_no != null)
        {
         $data = $request->only(['user_id', 'name',  'appointment_date', 'problem' ,'appointment_slot' ,'sequence','start_time','end_time','payment','status','followup_id']);
-       $data['doctor_id'] = $request->doctor_id;
+       
+        $data['doctor_id'] = $request->doctor_id;
         $id=$data['doctor_id'];
         $doctor = DoctorDetail::where('user_id',$id)->first();
        $data['doctor_share'] = $doctor->doctor_share;
@@ -281,6 +282,21 @@ class PatientAppointmentController extends Controller
         $data['start_time'] = $slots[1];
         $data['end_time'] = $slots[2];
         $data['sequence'] = $slots[0];
+        $da = ApplicationSetting::where('id',1)->first();
+        $gst_tax = $da->gst_tax;
+        $data['gst_tax'] = $gst_tax;
+        $temp = $gst_tax/100;
+        if($request->payment &&  $gst_tax){
+        $payment_price = $request->payment;
+        $gst_price = $temp*$payment_price;
+        $data['gst_price'] = $gst_price;
+        $data['total_minus_gst'] = $payment_price-$gst_price;
+        }
+        else{
+        $gst_price = 0;  
+        $data['gst_price'] = $gst_price;
+        $data['total_minus_gst'] = 0;
+        }
         // dd( $data);
         $appointment = PatientAppointment::create($data);
         $item = PatientAppointment::all()->last();
@@ -290,7 +306,9 @@ class PatientAppointmentController extends Controller
        
           $dat->payment=$item->payment;
           $dat->user_id=$item->user_id;
- 
+          $dat->gst_tax=$item->gst_tax;
+          $dat->gst_price=$item->gst_price;
+          $dat->total_minus_gst=$item->total_minus_gst;
           $dat->doctor_id=$item->doctor_id;
           
           $dat->appointment_id=$item->id;
@@ -323,6 +341,21 @@ class PatientAppointmentController extends Controller
         $data['start_time'] = $slots[1];
         $data['end_time'] = $slots[2];
         $data['sequence'] = $slots[0];
+        $da = ApplicationSetting::where('id',1)->first();
+        $gst_tax = $da->gst_tax;
+        $data['gst_tax'] = $gst_tax;
+        $temp = $gst_tax/100;
+        if($request->payment &&  $gst_tax){
+        $payment_price = $request->payment;
+        $gst_price = $temp*$payment_price;
+        $data['gst_price'] = $gst_price;
+        $data['total_minus_gst'] = $payment_price-$gst_price;
+        }
+        else{
+        $gst_price = 0;  
+        $data['gst_price'] = $gst_price;
+        $data['total_minus_gst'] = 0;
+        }
        
         DB::transaction(function () use ($userData, $data) {
            
@@ -351,7 +384,9 @@ class PatientAppointmentController extends Controller
          
             $dat->payment=$item->payment;
             $dat->user_id=$item->user_id;
-   
+            $dat->gst_tax=$item->gst_tax;
+            $dat->gst_price=$item->gst_price;
+            $dat->total_minus_gst=$item->total_minus_gst;
             $dat->doctor_id=$item->doctor_id;
             
             $dat->appointment_id=$item->id;

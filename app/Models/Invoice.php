@@ -20,6 +20,9 @@ class Invoice extends Model
         'grand_total',
         'paid',
         'due',
+        'gst_tax',
+        'gst_price',
+        'total_minus_gst',
         'doctor_details',
         'appointment_id',
     ];

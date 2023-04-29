@@ -18,6 +18,9 @@ class InvoiceItem extends Model
         'quantity',
         'price',
         'doctor_share',
+        'total_minus_gst',
+        'gst_tax',
+        'gst_price',
     ];
 
     public function invoice()

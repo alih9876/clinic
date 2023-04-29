@@ -12,6 +12,9 @@ class Payment extends Model
         'account_type',
         'payment_date',
         'receiver_name',
+        'gst_tax',
+        'gst_price',
+        'latest_minus_gst',
         'description',
         'amount'
     ];

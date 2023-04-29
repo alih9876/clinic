@@ -18,7 +18,10 @@ class PatientAppointment extends Model
         'status',
         'payment',
         'followup_id',
-        'doctor_share'
+        'doctor_share',
+        'total_minus_gst',
+        'gst_tax',
+        'gst_price',
     ];
 
     // user = patient

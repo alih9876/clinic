@@ -90,7 +90,7 @@
                                                 <th scope="col" class="custom-th-width-25">Item Name</th>
                                                 <th scope="col">@lang('Quantity')</th>
                                                 <th scope="col">@lang('Price')</th>
-                                                <th scope="col">@lang('GST')({{($gst_tax)}}%)</th>
+                                                <th scope="col">@lang('GST')</th>
                                                 {{-- <th scope="col">@lang('Gst Total')</th> --}}
                                                 <th scope="col" class="custom-th-width-15">@lang('Sub Total')</th>
                                             </tr>
@@ -122,8 +122,8 @@
                                                     {{-- @endif --}}
                                                   @endif
                                                   {{-- <td>{{ $invoiceItem->price }}</td> --}}
-                                                  <td>{{ $invoiceItem->GstTotal }}</td>
-                                                  <td>{{ $invoiceItem->GstPrice }}</td>
+                                                  <td>{{ $invoiceItem->total_minus_gst }}</td>
+                                                  <td>{{ $invoiceItem->gst_price }}({{$invoiceItem->gst_tax}}%)</td>
                                                
                                                     <td>{{ $invoiceItem->total }}</td>
                                                 </tr>

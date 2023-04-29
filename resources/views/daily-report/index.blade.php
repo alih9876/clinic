@@ -119,7 +119,7 @@
                                 <th>@lang('Patient')</th>
                                 <th>@lang('Doctor')</th>
                                 <th>@lang('Payment')</th>
-                                <th>@lang('GST')({{($gst_tax)}}%)</th>
+                                <th>@lang('GST')</th>
                                 <th>@lang('Sub Total')</th>
                                 <th>@lang('Doctor Share')</th>
                                 {{-- <th>@lang('Share Percentage')</th> --}}
@@ -148,10 +148,9 @@
                               // dd($a);
                             foreach ($a as $key => $value) {
                                 if($value->procedure_id != null){
-                                   
                                     // $doctor_share =  $value->procedure->doctor_share;
                                     // $som += ($value->doctor_share /100 ) * $value->total;
-                                    $som += ($value->doctor_share /100 ) * $value->GstTotal;
+                                    $som += $value->doctor_share /100  * $value->total_minus_gst;
                                     
                                 }
                             }
@@ -170,8 +169,8 @@
                                     <td>{{ isset($item->user) ? $item->user->name : ""}}</td>
                 
                                     <td>{{isset($item->doctor_details) ? $item->doctor_details->user->name : ""}}</td>
-                                    <td>{{ isset($currency) ? $currency->symbol : ""}}{{$item->GstTotal}}</td>
-                                    <td>{{ isset($currency) ? $currency->symbol : ""}}{{$item->GstPrice}}</td>
+                                    <td>{{ isset($currency) ? $currency->symbol : ""}}{{$item->total_minus_gst}}</td>
+                                    <td>{{ isset($currency) ? $currency->symbol : ""}}{{$item->gst_price}}({{$item->gst_tax}}%)</td>
                                     <td>{{ isset($currency) ? $currency->symbol : ""}}{{$item->grand_total}}</td>
                                     @php
                                     if($item->Share &&  $item->doctor_details != null){
@@ -209,8 +208,8 @@
                             <td>{{ isset($paid->user) ? $paid->user->name : ""}}</td>
         
                             <td>{{isset($paid->doctor_details->user) ? $paid->doctor_details->user->name : ""}}</td>
-                            <td>{{ isset($currency) ? $currency->symbol : ""}}{{ isset($paid->appointment_ids) ? $paid->GstTotal : ""}}</td>
-                            <td>{{ isset($currency) ? $currency->symbol : ""}}{{ isset($paid->appointment_ids) ? $paid->GstPrice : ""}}</td>
+                            <td>{{ isset($currency) ? $currency->symbol : ""}}{{ isset($paid->appointment_ids) ? $paid->total_minus_gst : ""}}</td>
+                            <td>{{ isset($currency) ? $currency->symbol : ""}}{{ isset($paid->appointment_ids) ? $paid->gst_price : ""}}({{$item->gst_tax}}%)</td>
                             <td>{{ isset($currency) ? $currency->symbol : ""}}{{$paid->payment}}</td>
                             @php
                            
@@ -218,7 +217,7 @@
                             @endphp
                             
                             {{-- <td>{{ isset($currency) ? $currency->symbol : ""}}{{ (($paid->doc_share->doctor_share /100 ) * $paid->payment); }}</td> --}}
-                            <td>{{ isset($currency) ? $currency->symbol : ""}}{{ (($paid->doc_share->doctor_share /100 ) * $paid->GstTotal); }}</td>
+                            <td>{{ isset($currency) ? $currency->symbol : ""}}{{ (($paid->doc_share->doctor_share /100 ) * $paid->total_minus_gst); }}</td>
                                                                          {{-- <td>{{ $item->doctor_details->doctor_share }}%</td> --}}
                            
                            

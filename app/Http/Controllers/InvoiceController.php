@@ -378,6 +378,20 @@ class InvoiceController extends Controller
                 $itemTotal = round(($request->quantity[$key] * $request->price[$key]), 2);
             $idd= $request->procedure_id[$key];
              $doctor_share = Procedure::where('id', $idd)->first();
+
+             $da = ApplicationSetting::where('id',1)->first();
+             $gst_tax = $da->gst_tax;
+             $temp = $gst_tax/100;
+             if($itemTotal &&  $gst_tax){
+             $payment_price = $itemTotal;
+             $gst_price = $temp*$payment_price;
+             $total_minus_gst = $payment_price-$gst_price;
+             }
+             else{
+             $gst_price = 0;  
+             $total_minus_gst = 0;
+             }
+
             //  dd($doctor_share->doctor_share);
                 $invoiceItems = [
                     'company_id' => session('company_id'),
@@ -387,6 +401,9 @@ class InvoiceController extends Controller
                     'procedure_id' => $request->procedure_id[$key],
                     'doctor_share' => $doctor_share->doctor_share,
                     'account_type' => 'Debit',
+                    'gst_tax' => $gst_tax,
+                    'gst_price' => $gst_price,
+                    'total_minus_gst' => $total_minus_gst,
                     'quantity' => round($request->quantity[$key], 2),
                     'price' => round($request->price[$key], 2),
                     'total' => round($itemTotal, 2),
@@ -406,6 +423,15 @@ class InvoiceController extends Controller
                 $totalDiscount = ($request->discount_percentage / 100) * $total;
             $grandTotal -= round($totalDiscount, 2);
 
+            if($grandTotal &&  $gst_tax){
+                $payment_price = $grandTotal;
+                $gst_price2 = $temp*$payment_price;
+                $total_minus_gst2 = $payment_price-$gst_price2;
+                }
+                else{
+                $gst_price2 = 0;  
+                $total_minus_gst2 = 0;
+            }
             // $totalVat = round($request->total_vat, 2);
             // if ($request->vat_percentage > 0)
             //     $totalVat = ($request->vat_percentage / 100) * $grandTotal;
@@ -414,6 +440,9 @@ class InvoiceController extends Controller
             $invoice->update([
                 'doctor_id' => $request->doctor_id,
                 'appointment_id' => $request->appointment_id,
+                'gst_tax' => $gst_tax,
+                'gst_price' => $gst_price2,
+                'total_minus_gst' => $total_minus_gst2,
                 'total' => round($total, 2),
                 'discount_percentage' => round($request->discount_percentage, 2),
                 'total_discount' => round($totalDiscount, 2),
@@ -666,6 +695,19 @@ class InvoiceController extends Controller
             $status = '0';
         }
         $status = 0;
+        $da = ApplicationSetting::where('id',1)->first();
+        $gst_tax = $da->gst_tax;
+        $temp = $gst_tax/100;
+        if($grandTotal &&  $gst_tax){
+        $payment_price = $grandTotal;
+        $gst_price3 = $temp*$payment_price;
+        $total_minus_gst3 = $payment_price-$gst_price3;
+        }
+        else{
+        $gst_price3 = 0; 
+        $total_minus_gst3 = 0; 
+        }
+
         $paid_data = [
             'user_id' => (int)$request->user_id,
            'doctor_id' => $request->doctor_id,
@@ -674,6 +716,9 @@ class InvoiceController extends Controller
            'payment' => $grandTotal,
            'collected_by' => auth()->user()->id,
            'paid' =>$request->paid,
+           'gst_tax' =>$gst_tax,
+           'gst_price' =>$gst_price3,
+           'total_minus_gst' =>$total_minus_gst3,
         //    'paid' => 0,
            'unpaid' =>$grandTotal - $request->paid,
            'status' => $status,
