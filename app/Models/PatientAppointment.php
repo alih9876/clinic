@@ -56,4 +56,49 @@ class PatientAppointment extends Model
     {
         return $this->hasOne(Prescription::class,'appointment_id');
     }
+
+    public function getGstPriceAttribute()
+    {
+    $appointment_id = $this->id;
+            $patient_appointment =  PatientAppointment::where('id', $appointment_id)
+            ->select('*')
+            ->first();
+        $original_price = $patient_appointment->payment;
+        $setting = ApplicationSetting::find(1);
+        $gst_tax = $setting->gst_tax;
+        if($gst_tax){
+            $temp = $gst_tax/100;
+            $gst_price = $temp*$original_price;
+        }
+        else{
+            return 0;
+        }
+
+        return $gst_price; 
+    }
+
+
+
+    public function getGstTotalAttribute()
+    {
+    $appointment_id = $this->id;
+            $patient_appointment =  PatientAppointment::where('id', $appointment_id)
+            ->select('*')
+            ->first();
+        $original_price = $patient_appointment->payment;
+        $setting = ApplicationSetting::find(1);
+        $gst_tax = $setting->gst_tax;
+        if($gst_tax){
+            $temp = $gst_tax/100;
+            $gst_price = $temp*$original_price;
+            $gst_total = $original_price - $gst_price;
+        }
+        else{
+            return 0;
+        }
+
+        return $gst_total; 
+    }
+
+
 }

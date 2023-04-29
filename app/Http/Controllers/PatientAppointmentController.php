@@ -614,8 +614,9 @@ public function calendar(){
             $company->setSettings();
             }
             $data = ApplicationSetting::where('id',1)->first();
+            $gst_tax = $data->gst_tax;
             $currency = Currency::where('enabled',1)->first();
-        return view('patient-appointment.show', compact('patientAppointment','company','data','currency'));
+        return view('patient-appointment.show', compact('patientAppointment','company','data','currency','gst_tax'));
     }
 
    public function showevent($id){
