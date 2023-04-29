@@ -137,35 +137,63 @@
                         </div>
                     </div>
 
-                    <div class="col-md-12" style="position: absolute; bottom: 150px; border:1px solid; height: 150px; width: 95%">
+                    <div class="col-md-12" style=" bottom: 150px; border:1px solid; height: 150px; width: 95%">
                         <div class="form-group">
                             <label for="problem" style="font-size: 16px">@lang('Remarks')</label>                  
                         </div>
                     </div>
 
 
-                        <div class="row" style="border-top: 1px solid black; position: absolute; bottom: 0;">
-                             <div class="col-sm-6">
+                        <div class="row" style="border-top: 1px solid black; bottom: 0;top:150px">
+                             <div class="col-sm-12">
                                 <div class="form-group">
                                 <label for="payment">@lang('Payment')</label>
-                                <p style="font-size: 20px">{{$currency->symbol}}{{ $patientAppointment->payment }}</p>
-                            </div>
-                            </div>
-                            <div class="col-sm-6">
-                               <label for="status">@lang('Status')</label>
-                                <p style="font-size: 20px">
+                                @if($patientAppointment->status == 1)
+                                <span class="badge badge-pill badge-success">@lang('Paid')</span>
+                                @else
+                                <span class="badge badge-pill badge-danger">@lang('Unpaid')</span>
+                                @endif
+                                {{-- <p style="font-size: 20px">
                                     @if($patientAppointment->status == 1)
                                     <span class="badge badge-pill badge-success">@lang('Paid')</span>
                                     @else
                                     <span class="badge badge-pill badge-danger">@lang('Unpaid')</span>
                                     @endif
-                                </p> 
+                                </p>  --}}
+                                {{-- <p style="font-size: 20px">{{$currency->symbol}}{{ $patientAppointment->payment }}</p> --}}
+                                <span style="font-size:18px;float:right" class="badge badge-pill">{{$currency->symbol}}{{ $patientAppointment->GstTotal }}</span>
                             </div>
-                           
-                            <div class="form-group">
-                                
                             </div>
                         </div>
+
+                        <div class="row" style="bottom: 0;">
+                            <div class="col-sm-12">
+                               <div class="form-group">
+                               <label for="payment">@lang('GST')({{($gst_tax)}}%)</label>
+                               {{-- <p style="font-size: 20px">
+                                   @if($patientAppointment->status == 1)
+                                   <span class="badge badge-pill badge-success">@lang('Paid')</span>
+                                   @else
+                                   <span class="badge badge-pill badge-danger">@lang('Unpaid')</span>
+                                   @endif
+                               </p>  --}}
+                               {{-- <p style="font-size: 20px">{{$currency->symbol}}{{ $patientAppointment->payment }}</p> --}}
+                               <span style="font-size:18px;float:right" class="badge badge-pill">{{$currency->symbol}}{{ $patientAppointment->GstPrice }}</span>
+                           </div>
+                           </div>
+                       </div>
+
+
+                       <div class="row" style="bottom: 0">
+                        <div class="col-sm-12">
+                           <div class="form-group">
+                            <label for="payment">@lang('Total')</label>
+                       
+                           <span style="font-size:18px;float:right" class="badge badge-pill">{{$currency->symbol}}{{ $patientAppointment->payment }}</span>
+                       </div>
+                       </div>
+                   </div>
+
 
                 </div>
             </div>
