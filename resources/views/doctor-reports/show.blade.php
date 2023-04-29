@@ -77,15 +77,26 @@
                                         @endphp --}}
                                     <td>{{ $item->doctor->name }}</td>
                                     <td>{{ $item->appointment_id }}</td>
-                                    <td>{{ isset($item->appointment_ids) ? $item->appointment_ids->GstTotal:0 }}</td>
-                                    <td>{{ isset($item->appointment_ids) ? $item->appointment_ids->GstPrice:0 }}</td>
+                                    <td>{{ isset($item->appointment_ids) ? $item->GstTotal:0 }}</td>
+                                    <td>{{ isset($item->appointment_ids) ? $item->GstPrice:0 }}</td>
                                     <td>{{ $item->payment }}</td>
                                     {{-- @if ($item->status == '1') --}}
                                     {{-- <td>{{ $item->paid }}</td> --}}
                                     {{-- @endif --}}
                                     {{-- <td>{{ $item->unpaid }}</td> --}}
-                                    <td>{{ (($item->doc_share->doctor_share /100 ) * $item->payment); }}</td>
-                                    <td>{{ $item->doc_share->doctor_share }}%</td>
+                                    {{-- <td>{{ (($item->doc_share->doctor_share /100 ) * $item->payment); }}</td> --}}
+                                    <td>{{ (($item->doc_share->doctor_share /100 ) * $item->GstTotal); }}</td>
+                                    @php 
+                                    if($item->doc_share){
+                                      if($item->doc_share->doctor_share){  
+                                    $doc_share =$item->doc_share->doctor_share;
+                                    }
+                                    else{
+                                    $doc_share = 0;  
+                                    }
+                                }
+                                @endphp
+                                    <td>{{ $doc_share }}%</td>
                                     @if ($item->status == '1')
                                     <td>{{"PAID"}}</td>
                                     @else

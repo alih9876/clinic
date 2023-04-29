@@ -209,8 +209,8 @@
                             <td>{{ isset($paid->user) ? $paid->user->name : ""}}</td>
         
                             <td>{{isset($paid->doctor_details->user) ? $paid->doctor_details->user->name : ""}}</td>
-                            <td>{{ isset($currency) ? $currency->symbol : ""}}{{ isset($paid->appointment_ids) ? $paid->appointment_ids->GstTotal : ""}}</td>
-                            <td>{{ isset($currency) ? $currency->symbol : ""}}{{ isset($paid->appointment_ids) ? $paid->appointment_ids->GstPrice : ""}}</td>
+                            <td>{{ isset($currency) ? $currency->symbol : ""}}{{ isset($paid->appointment_ids) ? $paid->GstTotal : ""}}</td>
+                            <td>{{ isset($currency) ? $currency->symbol : ""}}{{ isset($paid->appointment_ids) ? $paid->GstPrice : ""}}</td>
                             <td>{{ isset($currency) ? $currency->symbol : ""}}{{$paid->payment}}</td>
                             @php
                            
@@ -218,7 +218,7 @@
                             @endphp
                             
                             {{-- <td>{{ isset($currency) ? $currency->symbol : ""}}{{ (($paid->doc_share->doctor_share /100 ) * $paid->payment); }}</td> --}}
-                            <td>{{ isset($currency) ? $currency->symbol : ""}}{{ (($paid->doc_share->doctor_share /100 ) * $paid->appointment_ids->GstTotal); }}</td>
+                            <td>{{ isset($currency) ? $currency->symbol : ""}}{{ (($paid->doc_share->doctor_share /100 ) * $paid->GstTotal); }}</td>
                                                                          {{-- <td>{{ $item->doctor_details->doctor_share }}%</td> --}}
                            
                            

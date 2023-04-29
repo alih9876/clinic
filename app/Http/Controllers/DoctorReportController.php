@@ -110,7 +110,8 @@ class DoctorReportController extends Controller
                     $unpaid += $item->unpaid;
                     $gstprice += isset($item->appointment_ids) ? $item->appointment_ids->GstPrice:0;
                     $gsttotal += isset($item->appointment_ids) ? $item->appointment_ids->GstTotal:0;
-                  $share += ($item->doc_share->doctor_share /100 ) * $item->sum;
+                //   $share += ($item->doc_share->doctor_share /100 ) * $item->sum;
+                  $share += ($item->doc_share->doctor_share /100 ) * $item->appointment_ids->GstTotal;
                 
                 }
                  }
@@ -201,7 +202,8 @@ $doctor_name='';
         $unpaid += $item->unpaid;
         $gstprice += isset($item->invoice) ? $item->invoice->GstPrice:0;
         $gsttotal += isset($item->invoice) ? $item->invoice->GstTotal:0;
-      $share += ($item->doctor_share /100 ) * $item->sum;
+    //   $share += ($item->doctor_share /100 ) * $item->sum;
+      $share += ($item->doctor_share /100 ) * $item->invoice->GstTotal;
     
     // }
 }
@@ -299,7 +301,8 @@ $doctor_name='';
         $unpaid += $item->unpaid;
         $gstprice += isset($item->appointment_ids) ? $item->appointment_ids->GstPrice:0;
         $gsttotal += isset($item->appointment_ids) ? $item->appointment_ids->GstTotal:0;
-      $share += ($item->doc_share->doctor_share /100 ) * $item->sum;
+    //   $share += ($item->doc_share->doctor_share /100 ) * $item->sum;
+      $share += ($item->doc_share->doctor_share /100 ) * $item->appointment_ids->GstTotal;
     
     }
      }
@@ -395,7 +398,8 @@ $doctor_name='';
         $unpaid += $item->unpaid;
         $gstprice += isset($item->invoice) ? $item->invoice->GstPrice:0;
         $gsttotal += isset($item->invoice) ? $item->invoice->GstTotal:0;
-      $share += ($item->doctor_share /100 ) * $item->sum;
+    //   $share += ($item->doctor_share /100 ) * $item->sum;
+      $share += ($item->doctor_share /100 ) *$item->invoice->GstTotal;
     
     // }
 }
