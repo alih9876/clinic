@@ -106,8 +106,11 @@ class PaymentController extends Controller
         $payments = paid_payment::where('doctor_id',$id)->where('invoice_id',null)
         ->whereBetween('date',[$date_from, $date_to])
         ->get();
-        // dd( $payments);
-        return view('doctor-reports.show', compact('payments')); 
+
+        $data = ApplicationSetting::where('id',1)->first();
+        $gst_tax = $data->gst_tax;
+  
+        return view('doctor-reports.show', compact('payments','gst_tax')); 
     }
 
 
@@ -118,12 +121,13 @@ class PaymentController extends Controller
         $company->setSettings();
 
         $data = ApplicationSetting::where('id',1)->first();
+        $gst_tax = $data->gst_tax;
         // $doctor_id = $request->doctor_id;
         $invoices = paid_payment::where('doctor_id',$id)->where('invoice_id','<>',null)
         ->whereBetween('date',[$date_from, $date_to])
         ->get();
     // dd($invoices);
-        return view('doctor-reports.doctor-reports-invoice', compact('invoices','company','data','date_from','date_to')); 
+        return view('doctor-reports.doctor-reports-invoice', compact('gst_tax','invoices','company','data','date_from','date_to')); 
     }
     
 

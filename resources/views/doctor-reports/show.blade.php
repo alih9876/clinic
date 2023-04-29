@@ -56,6 +56,8 @@
                                 <th>@lang('Doctor name')</th>
                                 <th>@lang('Appointments')</th>
                                 <th>@lang('Payments')</th>
+                                <th>@lang('GST')({{($gst_tax)}}%)</th>
+                                <th>@lang('Total')</th>
                                 {{-- <th>@lang('paid')</th> --}}
                                 {{-- <th>@lang('Paid')</th> --}}
                                 {{-- <th>@lang('Unpaid')</th> --}}
@@ -75,6 +77,8 @@
                                         @endphp --}}
                                     <td>{{ $item->doctor->name }}</td>
                                     <td>{{ $item->appointment_id }}</td>
+                                    <td>{{ isset($item->appointment_ids) ? $item->appointment_ids->GstTotal:0 }}</td>
+                                    <td>{{ isset($item->appointment_ids) ? $item->appointment_ids->GstPrice:0 }}</td>
                                     <td>{{ $item->payment }}</td>
                                     {{-- @if ($item->status == '1') --}}
                                     {{-- <td>{{ $item->paid }}</td> --}}

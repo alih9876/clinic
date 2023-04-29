@@ -172,6 +172,8 @@
                                 <th>@lang('Doctor name')</th>
                                 <th>@lang('Appointments')</th>
                                 <th>@lang('Payments')</th>
+                                <th>@lang('GST')({{($gst_tax)}}%)</th>
+                                <th>@lang('Total')</th>
                                 {{-- <th>@lang('Paid')</th> --}}
                                 {{-- <th>@lang('Unpaid')</th> --}}
                                 <th>@lang('Doctor Share')</th>
@@ -217,6 +219,8 @@
                                     <td>{{ $item['doctor_name'] }}</td>
                                     {{-- <td>{{ $som }}</td> --}}
                                     <td>{{ $item['total'] }}</td>
+                                    <td>{{$currency->symbol. ' '}}{{ $item['gsttotal'] }}</td>
+                                    <td>{{$currency->symbol. ' '}}{{ $item['gstprice'] }}</td>
                                     <td>{{$currency->symbol. ' '}}{{ $item['sum'] }}</td>
                                     {{-- <td>{{$currency->symbol. ' '}}{{ $item['paid'] }}</td> --}}
                                     {{-- <td>{{$currency->symbol. ' '}}{{ $item['unpaid']}}</td> --}}
@@ -271,6 +275,8 @@
                                       
                                        <td>{{ $item['doctor_name'] }}</td>
                                        <td>{{'Invoice'}}</td>
+                                       <td>{{$currency->symbol. ' '}}{{ $item['gsttotal'] }}</td>
+                                       <td>{{$currency->symbol. ' '}}{{ $item['gstprice'] }}</td>
                                        <td>{{$currency->symbol. ' '}}{{ $item['sum'] }}</td>
                                        {{-- <td>{{$currency->symbol. ' '}}{{ $item['paid'] }}</td> --}}
                                        {{-- <td>{{$currency->symbol. ' '}}{{ $item['unpaid'] }}</td> --}}

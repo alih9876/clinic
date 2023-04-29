@@ -119,6 +119,8 @@
                                 <th>@lang('Patient')</th>
                                 <th>@lang('Doctor')</th>
                                 <th>@lang('Payment')</th>
+                                <th>@lang('GST')({{($gst_tax)}}%)</th>
+                                <th>@lang('Sub Total')</th>
                                 <th>@lang('Doctor Share')</th>
                                 {{-- <th>@lang('Share Percentage')</th> --}}
                                 
@@ -167,6 +169,8 @@
                                     <td>{{ isset($item->user) ? $item->user->name : ""}}</td>
                 
                                     <td>{{isset($item->doctor_details) ? $item->doctor_details->user->name : ""}}</td>
+                                    <td>{{ isset($currency) ? $currency->symbol : ""}}{{$item->GstTotal}}</td>
+                                    <td>{{ isset($currency) ? $currency->symbol : ""}}{{$item->GstPrice}}</td>
                                     <td>{{ isset($currency) ? $currency->symbol : ""}}{{$item->grand_total}}</td>
                                     @php
                                     if($item->Share &&  $item->doctor_details != null){
@@ -204,6 +208,8 @@
                             <td>{{ isset($paid->user) ? $paid->user->name : ""}}</td>
         
                             <td>{{isset($paid->doctor_details->user) ? $paid->doctor_details->user->name : ""}}</td>
+                            <td>{{ isset($currency) ? $currency->symbol : ""}}{{ isset($paid->appointment_ids) ? $paid->appointment_ids->GstTotal : ""}}</td>
+                            <td>{{ isset($currency) ? $currency->symbol : ""}}{{ isset($paid->appointment_ids) ? $paid->appointment_ids->GstPrice : ""}}</td>
                             <td>{{ isset($currency) ? $currency->symbol : ""}}{{$paid->payment}}</td>
                             @php
                            
