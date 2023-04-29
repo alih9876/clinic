@@ -8,6 +8,7 @@ use App\Models\Payment;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
+use App\Models\ApplicationSetting;
 
 class FinancialReportController extends Controller
 {
@@ -35,7 +36,9 @@ class FinancialReportController extends Controller
             $debits = $this->filterInvoice($request)->get();
         }
 
-        return view('financial-reports.index', compact('credits', 'debits'));
+        $data = ApplicationSetting::where('id',1)->first();
+        $gst_tax = $data->gst_tax;
+        return view('financial-reports.index', compact('credits', 'debits','gst_tax'));
     }
 
     /**

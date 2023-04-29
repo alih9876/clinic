@@ -57,25 +57,53 @@
                                             <th>@lang('Account Name')</th>
                                             <th>@lang('Receiver Name')</th>
                                             <th>@lang('Date')</th>
+                                            <th>@lang('Payment')</th>
+                                            <th>@lang('GST')({{($gst_tax)}}%)</th>
                                             <th>@lang('Grand Total')</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         @php
                                             $totalCredit = 0;
+                                            $totalGst2 = 0;
+                                            $totalGstPrice2 = 0;
                                         @endphp
                                         @foreach ($credits as $credit)
                                             <tr>
                                                 <td>{{ $credit->account_name }}</td>
                                                 <td>{{ $credit->receiver_name }}</td>
                                                 <td>{{ date($companySettings->date_format ?? 'Y-m-d', strtotime($credit->payment_date)) }}</td>
+                                                <td>{{ isset($credit->GstTotal) ?  $credit->GstTotal:0}}</td>
+                                                <td>{{ isset($credit->GstPrice) ?  $credit->GstPrice:0}}</td>
                                                 <td>{{ $credit->amount }}</td>
                                             </tr>
                                             @php
+                                                 $totalGst2 += isset($credit->GstTotal) ?  $credit->GstTotal:0;
+                                              $totalGstPrice2 += isset($credit->GstPrice) ?  $credit->GstPrice:0;
                                                 $totalCredit += $credit->amount;
                                             @endphp
                                         @endforeach
                                         <tr>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <th>@lang('Payment')</th>
+                                            <th>{{ $totalGst2 }}</th>
+                                        </tr>
+
+                                        <tr>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <th>@lang('GST')({{($gst_tax)}}%)</th>
+                                            <th>{{ $totalGstPrice2 }}</th>
+                                        </tr>
+
+                                        <tr>
+                                            <td></td>
+                                            <td></td>
                                             <td></td>
                                             <td></td>
                                             <th>@lang('Total')</th>
@@ -94,25 +122,51 @@
                                             <th>@lang('Account Name')</th>
                                             <th>@lang('Patient Name')</th>
                                             <th>@lang('Date')</th>
+                                            <th>@lang('Payment')</th>
+                                            <th>@lang('GST')({{($gst_tax)}}%)</th>
                                             <th>@lang('Grand Total')</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         @php
                                             $totalDebit = 0;
+                                            $totalGst = 0;
+                                            $totalGstPrice = 0;
                                         @endphp
                                         @foreach ($debits as $debits)
                                             <tr>
                                                 <td>{{ $debits->account_name }}</td>
                                                 <td>{{ $debits->invoice->user->name }}</td>
                                                 <td>{{ date($companySettings->date_format ?? 'Y-m-d', strtotime($debits->invoice->invoice_date)) }}</td>
+                                                <td>{{ isset($debits->GstTotal) ?  $debits->GstTotal:0}}</td>
+                                                <td>{{ isset($debits->GstPrice) ?  $debits->GstPrice:0}}</td>
                                                 <td>{{ $debits->total }}</td>
                                             </tr>
                                             @php
+                                              $totalGst += isset($debits->GstTotal) ?  $debits->GstTotal:0;
+                                              $totalGstPrice += isset($debits->GstPrice) ?  $debits->GstPrice:0;
                                                 $totalDebit += $debits->total;
                                             @endphp
                                         @endforeach
                                         <tr>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <th>@lang('Payment')</th>
+                                            <th>{{ $totalGst }}</th>
+                                        </tr>
+                                        <tr>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <th>@lang('GST')({{($gst_tax)}}%)</th>
+                                            <th>{{ $totalGstPrice }}</th>
+                                        </tr>
+                                        <tr>
+                                            <td></td>
+                                            <td></td>
                                             <td></td>
                                             <td></td>
                                             <th>@lang('Total')</th>

@@ -170,10 +170,10 @@
                             @endforeach
                             <tr></tr>
                             <tr>
-                                <td>{{  '' }}</td>
-                                <td>{{  '' }}</td>
-                                <td style="font-weight:bold">{{'Payments: '}}{{  $total_gst }}</td>
-                                <td style="font-weight:bold">@lang('GST')({{($gst_tax)}}%):{{  $total_gst_price }}</td>
+                                {{-- <td>{{  '' }}</td>
+                                <td>{{  '' }}</td> --}}
+                                <td style="font-weight:bold">{{'Payment: '}}{{  $total_gst }}</td>
+                                <td style="font-weight:bold">{{'Total Payment: '}}{{  $total_gst_price }}</td>
                                 <td style="font-weight:bold">{{'Total Payment: '}}{{  $total_payment }}</td>
                                 <td style="font-weight:bold">{{'Total Doctor Share: '}}{{ $total_doctor_share }}</td>
                             </tr>
