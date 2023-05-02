@@ -86,6 +86,7 @@ class DoctorReportController extends Controller
             $unpaid=0;
             $gstprice = 0;
             $gsttotal = 0;
+            $gsttax = 0;
             $doc_id=0;
             $doctor_name='';
             if(!$docs->isEmpty()){
@@ -104,14 +105,19 @@ class DoctorReportController extends Controller
                   if($item->doctor_id==$i){
                     $sum += $item->sum;
                     $doc_id = $item->doctor_id;
+                    $gsttax = $item->gst_tax;
                     $doctor_name = $item->doctor->name;
                     $paid += $item->paid;
                     $total += $item->total;
                     $unpaid += $item->unpaid;
-                    $gstprice += isset($item->appointment_ids) ? $item->appointment_ids->GstPrice:0;
-                    $gsttotal += isset($item->appointment_ids) ? $item->appointment_ids->GstTotal:0;
+                    // $gstprice += isset($item->appointment_ids) ? $item->appointment_ids->GstPrice:0;
+                    // $gsttotal += isset($item->appointment_ids) ? $item->appointment_ids->GstTotal:0;
+
+                    $gstprice += isset($item->gst_price) ? $item->gst_price:0;
+                    $gsttotal += isset($item->total_minus_gst) ? $item->total_minus_gst:0;
                 //   $share += ($item->doc_share->doctor_share /100 ) * $item->sum;
-                  $share += ($item->doc_share->doctor_share /100 ) * $item->appointment_ids->GstTotal;
+                //   $share += ($item->doc_share->doctor_share /100 ) * $item->appointment_ids->GstTotal;
+                  $share += ($item->doc_share->doctor_share /100 ) * $item->total_minus_gst;
                 
                 }
                  }
@@ -122,6 +128,7 @@ class DoctorReportController extends Controller
                     'total' => $total,
                     'sum' => $sum,
                     'gstprice' => $gstprice,
+                    'gsttax' => $gsttax,
                     'gsttotal' => $gsttotal,
                     'paid' => $paid,
                     'unpaid' => $unpaid,
@@ -171,6 +178,7 @@ $total=0;
 $unpaid=0;
 $gstprice=0;
 $gsttotal=0;
+$gsttax=0;
 $doc_id=0;
 $doctor_name='';
         if(!$invoices->isEmpty()){
@@ -196,14 +204,19 @@ $doctor_name='';
         // if($item->invoice_id == $in){
         $sum += $item->sum;
         $doc_id = $item->doctor_id;
+        $gsttax = $item->gst_tax;
         $doctor_name = $item->doctor->name;
         $paid += $item->paid;
         $total += $item->total;
         $unpaid += $item->unpaid;
-        $gstprice += isset($item->invoice) ? $item->invoice->GstPrice:0;
-        $gsttotal += isset($item->invoice) ? $item->invoice->GstTotal:0;
+        // $gstprice += isset($item->invoice) ? $item->invoice->GstPrice:0;
+        // $gsttotal += isset($item->invoice) ? $item->invoice->GstTotal:0;
+
+        $gstprice += isset($item->gst_price) ? $item->gst_price:0;
+        $gsttotal += isset($item->total_minus_gst) ? $item->total_minus_gst:0;
     //   $share += ($item->doctor_share /100 ) * $item->sum;
-      $share += ($item->doctor_share /100 ) * $item->invoice->GstTotal;
+    //   $share += ($item->doctor_share /100 ) * $item->invoice->GstTotal;
+      $share += ($item->doctor_share /100 ) * $item->total_minus_gst;
     
     // }
 }
@@ -218,6 +231,7 @@ $doctor_name='';
         'sum' => $sum,
         'gstprice' => $gstprice,
         'gsttotal' => $gsttotal,
+        'gsttax' => $gsttax,
         'paid' => $paid,
         'unpaid' => $unpaid,
         'doctor_share' => $share,
@@ -231,6 +245,7 @@ $paid=0;
 $doc_id=0;
 $gstprice=0;
 $gsttotal=0;
+$gsttax=0;
 $total=0;
 $unpaid=0;
 $doctor_name='';
@@ -275,6 +290,7 @@ $total=0;
 $unpaid=0;
 $gstprice=0;
 $gsttotal=0;
+$gsttax=0;
 $doc_id=0;
 $doctor_name='';
          foreach($docs as $item ){
@@ -295,14 +311,18 @@ $doctor_name='';
       if($item->doctor_id==$i){
         $sum += $item->sum;
         $doc_id = $item->doctor_id;
+        $gsttax = $item->gst_tax;
         $doctor_name = $item->doctor->name;
         $paid += $item->paid;
         $total += $item->total;
         $unpaid += $item->unpaid;
-        $gstprice += isset($item->appointment_ids) ? $item->appointment_ids->GstPrice:0;
-        $gsttotal += isset($item->appointment_ids) ? $item->appointment_ids->GstTotal:0;
+        // $gstprice += isset($item->appointment_ids) ? $item->appointment_ids->GstPrice:0;
+        $gstprice += isset($item->gst_price) ? $item->gst_price:0;
+        // $gsttotal += isset($item->appointment_ids) ? $item->appointment_ids->GstTotal:0;
+        $gsttotal += isset($item->total_minus_gst) ? $item->total_minus_gst:0;
     //   $share += ($item->doc_share->doctor_share /100 ) * $item->sum;
-      $share += ($item->doc_share->doctor_share /100 ) * $item->appointment_ids->GstTotal;
+    //   $share += ($item->doc_share->doctor_share /100 ) * $item->appointment_ids->GstTotal;
+      $share += ($item->doc_share->doctor_share /100 ) * $item->total_minus_gst;
     
     }
      }
@@ -315,6 +335,7 @@ $doctor_name='';
         'paid' => $paid,
         'unpaid' => $unpaid,
         'gstprice' => $gstprice,
+        'gsttax' => $gsttax,
         'gsttotal' => $gsttotal,
         'doctor_share' => $share,
         
@@ -363,6 +384,7 @@ $paid=0;
 $total=0;
 $unpaid=0;
 $gstprice=0;
+$gsttax=0;
 $gsttotal=0;
 $doc_id=0;
 $doctor_name='';
@@ -392,20 +414,22 @@ $doctor_name='';
         // if($item->invoice_id == $in){
         $sum += $item->sum;
         $doc_id = $item->doctor_id;
+        $gsttax = $item->gst_tax;
         $doctor_name = $item->doctor->name;
         $paid += $item->paid;
         $total += $item->total;
         $unpaid += $item->unpaid;
-        $gstprice = isset($item->invoice) ? $item->invoice->GstPrice:0;
-        $gsttotal = isset($item->invoice) ? $item->invoice->GstTotal:0;
+        // $gstprice = isset($item->invoice) ? $item->invoice->GstPrice:0;
+        $gstprice += isset($item->gst_price) ? $item->gst_price:0;
+        // $gsttotal = isset($item->invoice) ? $item->invoice->GstTotal:0;
+        $gsttotal += isset($item->total_minus_gst) ? $item->total_minus_gst:0;
     //   $share += ($item->doctor_share /100 ) * $item->sum;
     //   $share = ($item->doctor_share /100 ) *$item->invoice->GstTotal;
-      $share = ($item->doctor_share /100 ) *$item->invoice->GstTotal;
+    //   $share = ($item->doctor_share /100 ) *$item->invoice->GstTotal;
+      $share += ($item->doctor_share /100 ) *$item->total_minus_gst;
     
     // }
 }
-
-
             }
      
     //  dd($item->total);
@@ -418,6 +442,7 @@ $doctor_name='';
         'sum' => $sum,
         'gstprice' => $gstprice,
         'gsttotal' => $gsttotal,
+        'gsttax' => $gsttax,
         'paid' => $paid,
         'unpaid' => $unpaid,
         'doctor_share' => $share,

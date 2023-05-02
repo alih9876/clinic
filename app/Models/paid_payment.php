@@ -81,13 +81,13 @@ class paid_payment extends Model
     }
 
 
-    // public function getSuumAttribute()
+    // public function getSumAttribute()
     // {
     //         $id= $this->doctor_id;
     //         $Sum =  paid_payment::groupBy('doctor_id')
     //         // ->whereBetween('created_at', [$date_from, $date_to])
     //         ->where('invoice_id', $id)
-    //         ->where('inventory_id', null)
+    //         // ->where('inventory_id', null)
     //         ->selectRaw('sum(payment) as sum, doctor_id')
     //         ->get();
     //     return $Sum; 
@@ -95,53 +95,53 @@ class paid_payment extends Model
 
 
 
-    public function getGstPriceAttribute()
-    {
-        // $share = $this->invoiceItems()->pluck('invoice_id');
-    $paid_id = $this->id;
-    // dd($this->id);
-            $paid =  paid_payment::where('id', $paid_id)
-            ->select('*')
-            ->first();
-            // dd($paid);
-        $original_price = $paid->payment;
-        $setting = ApplicationSetting::find(1);
-        $gst_tax = $setting->gst_tax;
-        if($gst_tax){
-            $temp = $gst_tax/100;
-            $gst_price = $temp*$original_price;
-        }
-        else{
-            return 0;
-        }
+    // public function getGstPriceAttribute()
+    // {
+    //     // $share = $this->invoiceItems()->pluck('invoice_id');
+    // $paid_id = $this->id;
+    // // dd($this->id);
+    //         $paid =  paid_payment::where('id', $paid_id)
+    //         ->select('*')
+    //         ->first();
+    //         // dd($paid);
+    //     $original_price = $paid->payment;
+    //     $setting = ApplicationSetting::find(1);
+    //     $gst_tax = $setting->gst_tax;
+    //     if($gst_tax){
+    //         $temp = $gst_tax/100;
+    //         $gst_price = $temp*$original_price;
+    //     }
+    //     else{
+    //         return 0;
+    //     }
 
-        return $gst_price; 
-    }
-
-
+    //     return $gst_price; 
+    // }
 
 
-    public function getGstTotalAttribute()
-    {
-        // $share = $this->invoiceItems()->pluck('invoice_id');
-    $paid_id = $this->id;
-            $paid =  paid_payment::where('id', $paid_id)
-            ->select('*')
-            ->first();
-        $original_price = $paid->payment;
-        $setting = ApplicationSetting::find(1);
-        $gst_tax = $setting->gst_tax;
-        if($gst_tax){
-            $temp = $gst_tax/100;
-            $gst_price = $temp*$original_price;
-            $gst_total = $original_price - $gst_price;
-        }
-        else{
-            return 0;
-        }
 
-        return $gst_total; 
-    }
+
+    // public function getGstTotalAttribute()
+    // {
+    //     // $share = $this->invoiceItems()->pluck('invoice_id');
+    // $paid_id = $this->id;
+    //         $paid =  paid_payment::where('id', $paid_id)
+    //         ->select('*')
+    //         ->first();
+    //     $original_price = $paid->payment;
+    //     $setting = ApplicationSetting::find(1);
+    //     $gst_tax = $setting->gst_tax;
+    //     if($gst_tax){
+    //         $temp = $gst_tax/100;
+    //         $gst_price = $temp*$original_price;
+    //         $gst_total = $original_price - $gst_price;
+    //     }
+    //     else{
+    //         return 0;
+    //     }
+
+    //     return $gst_total; 
+    // }
 
 
 

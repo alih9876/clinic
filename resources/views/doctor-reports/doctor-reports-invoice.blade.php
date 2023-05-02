@@ -78,7 +78,7 @@
                                 <th>@lang('Doctor name')</th>
                                 <th>@lang('Procedure')</th>
                                 <th>@lang('Payments')</th>
-                                <th>@lang('GST')({{($gst_tax)}}%)</th>
+                                <th>@lang('GST')</th>
                                 <th>@lang('Total')</th>
                                 {{-- <th>@lang('paid')</th> --}}
                                 {{-- <th>@lang('Paid')</th> --}}
@@ -98,7 +98,7 @@
                             $total_doctor_share=0;
                         @endphp
                          @foreach ($invoices as $item)
-                 
+                            @if(isset($item->invoice->invoiceItems))
                             @foreach ($item->invoice->invoiceItems as $val2)
                          
                              @if ($val2->invoice_type == "Procedures")
@@ -119,7 +119,7 @@
                                             if($val->invoice_type == "Procedures"){
                                                 $doctor_share =  $val->doctor_share;
                                                 // $som += ($doctor_share /100 ) * $val->total;
-                                                $som += ($doctor_share /100 ) * $val->GstTotal;
+                                                $som += ($doctor_share /100 ) * $val->total_minus_gst;
                                             }
                                         }
                                         // foreach ($item as $val) {
@@ -138,20 +138,20 @@
                                     <td>{{ $val2->procedure->name }}</td>
                                     @php
                                         $total_payment = $total_payment + $val2->total;
-                                        $total_gst_price = $total_gst_price +$val2->GstPrice;
-                                        $total_gst = $total_gst + $val2->GstTotal;
+                                        $total_gst_price = $total_gst_price +$val2->gst_price;
+                                        $total_gst = $total_gst + $val2->total_minus_gst;
                                         // $total_doctor_share += $val2->doctor_share /100 * $val2->total;
-                                        $total_doctor_share += $val2->doctor_share /100 * $val2->GstTotal;
+                                        $total_doctor_share += $val2->doctor_share /100 * $val2->total_minus_gst;
                                     @endphp
-                                     <td>{{ isset($val2->GstTotal) ? $val2->GstTotal:0 }}</td>
-                                     <td>{{ isset($val2->GstPrice) ? $val2->GstPrice:0 }}</td>
+                                     <td>{{ isset($val2->total_minus_gst) ? $val2->total_minus_gst:0 }}</td>
+                                     <td>{{ isset($val2->gst_price) ? $val2->gst_price:0 }}({{$val2->gst_tax}}%)</td>
                                     <td>{{ $val2->total }}</td>
                                     {{-- @if ($item->status == '1') --}}
                                     {{-- <td>{{ $item->paid }}</td> --}}
                                     {{-- @endif --}}
                                     {{-- <td>{{ $item->unpaid }}</td> --}}
                                     {{-- <td>{{ $val2->doctor_share /100 * $val2->total; }}</td> --}}
-                                    <td>{{ $val2->doctor_share /100 * $val2->GstTotal; }}</td>
+                                    <td>{{ $val2->doctor_share /100 * $val2->total_minus_gst; }}</td>
                                     @php 
                                         if($val2->doctor_share){
                                         $doc_share = $val2->doctor_share;
@@ -178,13 +178,14 @@
                                 </tr>
                                 @endif
                                 @endforeach
+                                @endif
                             @endforeach
                             <tr></tr>
                             <tr>
                                 {{-- <td>{{  '' }}</td>
                                 <td>{{  '' }}</td> --}}
                                 <td style="font-weight:bold">{{'Payment: '}}{{  $total_gst }}</td>
-                                <td style="font-weight:bold">@lang('GST')({{($gst_tax)}}%):{{  $total_gst_price }}</td>
+                                <td style="font-weight:bold">@lang('GST'):{{  $total_gst_price }}</td>
                                 <td style="font-weight:bold">{{'Total Payment: '}}{{  $total_payment }}</td>
                                 <td style="font-weight:bold">{{'Total Doctor Share: '}}{{ $total_doctor_share }}</td>
                             </tr>

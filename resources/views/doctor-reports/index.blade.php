@@ -172,7 +172,7 @@
                                 <th>@lang('Doctor name')</th>
                                 <th>@lang('Appointments')</th>
                                 <th>@lang('Payments')</th>
-                                <th>@lang('GST')({{($gst_tax)}}%)</th>
+                                <th>@lang('GST')</th>
                                 <th>@lang('Total')</th>
                                 {{-- <th>@lang('Paid')</th> --}}
                                 {{-- <th>@lang('Unpaid')</th> --}}
@@ -220,7 +220,7 @@
                                     {{-- <td>{{ $som }}</td> --}}
                                     <td>{{ $item['total'] }}</td>
                                     <td>{{$currency->symbol. ' '}}{{ $item['gsttotal'] }}</td>
-                                    <td>{{$currency->symbol. ' '}}{{ $item['gstprice'] }}</td>
+                                    <td>{{$currency->symbol. ' '}}{{ $item['gstprice'] }}({{$item['gsttax']}}%)</td>
                                     <td>{{$currency->symbol. ' '}}{{ $item['sum'] }}</td>
                                     {{-- <td>{{$currency->symbol. ' '}}{{ $item['paid'] }}</td> --}}
                                     {{-- <td>{{$currency->symbol. ' '}}{{ $item['unpaid']}}</td> --}}
@@ -276,7 +276,7 @@
                                        <td>{{ $item['doctor_name'] }}</td>
                                        <td>{{'Invoice'}}</td>
                                        <td>{{$currency->symbol. ' '}}{{ $item['gsttotal'] }}</td>
-                                       <td>{{$currency->symbol. ' '}}{{ $item['gstprice'] }}</td>
+                                       <td>{{$currency->symbol. ' '}}{{ $item['gstprice'] }}({{$item['gsttax']}}%)</td>
                                        <td>{{$currency->symbol. ' '}}{{ $item['sum'] }}</td>
                                        {{-- <td>{{$currency->symbol. ' '}}{{ $item['paid'] }}</td> --}}
                                        {{-- <td>{{$currency->symbol. ' '}}{{ $item['unpaid'] }}</td> --}}

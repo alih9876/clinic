@@ -56,7 +56,7 @@
                                 <th>@lang('Doctor name')</th>
                                 <th>@lang('Appointments')</th>
                                 <th>@lang('Payments')</th>
-                                <th>@lang('GST')({{($gst_tax)}}%)</th>
+                                <th>@lang('GST')</th>
                                 <th>@lang('Total')</th>
                                 {{-- <th>@lang('paid')</th> --}}
                                 {{-- <th>@lang('Paid')</th> --}}
@@ -77,15 +77,15 @@
                                         @endphp --}}
                                     <td>{{ $item->doctor->name }}</td>
                                     <td>{{ $item->appointment_id }}</td>
-                                    <td>{{ isset($item->appointment_ids) ? $item->GstTotal:0 }}</td>
-                                    <td>{{ isset($item->appointment_ids) ? $item->GstPrice:0 }}</td>
+                                    <td>{{ isset($item->total_minus_gst) ? $item->total_minus_gst:0 }}</td>
+                                    <td>{{ isset($item->gst_price) ? $item->gst_price:0 }}({{$item->gst_tax}}%)</td>
                                     <td>{{ $item->payment }}</td>
                                     {{-- @if ($item->status == '1') --}}
                                     {{-- <td>{{ $item->paid }}</td> --}}
                                     {{-- @endif --}}
                                     {{-- <td>{{ $item->unpaid }}</td> --}}
                                     {{-- <td>{{ (($item->doc_share->doctor_share /100 ) * $item->payment); }}</td> --}}
-                                    <td>{{ (($item->doc_share->doctor_share /100 ) * $item->GstTotal); }}</td>
+                                    <td>{{ (($item->doc_share->doctor_share /100 ) * $item->total_minus_gst); }}</td>
                                     @php 
                                     if($item->doc_share){
                                       if($item->doc_share->doctor_share){  
