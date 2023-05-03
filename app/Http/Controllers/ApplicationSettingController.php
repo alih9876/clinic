@@ -55,6 +55,7 @@ class ApplicationSettingController extends Controller
             'item_name' => 'required',
             'item_short_name' => 'required',
             'gst_tax' => 'required',
+            'card_payment_tax' => 'required',
             'company_name' => 'required',
             'time_zone' => 'required',
             'language' => 'required',
@@ -93,6 +94,7 @@ class ApplicationSettingController extends Controller
             'language' => $request->language,
             'time_zone' => $request->time_zone,
             'gst_tax' => $request->gst_tax,
+            'card_payment_tax' => $request->card_payment_tax,
             // 'logo' => $request->$logo_text,
             'favicon' => $favicon,
         ]);

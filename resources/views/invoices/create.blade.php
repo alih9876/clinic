@@ -260,6 +260,23 @@
                                             </td>
                                             <td></td>
                                         </tr>
+
+                                        <tr>
+                                            <td colspan="4"></td>
+                                            <td  style="font-weight:bold" class="ambitious-right">@lang('Payment Mode'):</td>
+                                            <td>
+                                                <input id="mode1" class="form-control"  type="radio" name="payment_mode" value="Cash" required/>
+                                                <label for="mode1">Cash</label>
+                                                {{-- <input id="due" type="number" step=".01" name="due" class="form-control due" value="{{ old('due') }}" placeholder="@lang('Due')" readonly> --}}
+                                            </td>
+                                            <td>
+                                                <input id="mode2" class="form-control" type="radio" name="payment_mode" value="Card" required/>
+                                                <label for="mode2">Card</label>
+                                                {{-- <input id="due" type="number" step=".01" name="due" class="form-control due" value="{{ old('due') }}" placeholder="@lang('Due')" readonly> --}}
+                                            </td>
+                                            <td></td>
+                                        </tr>
+
                                     </tbody>
                                 </table>
                             </div>

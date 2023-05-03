@@ -365,7 +365,7 @@ class InvoiceController extends Controller
             $total = 0;
             $available = 0;
           
-          
+            $payment_mode = $request->payment_mode;
             foreach ($request->account_name as $key => $value) {
                 if($value == "Procedures"){
                     // $invoice = Invoice::create([
@@ -377,11 +377,14 @@ class InvoiceController extends Controller
                     // ]);
                 $itemTotal = round(($request->quantity[$key] * $request->price[$key]), 2);
             $idd= $request->procedure_id[$key];
+       
+            // dd( $payment_mode);
              $doctor_share = Procedure::where('id', $idd)->first();
-
              $da = ApplicationSetting::where('id',1)->first();
              $gst_tax = $da->gst_tax;
+         
              $temp = $gst_tax/100;
+        
              if($itemTotal &&  $gst_tax){
              $payment_price = $itemTotal;
              $gst_price = $temp*$payment_price;
@@ -390,6 +393,25 @@ class InvoiceController extends Controller
              else{
              $gst_price = 0;  
              $total_minus_gst = 0;
+             }
+             if($payment_mode == "Card"){
+                $card_tax = $da->card_payment_tax;
+                $temp_card = $card_tax/100;
+                if($itemTotal &&  $card_tax){
+                    $payment_price = $itemTotal;
+                    $card_price = $temp_card*$payment_price;
+                    $total_plus_card = $payment_price+$card_price;
+                }
+                else{
+                    $card_price = Null;  
+                    $total_plus_card = Null; 
+                    $card_tax = Null;  
+                }
+             }
+             else{
+                $card_price = Null;  
+                $total_plus_card = Null; 
+                $card_tax = Null;  
              }
 
             //  dd($doctor_share->doctor_share);
@@ -404,6 +426,9 @@ class InvoiceController extends Controller
                     'gst_tax' => $gst_tax,
                     'gst_price' => $gst_price,
                     'total_minus_gst' => $total_minus_gst,
+                    'card_tax' => $card_tax,
+                    'card_tax_payment' => $card_price,
+                    'total_plus_card' => $total_plus_card,
                     'quantity' => round($request->quantity[$key], 2),
                     'price' => round($request->price[$key], 2),
                     'total' => round($itemTotal, 2),
@@ -425,24 +450,41 @@ class InvoiceController extends Controller
 
             if($grandTotal &&  $gst_tax){
                 $payment_price = $grandTotal;
-                $gst_price2 = $temp*$payment_price;
-                $total_minus_gst2 = $payment_price-$gst_price2;
+                $gst_price = $temp*$payment_price;
+                $total_minus_gst = $payment_price-$gst_price;
                 }
                 else{
-                $gst_price2 = 0;  
-                $total_minus_gst2 = 0;
+                $gst_price = 0;  
+                $total_minus_gst = 0;
             }
+
+            if($grandTotal &&  $card_tax){
+                $payment_price = $grandTotal;
+                $card_price = $temp_card*$payment_price;
+                $total_plus_card = $payment_price+$card_price;
+                }
+                else{
+                    $card_price = Null;  
+                    $total_plus_card = Null; 
+                    $card_tax = Null;  
+            }
+
             // $totalVat = round($request->total_vat, 2);
             // if ($request->vat_percentage > 0)
             //     $totalVat = ($request->vat_percentage / 100) * $grandTotal;
             // $grandTotal += round($totalVat, 2);
+// dd($gst_price);
 
             $invoice->update([
                 'doctor_id' => $request->doctor_id,
                 'appointment_id' => $request->appointment_id,
                 'gst_tax' => $gst_tax,
-                'gst_price' => $gst_price2,
-                'total_minus_gst' => $total_minus_gst2,
+                'gst_price' => $gst_price,
+                'payment_mode' => $payment_mode,
+                'total_minus_gst' => $total_minus_gst,
+                'card_tax' => $card_tax,
+                'card_tax_payment' => $card_price,
+                'total_plus_card' => $total_plus_card,
                 'total' => round($total, 2),
                 'discount_percentage' => round($request->discount_percentage, 2),
                 'total_discount' => round($totalDiscount, 2),
@@ -481,6 +523,41 @@ class InvoiceController extends Controller
                 //     'invoice_date' => Carbon::parse($request->invoice_date)
                 // ]);
             $itemTotal = round(($request->quantity[$key] * $request->price[$key]), 2);
+
+            $da = ApplicationSetting::where('id',1)->first();
+            $gst_tax = $da->gst_tax;
+        
+            $temp = $gst_tax/100;
+       
+            if($itemTotal &&  $gst_tax){
+            $payment_price = $itemTotal;
+            $gst_price = $temp*$payment_price;
+            $total_minus_gst = $payment_price-$gst_price;
+            }
+            else{
+            $gst_price = 0;  
+            $total_minus_gst = 0;
+            }
+            if($payment_mode == "Card"){
+               $card_tax = $da->card_payment_tax;
+               $temp_card = $card_tax/100;
+               if($itemTotal &&  $card_tax){
+                   $payment_price = $itemTotal;
+                   $card_price = $temp_card*$payment_price;
+                   $total_plus_card = $payment_price+$card_price;
+               }
+               else{
+                $card_price = Null;  
+                $total_plus_card = Null; 
+                $card_tax = Null;  
+               }
+            }
+            else{
+                $card_price = Null;  
+                $total_plus_card = Null; 
+                $card_tax = Null;  
+             }
+
          $inventories = [
              'user_id' =>auth()->user()->id,
             'invoice_id' => $invoice->id,
@@ -502,6 +579,12 @@ class InvoiceController extends Controller
             'invoice_type' => $request->account_name[$key],
             'inventory_id' => $request->in_id[$key],
             'account_type' => 'Debit',
+            'gst_tax' => $gst_tax,
+            'gst_price' => $gst_price,
+            'total_minus_gst' => $total_minus_gst,
+            'card_tax' => $card_tax,
+            'card_tax_payment' => $card_price,
+            'total_plus_card' => $total_plus_card,
             'doctor_share' => $doctor_share->doctor_share,
             'quantity' => round($request->quantity[$key], 2),
             'price' => round($request->price[$key], 2),
@@ -547,6 +630,26 @@ class InvoiceController extends Controller
             $totalDiscount = ($request->discount_percentage / 100) * $total;
         $grandTotal -= round($totalDiscount, 2);
 
+        if($grandTotal &&  $gst_tax){
+            $payment_price = $grandTotal;
+            $gst_price = $temp*$payment_price;
+            $total_minus_gst = $payment_price-$gst_price;
+            }
+            else{
+            $gst_price = 0;  
+            $total_minus_gst = 0;
+        }
+
+        if($grandTotal &&  $card_tax){
+            $payment_price = $grandTotal;
+            $card_price = $temp_card*$payment_price;
+            $total_plus_card = $payment_price+$card_price;
+            }
+            else{
+                $card_price = Null;  
+                $total_plus_card = Null; 
+                $card_tax = Null;  
+        }
         // $totalVat = round($request->total_vat, 2);
         // if ($request->vat_percentage > 0)
         //     $totalVat = ($request->vat_percentage / 100) * $grandTotal;
@@ -558,6 +661,13 @@ class InvoiceController extends Controller
             'appointment_id' => $request->appointment_id,
             'discount_percentage' => round($request->discount_percentage, 2),
             'total_discount' => round($totalDiscount, 2),
+            'gst_tax' => $gst_tax,
+            'gst_price' => $gst_price,
+            'payment_mode' => $payment_mode,
+            'total_minus_gst' => $total_minus_gst,
+            'card_tax' => $card_tax,
+            'card_tax_payment' => $card_price,
+            'total_plus_card' => $total_plus_card,
             // 'vat_percentage' => round($request->vat_percentage, 2),
             // 'total_vat' => round($totalVat, 2),
             'grand_total' => round($grandTotal, 2),
@@ -610,6 +720,40 @@ class InvoiceController extends Controller
                'updated_at' => now()
            ];
 
+           $da = ApplicationSetting::where('id',1)->first();
+           $gst_tax = $da->gst_tax;
+       
+           $temp = $gst_tax/100;
+      
+           if($itemTotal &&  $gst_tax){
+           $payment_price = $itemTotal;
+           $gst_price = $temp*$payment_price;
+           $total_minus_gst = $payment_price-$gst_price;
+           }
+           else{
+           $gst_price = 0;  
+           $total_minus_gst = 0;
+           }
+           if($payment_mode == "Card"){
+              $card_tax = $da->card_payment_tax;
+              $temp_card = $card_tax/100;
+              if($itemTotal &&  $card_tax){
+                  $payment_price = $itemTotal;
+                  $card_price = $temp_card*$payment_price;
+                  $total_plus_card = $payment_price+$card_price;
+              }
+              else{
+                $card_price = Null;  
+                $total_plus_card = Null; 
+                $card_tax = Null;  
+              }
+           }
+           else{
+            $card_price = Null;  
+            $total_plus_card = Null; 
+            $card_tax = Null;  
+         }
+
            $invoiceItems3 = [
             'company_id' => session('company_id'),
             'invoice_id' => $invoice->id,
@@ -617,6 +761,12 @@ class InvoiceController extends Controller
             'invoice_type' => $request->account_name[$key],
             'inventory_id' => $request->in_id[$key],
             'account_type' => 'Debit',
+            'gst_tax' => $gst_tax,
+            'gst_price' => $gst_price,
+            'total_minus_gst' => $total_minus_gst,
+            'card_tax' => $card_tax,
+            'card_tax_payment' => $card_price,
+            'total_plus_card' => $total_plus_card,
             // 'doctor_share' => $doctor_share->doctor_share,
             'quantity' => round($request->quantity[$key], 2),
             'price' => round($request->price[$key], 2),
@@ -659,6 +809,28 @@ class InvoiceController extends Controller
             $totalDiscount = ($request->discount_percentage / 100) * $total;
         $grandTotal -= round($totalDiscount, 2);
 
+
+        if($grandTotal &&  $gst_tax){
+            $payment_price = $grandTotal;
+            $gst_price = $temp*$payment_price;
+            $total_minus_gst = $payment_price-$gst_price;
+            }
+            else{
+            $gst_price = 0;  
+            $total_minus_gst = 0;
+        }
+
+        if($grandTotal &&  $card_tax){
+            $payment_price = $grandTotal;
+            $card_price = $temp_card*$payment_price;
+            $total_plus_card = $payment_price+$card_price;
+            }
+            else{
+                $card_price = Null;  
+                $total_plus_card = Null; 
+                $card_tax = Null;  
+        }
+
         // $totalVat = round($request->total_vat, 2);
         // if ($request->vat_percentage > 0)
         //     $totalVat = ($request->vat_percentage / 100) * $grandTotal;
@@ -670,6 +842,13 @@ class InvoiceController extends Controller
             'appointment_id' => $request->appointment_id,
             'discount_percentage' => round($request->discount_percentage, 2),
             'total_discount' => round($totalDiscount, 2),
+            'gst_tax' => $gst_tax,
+            'gst_price' => $gst_price,
+            'payment_mode' => $payment_mode,
+            'total_minus_gst' => $total_minus_gst,
+            'card_tax' => $card_tax,
+            'card_tax_payment' => $card_price,
+            'total_plus_card' => $total_plus_card,
             // 'vat_percentage' => round($request->vat_percentage, 2),
             // 'total_vat' => round($totalVat, 2),
             'grand_total' => round($grandTotal, 2),
@@ -695,18 +874,39 @@ class InvoiceController extends Controller
             $status = '0';
         }
         $status = 0;
-        $da = ApplicationSetting::where('id',1)->first();
-        $gst_tax = $da->gst_tax;
-        $temp = $gst_tax/100;
-        if($grandTotal &&  $gst_tax){
-        $payment_price = $grandTotal;
-        $gst_price3 = $temp*$payment_price;
-        $total_minus_gst3 = $payment_price-$gst_price3;
-        }
-        else{
-        $gst_price3 = 0; 
-        $total_minus_gst3 = 0; 
-        }
+        // $da = ApplicationSetting::where('id',1)->first();
+        // $gst_tax = $da->gst_tax;
+        // $temp = $gst_tax/100;
+        // if($grandTotal &&  $gst_tax){
+        // $payment_price = $grandTotal;
+        // $gst_price = $temp*$payment_price;
+        // $total_minus_gst = $payment_price-$gst_price;
+        // }
+        // else{
+        // $gst_price = 0; 
+        // $total_minus_gst = 0; 
+        // }
+
+
+        // if($payment_mode == "Card"){
+        //     $card_tax = $da->card_payment_tax;
+        //     $temp_card = $card_tax/100;
+        //     if($itemTotal &&  $card_tax){
+        //         $payment_price = $itemTotal;
+        //         $card_price = $temp_card*$payment_price;
+        //         $total_plus_card = $payment_price+$card_price;
+        //     }
+        //     else{
+        //         $card_price = Null;  
+        //         $total_plus_card = Null; 
+        //         $card_tax = Null;  
+        //     }
+        //  }
+        //  else{
+        //     $card_price = Null;  
+        //     $total_plus_card = Null; 
+        //     $card_tax = Null;  
+        //  }
 
         $paid_data = [
             'user_id' => (int)$request->user_id,
@@ -717,8 +917,11 @@ class InvoiceController extends Controller
            'collected_by' => auth()->user()->id,
            'paid' =>$request->paid,
            'gst_tax' =>$gst_tax,
-           'gst_price' =>$gst_price3,
-           'total_minus_gst' =>$total_minus_gst3,
+           'gst_price' =>$gst_price,
+           'total_minus_gst' =>$total_minus_gst,
+           'card_tax' =>$card_tax,
+           'card_tax_payment' =>$card_price,
+           'total_plus_card' =>$total_plus_card,
         //    'paid' => 0,
            'unpaid' =>$grandTotal - $request->paid,
            'status' => $status,

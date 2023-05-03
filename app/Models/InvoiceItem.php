@@ -21,6 +21,9 @@ class InvoiceItem extends Model
         'total_minus_gst',
         'gst_tax',
         'gst_price',
+        'card_tax',
+        'card_tax_payment',
+        'total_plus_card',
     ];
 
     public function invoice()

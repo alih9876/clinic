@@ -168,9 +168,10 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="col-md-12 col-form-label"><h4>{{ __('Gst Tax') }} <b class="ambitious-crimson">*</b></h4></label>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                            <label class="col-md-6 col-form-label"><h4>{{ __('Gst Tax') }} <b class="ambitious-crimson">*</b></h4></label>
                             <div class="input-group mb-3">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text"><i class="fas fa-chess-king"></i></span>
@@ -183,6 +184,25 @@
                                 @enderror
                             </div>
                         </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                            <label class="col-md-6 col-form-label"><h4>{{ __('Card Payment Tax') }} <b class="ambitious-crimson">*</b></h4></label>
+                            <div class="input-group mb-3">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-chess-king"></i></span>
+                                </div>
+                                <input class="form-control ambitious-form-loading @error('card_payment_tax') is-invalid @enderror" name="card_payment_tax" id="card_payment_tax" type="text" placeholder="{{ __('Enter Tax Here') }}" value="{{ old('card_payment_tax',$data->card_payment_tax) }}" ><input type="text" value="%" disabled style="width:30px"/>
+                                @error('card_payment_tax')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+                        </div>
+                        </div>
+
                     </div>
                     <div class="form-group">
                         <label class="col-md-3 col-form-label"></label>
