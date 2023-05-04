@@ -197,8 +197,16 @@ class InvoiceController extends Controller
         $doctors = User::role('Doctor')->where('status', '1')->orderBy('name')->get(['id', 'name']);
         $id = null;
         $appointment = PatientAppointment::all();
+        $da = ApplicationSetting::where('id',1)->first();
+        if($da->card_payment_tax){
+        $card_tax = $da->card_payment_tax;
+        }
+        else{
+            $card_tax = 0;  
+        }
+
         $patients = User::role('Patient')->where('company_id', session('company_id'))->orderBy('name')->get(['id', 'name']);
-        return view('invoices.create', compact('accountHeaders', 'insurances', 'patients','doctors','appointment','id'));
+        return view('invoices.create', compact('card_tax','accountHeaders', 'insurances', 'patients','doctors','appointment','id'));
     }
 
     public function mycreate(Request $request , $id)

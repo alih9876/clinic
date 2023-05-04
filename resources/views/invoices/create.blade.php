@@ -31,6 +31,7 @@
             </div>
             <div class="card-body">
                 <form class="form-material form-horizontal" action="{{ route('invoices.store') }}" method="POST">
+                    <input type="hidden" id="app_card_tax" value="{{ $card_tax }}">
                     @csrf
                     {{-- @if($hospitalInventory->type=="Fixed") selected @endif --}}
                     <div class="row">
@@ -261,16 +262,27 @@
                                             <td></td>
                                         </tr>
 
+                                       
+                                        <tr id="card_row">
+                                            <td colspan="5"></td>
+                                            <td class="ambitious-right">@lang('Card_Payment')<span style="font-weight:bold">({{($card_tax)}}%)</span></td>
+                                            <td>
+                                                <input id="due" type="number" step=".01" name="due" class="form-control actual_card_payment" value="" readonly>
+                                            </td>
+                                            <td></td>
+                                        </tr>
+                                   
+
                                         <tr>
                                             <td colspan="4"></td>
                                             <td  style="font-weight:bold" class="ambitious-right">@lang('Payment Mode'):</td>
                                             <td>
-                                                <input id="mode1" class="form-control"  type="radio" name="payment_mode" value="Cash" required/>
+                                                <input id="mode1" class="form-control"  type="radio" name="payment_mode" id="cash" value="Cash" checked/>
                                                 <label for="mode1">Cash</label>
                                                 {{-- <input id="due" type="number" step=".01" name="due" class="form-control due" value="{{ old('due') }}" placeholder="@lang('Due')" readonly> --}}
                                             </td>
                                             <td>
-                                                <input id="mode2" class="form-control" type="radio" name="payment_mode" value="Card" required/>
+                                                <input id="mode2" class="form-control" type="radio" name="payment_mode" id="card" value="Card"/>
                                                 <label for="mode2">Card</label>
                                                 {{-- <input id="due" type="number" step=".01" name="due" class="form-control due" value="{{ old('due') }}" placeholder="@lang('Due')" readonly> --}}
                                             </td>
@@ -301,5 +313,6 @@
 @endsection
 
 @push('footer')
+
     <script src="{{ asset('assets/js/custom/invoice.js') }}"></script>
 @endpush

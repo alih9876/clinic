@@ -1,4 +1,73 @@
+
 $(document).ready(function () {
+
+  $('#card_row').css('display', 'none');
+  var check_card = 0;
+  var previous_card_tax_payment = 0
+  var grand_price = 0
+  var payment_mode = ''
+  var check_discount = 0;
+  var check_discount_per = 0;
+  var check_account_name = 0
+  $("input[type=radio]").on("change", function() {
+      //check if radio is checked and value of checked one is `others`
+    var value = $(this).val();
+payment_mode = value;
+    var grand=$('.total').val();
+    var card_tax_payment = 0;
+    var card_tax = $('#app_card_tax').val()
+      if(value == "Cash"){
+        // $('.discount_percentage').val('0.00');
+        // $('.discount').val('0.00');
+        // $('.discount_percentage').prop('disabled', false);
+        // $('.discount').prop('disabled', false);
+        if(grand != '0.00'){
+          // if(check_card != 0){
+            grand = isNaN(grand) ? 0 : parseFloat(grand);
+            grand = parseFloat(grand.toFixed(2));  
+              // grand = grand-previous_card_tax_payment;
+              grand_price = grand;
+              $('.grand_total').val(grand.toFixed(2));
+           
+              // $('.total').val(grand.toFixed(2));
+              calculateVat();
+          // }
+        
+      }
+      $('#card_row').css('display', 'none');
+    }
+      else if(value == "Card"){
+        // $('.discount_percentage').val('0.00');
+        // $('.discount').val('0.00');
+        // $('.discount_percentage').prop('disabled', false);
+        // $('.discount').prop('disabled', false);
+         if(grand != '0.00' && card_tax != '0'){
+     
+          grand = isNaN(grand) ? 0 : parseFloat(grand);
+          grand = parseFloat(grand.toFixed(2));
+            var card_tax_percent = card_tax/100;
+            card_tax_payment = card_tax_percent * grand;
+            previous_card_tax_payment = card_tax_payment;
+            grand = grand+card_tax_payment;
+            grand_price = grand;
+        
+            // if(check_discount != 0){
+           
+            //   grand = grand-check_discount;
+            //   grand_price=grand;
+            // }
+            $('.actual_card_payment').val(card_tax_payment);
+      
+            $('.grand_total').val(grand.toFixed(2));
+            // $('.total').val(grand.toFixed(2));
+            check_card = 1;
+            calculateVat();
+            // alert(grand)
+         }
+         $('#card_row').css('display', 'table-row');
+      }
+  })
+
 
    $('.procedure_id').hide();
    $('.in_id').hide();
@@ -55,6 +124,7 @@ $(document).ready(function () {
 
     $(document).on('change', '.account_name', function(e){
         // e.preventDefault();
+        check_account_name =1;
       var id=$(this).val();
       var dataId = $(this).data('id');
       // alert(id);
@@ -289,6 +359,8 @@ $(document).ready(function () {
     });
 
     $(document).on('change keyup', '.discount_percentage', function () {
+    
+      $('.discount').val(0.00);
         calculateDiscount();
     });
 
@@ -316,8 +388,31 @@ $(document).ready(function () {
         discount_percentage = parseFloat(discount_percentage.toFixed(2));
 
         if (discount_percentage > 0) {
-            let discount = (discount_percentage / 100) * total;
+          // if(grand_price == 0){
+         
+          // if(payment_mode == ''){
+          //   let discount = (discount_percentage / 100) * total;
+          //   $('.discount').val(discount.toFixed(2));
+          // }
+          // else if(payment_mode == 'Cash'){
+          //   let discount = (discount_percentage / 100) * total;
+          //   $('.discount').val(discount.toFixed(2));
+          // }
+          // else if(payment_mode == 'Card'){
+            var tot = $('.total').val();
+            let discount = (discount_percentage / 100) * tot;
+            check_discount = discount;
             $('.discount').val(discount.toFixed(2));
+
+            // var tot = $('.grand_total').val();
+            // let discount = (discount_percentage / 100) * tot;
+            // $('.discount').val(discount.toFixed(2));
+          // }
+          // }
+          // else{
+          //   let discount = (discount_percentage / 100) * grand_price;
+          //   $('.discount').val(discount.toFixed(2)); 
+          // }
         }
 
         calculateVat();
@@ -348,10 +443,38 @@ $(document).ready(function () {
         let vat = $('.vat').val();
         vat = (!vat.length || isNaN(vat)) ? 0 : parseFloat(vat);
 
-        total = parseFloat(total.toFixed(2));
-        grand_total = total - discount;
+        if(payment_mode == "Cash"){
+        var tot = $('.total').val();
+        grand_total = tot - discount;
         grand_total += vat;
+        grand_price = grand_total;
         $('.grand_total').val(grand_total.toFixed(2));
+        }
+        else if(payment_mode == "Card"){
+          var tot = $('.total').val();
+          card_tax_payment2 = previous_card_tax_payment;
+          grand_total = tot- discount;
+          grand_total = grand_total+card_tax_payment2;
+          // alert( grand_total)
+          grand_total += vat;
+          grand_price = grand_total;
+
+          $('.grand_total').val(grand_total.toFixed(2));
+        }
+        else{
+          var tot = $('.total').val();
+          grand_total = tot - discount;
+          grand_total += vat;
+          grand_price = grand_total;
+          $('.grand_total').val(grand_total.toFixed(2)); 
+        }
+
+        // }
+        // else{
+        //   grand_total = grand_price - discount;
+        //   grand_total += vat;
+        //   $('.grand_total').val(grand_total.toFixed(2));
+        // }
 
         calculatePaid();
     }
@@ -360,9 +483,31 @@ $(document).ready(function () {
         let paid = $('.paid').val();
         paid = (!paid.length || isNaN(paid)) ? 0 : parseFloat(paid);
         paid = parseFloat(paid.toFixed(2));
-
+        if(grand_price == 0){
         grand_total = parseFloat(grand_total.toFixed(2));
         let due = grand_total - paid;
+        // alert("A")
         $('.due').val(due.toFixed(2));
+        }
+        else{
+          grand_total = parseFloat(grand_price.toFixed(2));
+          let due = grand_total - paid;
+          // alert(grand_price)
+          $('.due').val(due.toFixed(2));
+        }
     }
+
+
+  //   function calculatePaidWithCard() {
+  //     let paid = $('.paid').val();
+  //     paid = (!paid.length || isNaN(paid)) ? 0 : parseFloat(paid);
+  //     paid = parseFloat(paid.toFixed(2));
+
+  //     grand_total = parseFloat(grand_price.toFixed(2));
+  //     let due = grand_total - paid;
+  //     $('.due').val(due.toFixed(2));
+  // }
+
+
+   
 });
