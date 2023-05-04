@@ -142,14 +142,24 @@
                                         <table class="table">
                                             <tbody>
                                                 <tr>
+                                                    <th>@lang('Payment Mode')</th>
+                                                    <td>{{ $invoice->payment_mode }}</td>
+                                                </tr>
+                                                <tr>
                                                     <th>@lang('Total')</th>
                                                     {{-- <td>{{ $invoice->total }}</td> --}}
                                                     <td>{{ $invoice->GstTotal }}</td>
                                                 </tr>
                                                 <tr>
-                                                    <th>@lang('GST')({{($gst_tax)}}%)</th>
+                                                    <th>@lang('GST')({{($invoice->gst_tax)}}%)</th>
                                                     <td>{{ $invoice->GstPrice }}</td>
                                                 </tr>
+                                                @if ($invoice->payment_mode == "Card")
+                                                    <tr>
+                                                        <th>@lang('Card')({{($invoice->card_tax)}}%)</th>
+                                                        <td>{{ $invoice->card_tax_payment }}</td>
+                                                    </tr>
+                                                @endif
                                                 @if($invoice->total_discount > 0)
                                                 <tr>
                                                     <th>@lang('Discount') ({{ $invoice->discount_percentage }}%)</th>
@@ -160,10 +170,18 @@
                                                     <th>@lang('Vat') ({{ $invoice->vat_percentage }}%)</th>
                                                     <td>{{ $invoice->total_vat }}</td>
                                                 </tr> -->
-                                                <tr>
-                                                    <th>@lang('Grand Total')</th>
-                                                    <td>{{ $invoice->grand_total }}</td>
-                                                </tr>
+                                                @if ($invoice->payment_mode == "Card")
+                                                     <tr>
+                                                         <th>@lang('Grand Total')</th>
+                                                        <td>{{ $invoice->total_plus_card }}</td>
+                                                        </tr>
+                                                @else
+                                                    <tr>
+                                                        <th>@lang('Grand Total')</th>
+                                                        <td>{{ $invoice->grand_total }}</td>
+                                                    </tr>
+                                                @endif
+                                              
                                              
                                                 {{-- <tr>
                                                     <th>@lang('Gst Total')</th>

@@ -334,6 +334,7 @@ class InvoiceController extends Controller
     {
         $this->validation($request);
       $check= 0;
+    //   $invoic_id = 0;
         DB::transaction(function () use ($request) {
             $invoice = Invoice::create([
                 'company_id' => session('company_id'),
@@ -341,14 +342,16 @@ class InvoiceController extends Controller
                 'doctor_id' => (int)$request->doctor_id,
                 'invoice_date' => Carbon::parse($request->invoice_date)
             ]);
-
-          
+        //   $invoic_id = $invoice->id;
            $this->storeInvoice($request,$invoice);
-          
+        //    dd($invoic_id);
         });
        
+        $invoice=Invoice::all()->last();
+        // dd($invoice);
+        return redirect()->route('invoices.show',$invoice)->with('success', trans('Invoice Added Successfully'));
+        // return redirect()->route('invoices.index')->with('success', trans('Invoice Added Successfully'));
      
-        return redirect()->route('invoices.index')->with('success', trans('Invoice Added Successfully'));
       
        
     }
@@ -930,8 +933,9 @@ class InvoiceController extends Controller
            'updated_at' => now()
        ];
        paid_payment::insert($paid_data);
+    //    return $invoice->id;
       }
-       
+     
         });
     }
 
