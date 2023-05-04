@@ -71,6 +71,7 @@
                                 <th>@lang('Patient Name')</th>
                                 <th>@lang('Date')</th>
                                 <th>@lang('Grand Total')</th>
+                                <th>@lang('Payment Mode')</th>
                                 <th>@lang('Actions')</th>
                             </tr>
                         </thead>
@@ -82,6 +83,7 @@
                                     <td>{{ $invoice->user->name }}</td>
                                     <td> {{ date($companySettings->date_format ?? 'Y-m-d', strtotime($invoice->invoice_date)) }}</td>
                                     <td>{{ $invoice->grand_total }}</td>
+                                    <td>{{ $invoice->payment_mode }}</td>
                                     <td>
                                         @can('invoice-read')
                                         <a href="{{ route('invoices.show', $invoice) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp;

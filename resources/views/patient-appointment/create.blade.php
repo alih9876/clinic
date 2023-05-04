@@ -331,6 +331,33 @@
                             </div>
                         </div>
                     </div>
+
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="name">@lang('Payment Mode') <b class="ambitious-crimson">*</b></label>
+                                {{-- <div class="form-group input-group mb-3"> --}}
+
+                                    <!-- Group of default radios - option 1 -->
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="payment_mode" id="payment_mode1" value="Cash" checked>
+                                        <label class="form-check-label" style="margin-left: 20px" for="payment_mode1">
+                                          Cash
+                                        </label>
+                                      </div>
+                                      <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="payment_mode" id="payment_mode2" value="Card" >
+                                        <label class="form-check-label" style="margin-left: 20px" for="payment_mode2">
+                                          Card
+                                        </label>
+                                      </div>  
+                            </div>
+                        </div>
+                    </div>
+
+
+
                     <div class="row"> <div class="col-md-12">
                         <div class="form-group">
                             <label for="address">@lang('Address')</label>

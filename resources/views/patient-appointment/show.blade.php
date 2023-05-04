@@ -143,6 +143,7 @@
                         </div>
                     </div>
 
+                   
 
                         <div class="row" style="border-top: 1px solid black; bottom: 0;top:150px">
                              <div class="col-sm-12">
@@ -164,7 +165,7 @@
                         <div class="row" style="bottom: 0;">
                             <div class="col-sm-12">
                                <div class="form-group">
-                               <label for="payment">@lang('GST')</label>
+                               <label for="payment">@lang('Payment Mode')</label>
                                {{-- <p style="font-size: 20px">
                                    @if($patientAppointment->status == 1)
                                    <span class="badge badge-pill badge-success">@lang('Paid')</span>
@@ -173,26 +174,81 @@
                                    @endif
                                </p>  --}}
                                {{-- <p style="font-size: 20px">{{$currency->symbol}}{{ $patientAppointment->payment }}</p> --}}
-                               <span style="font-size:18px;" class="badge badge-pill">{{$currency->symbol}}{{ $patientAppointment->gst_price }}({{ $patientAppointment->gst_tax }}%)</span>
+                               <span style="font-size:18px;" class="badge badge-pill">{{ $patientAppointment->payment_mode }}</span>
+                           </div>
+                           </div>
+                       </div>
+
+                        <div class="row" style="bottom: 0;">
+                            <div class="col-sm-12">
+                               <div class="form-group">
+                               <label for="payment">@lang('GST')({{ $patientAppointment->gst_tax }}%)</label>
+                               {{-- <p style="font-size: 20px">
+                                   @if($patientAppointment->status == 1)
+                                   <span class="badge badge-pill badge-success">@lang('Paid')</span>
+                                   @else
+                                   <span class="badge badge-pill badge-danger">@lang('Unpaid')</span>
+                                   @endif
+                               </p>  --}}
+                               {{-- <p style="font-size: 20px">{{$currency->symbol}}{{ $patientAppointment->payment }}</p> --}}
+                               <span style="font-size:18px;" class="badge badge-pill">{{$currency->symbol}}{{ $patientAppointment->gst_price }}</span>
                            </div>
                            </div>
                        </div>
 
 
-                       <div class="row" style="bottom: 0">
+                       @if ($patientAppointment->payment_mode == "Card")
+                       <div class="row" style="bottom: 0;">
                         <div class="col-sm-12">
                            <div class="form-group">
-                            <label for="payment">@lang('Total')</label>
-                            @if($patientAppointment->status == 1)
-                            <span class="badge badge-pill badge-success">@lang('Paid')</span>
-                            @else
-                            <span class="badge badge-pill badge-danger">@lang('Unpaid')</span>
-                            @endif
-                       
-                           <span style="font-size:18px;" class="badge badge-pill">{{$currency->symbol}}{{ $patientAppointment->payment }}</span>
+                           <label for="payment">@lang('Card')({{ $patientAppointment->card_tax }}%)</label>
+                           {{-- <p style="font-size: 20px">
+                               @if($patientAppointment->status == 1)
+                               <span class="badge badge-pill badge-success">@lang('Paid')</span>
+                               @else
+                               <span class="badge badge-pill badge-danger">@lang('Unpaid')</span>
+                               @endif
+                           </p>  --}}
+                           {{-- <p style="font-size: 20px">{{$currency->symbol}}{{ $patientAppointment->payment }}</p> --}}
+                           <span style="font-size:18px;" class="badge badge-pill">{{ $patientAppointment->card_tax_payment }}</span>
                        </div>
                        </div>
                    </div>
+                   @endif
+
+
+                   @if ($patientAppointment->payment_mode == "Card")
+                   <div class="row" style="bottom: 0">
+                    <div class="col-sm-12">
+                       <div class="form-group">
+                        <label for="payment">@lang('Total')</label>
+                        @if($patientAppointment->status == 1)
+                        <span class="badge badge-pill badge-success">@lang('Paid')</span>
+                        @else
+                        <span class="badge badge-pill badge-danger">@lang('Unpaid')</span>
+                        @endif
+                   
+                       <span style="font-size:18px;" class="badge badge-pill">{{$currency->symbol}}{{ $patientAppointment->total_plus_card }}</span>
+                   </div>
+                   </div>
+               </div>
+                   @else
+                   <div class="row" style="bottom: 0">
+                    <div class="col-sm-12">
+                       <div class="form-group">
+                        <label for="payment">@lang('Total')</label>
+                        @if($patientAppointment->status == 1)
+                        <span class="badge badge-pill badge-success">@lang('Paid')</span>
+                        @else
+                        <span class="badge badge-pill badge-danger">@lang('Unpaid')</span>
+                        @endif
+                   
+                       <span style="font-size:18px;" class="badge badge-pill">{{$currency->symbol}}{{ $patientAppointment->payment }}</span>
+                   </div>
+                   </div>
+               </div>
+                   @endif
+                    
 
 
                 </div>
