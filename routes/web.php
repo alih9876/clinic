@@ -66,6 +66,8 @@ Route::post('procedurecategory-update/{id}', [App\Http\Controllers\ProcedureCate
 Route::post('procedurecategory-delete/{id}', [App\Http\Controllers\ProcedureCategoryController::class, 'delete'])->name('procedurecategory-delete');
 
 
+Route::post('new_patient_store', [App\Http\Controllers\PatientDetailController::class, 'storeNewPatient'])->name('new-patient.store');
+Route::post('new_procedure_store', [App\Http\Controllers\ProcedureController::class, 'storeNewProcedure'])->name('new-procedure.store');
 
 // procedure 
 

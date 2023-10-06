@@ -6,6 +6,8 @@ use App\Models\AccountHeader;
 use App\Models\Company;
 use App\Models\Insurance;
 use App\Models\Procedure;
+use App\Models\Uom;
+use App\Models\procedureCategory;
 use App\Models\paid_payment;
 use App\Models\HospitalInventory;
 use App\Models\ApplicationSetting;
@@ -195,6 +197,7 @@ class InvoiceController extends Controller
         $accountHeaders = AccountHeader::where('type', 'Debit')->where('status', '1')->get();
         $insurances = Insurance::where('status', '1')->get();
         $doctors = User::role('Doctor')->where('status', '1')->orderBy('name')->get(['id', 'name']);
+        $procedures = Procedure::orderBy('name')->get();
         $id = null;
         $appointment = PatientAppointment::all();
         $da = ApplicationSetting::where('id',1)->first();
@@ -205,8 +208,11 @@ class InvoiceController extends Controller
             $card_tax = 0;  
         }
 
+        $uoms = Uom::all();
+        $procedure_categories = procedureCategory::all();
+
         $patients = User::role('Patient')->where('company_id', session('company_id'))->orderBy('name')->get(['id', 'name']);
-        return view('invoices.create', compact('card_tax','accountHeaders', 'insurances', 'patients','doctors','appointment','id'));
+        return view('invoices.create', compact('card_tax','accountHeaders','uoms','procedure_categories', 'insurances', 'patients','procedures','doctors','appointment','id'));
     }
 
     public function mycreate(Request $request , $id)

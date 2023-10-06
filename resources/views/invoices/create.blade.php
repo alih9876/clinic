@@ -37,7 +37,7 @@
                     <div class="row">
                         <div class="col-md-3">
                             <div class="form-group">
-                                <label for="user_id">@lang('Select Patient') <b class="ambitious-crimson">*</b></label>
+                                <label for="user_id">@lang('Select Patient') <b class="ambitious-crimson">*</b></label>   <a style="margin-left:15px"  href="javascript:void(0)" data-toggle="modal" data-target="#newPatient">  <i class="fas fa-plus"></i></a>
                                 <select name="user_id" id="user_id" class="form-control custom-width-100 select2 @error('user_id') is-invalid @enderror" required>
                                     <option value="">--@lang('Select')--</option>
                                     @foreach($patients as $patient)
@@ -49,6 +49,7 @@
                                         {{ $message }}
                                     </div>
                                 @enderror
+                             
                             </div>
                         </div>
                         <div class="col-md-3">
@@ -101,9 +102,9 @@
                                 <table id="t1" class="table">
                                     <thead>
                                         <tr>
-                                            <th scope="col" class="custom-th-width-20">Item Type</th>
-                                            <th scope="col" class="custom-th-width-20">Items</th>
-                                            <th scope="col" class="custom-th-width-12">Available</th>
+                                            {{-- <th scope="col" class="custom-th-width-20">Item Type</th> --}}
+                                            <th scope="col" class="custom-th-width-20">Procedures <a style="margin-left:15px;color:white"  href="javascript:void(0)" data-toggle="modal" data-target="#newProcedure">  <i class="fas fa-plus"></i></a></th>
+                                            {{-- <th scope="col" class="custom-th-width-12">Available</th> --}}
                                             <th scope="col" class="custom-th-width-15">@lang('Quantity')</th>
                                             <th scope="col" class="custom-th-width-15">@lang('Price')</th>
                                             <th scope="col" class="custom-th-width-15">@lang('Sub Total')</th>
@@ -145,32 +146,34 @@
                                   
                                     <tbody id="invoice">
                                         <tr>
-                                            <td>
+                                            {{-- <td>
                                                 <select  id="account_name_0" data-id="0" name="account_name[]" class="form-control account_name" required>
                                                     <option value="">Select</option>
                                                     <option value="Procedures">Procedures</option>
                                                     <option value="Inventories">Inventories</option>
                                                 </select>
-                                            </td>
+                                            </td> --}}
                                             <td>
-                                                <input  id="check" type="hidden"  name="check" class="form-control check" value="">
+                                                <input  id="data_id_count" type="hidden"  name="data_id_count" class="form-control data_id_count" value="0">
+                                                {{-- <input  id="check" type="hidden"  name="check" class="form-control check" value=""> --}}
+                                                <input  id="check" type="hidden"  name="check" class="form-control check" value="Procedures">
                                                 <select style="width: 80%" id="procedure_id_0" data-id="0" name="procedure_id[]" class="form-control custom-width-50 procedure_id procedure_id_0">
                                                     <option value="">Select</option>
-                                                    {{-- <option value="0">Procedures</option>
-                                                    <option value="1">Inventories</option> --}}
+                                                    @foreach($procedures as $procedure)
+                                                    <option value="{{ $procedure->id }}">{{ $procedure->name}}</option>
+                                                @endforeach
                                                 </select>
-                                                <select style="width: 80%" id="in_id_0" data-id="0" name="in_id[]" class="form-control custom-width-50 in_id in_id_0">
+                                                {{-- <select style="width: 80%" id="in_id_0" data-id="0" name="in_id[]" class="form-control custom-width-50 in_id in_id_0">
                                                     <option value="">Select</option>
-                                                    {{-- <option value="0">Procedures</option>
-                                                    <option value="1">Inventories</option> --}}
-                                                </select>
+                                            
+                                                </select> --}}
                                                 
                                             </td>
 
                                             
-                                            <td>
+                                            {{-- <td>
                                                 <input  id="check_consume_0" type="text"  name="check_consume[]" class="form-control check_consume_0" value="" readonly> 
-                                            </td>
+                                            </td> --}}
                                             {{-- <td>
                                                
                                                 
@@ -178,7 +181,7 @@
                                             <td>
                                             
                                                 <input data_id="0"  id="quantity_0" type="number" step=".01" name="quantity[]" class="form-control quantity quantity_0" value="" placeholder="@lang('Quantity')" required>
-                                                <input  id="uom_0" type="text" step=".01" name="uom[]" class="form-control uom_0" value="" disabled>
+                                                {{-- <input  id="uom_0" type="text" step=".01" name="uom[]" class="form-control uom_0" value="" disabled> --}}
                                                 {{-- <label style="display:inline">a</label> --}}
                                         
                                             </td>
@@ -198,7 +201,7 @@
                                     </tbody>
                                     <tbody>
                                         <tr>
-                                            <td colspan="5"></td>
+                                            <td colspan="3"></td>
                                             <td class="ambitious-right">@lang('Total')</td>
                                             <td>
                                                 <input id="total" type="number" step=".01" name="total" class="form-control total" value="{{ old('total', '0.00') }}" placeholder="@lang('Total')" readonly>
@@ -206,7 +209,7 @@
                                             <td></td>
                                         </tr>
                                         <tr>
-                                            <td colspan="4"></td>
+                                            <td colspan="2"></td>
                                             <td class="text-right">@lang('Discount')</td>
                                             <td class="text-right">
                                                 <div class="input-group">
@@ -222,7 +225,7 @@
                                             <td></td>
                                         </tr>
                                         <tr hidden>
-                                            <td colspan="2"></td>
+                                            <td colspan="1"></td>
                                             <td class="text-right">@lang('Vat')</td>
                                             <td class="text-right">
                                                 <div class="input-group">
@@ -238,7 +241,7 @@
                                             <td></td>
                                         </tr>
                                         <tr>
-                                            <td colspan="5"></td>
+                                            <td colspan="3"></td>
                                             <td class="ambitious-right">@lang('Grand Total')</td>
                                             <td>
                                                 <input id="grand_total" type="number" step=".01" name="grand_total" class="form-control grand_total" value="{{ old('grand_total', '0.00') }}" placeholder="@lang('Grand Total')" readonly>
@@ -246,7 +249,7 @@
                                             <td></td>
                                         </tr>
                                         <tr>
-                                            <td colspan="5"></td>
+                                            <td colspan="3"></td>
                                             <td class="ambitious-right">@lang('Paid')<b class="ambitious-crimson">*</b></td>
                                             <td>
                                                 <input type="number" step=".01" name="paid" class="form-control paid" value="{{ old('paid') }}" placeholder="@lang('Paid')" required>
@@ -254,7 +257,7 @@
                                             <td></td>
                                         </tr>
                                         <tr>
-                                            <td colspan="5"></td>
+                                            <td colspan="3"></td>
                                             <td class="ambitious-right">@lang('Due')</td>
                                             <td>
                                                 <input id="due" type="number" step=".01" name="due" class="form-control due" value="{{ old('due') }}" placeholder="@lang('Due')" readonly>
@@ -264,7 +267,7 @@
 
                                        
                                         <tr id="card_row">
-                                            <td colspan="5"></td>
+                                            <td colspan="3"></td>
                                             <td class="ambitious-right">@lang('Card_Payment')<span style="font-weight:bold">({{($card_tax)}}%)</span></td>
                                             <td>
                                                 <input id="due" type="number" step=".01" name="due" class="form-control actual_card_payment" value="" readonly>
@@ -274,7 +277,7 @@
                                    
 
                                         <tr>
-                                            <td colspan="4"></td>
+                                            <td colspan="2"></td>
                                             <td  style="font-weight:bold" class="ambitious-right">@lang('Payment Mode'):</td>
                                             <td>
                                                 <input id="mode1" class="form-control"  type="radio" name="payment_mode" id="cash" value="Cash" checked/>
@@ -310,9 +313,529 @@
         </div>
     </div>
 </div>
+
+
+
+
+
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+    <div class="modal fade" id="newPatient">
+        <div class="modal-dialog">
+            <div style="height:600px;overflow:auto;" class="modal-content">
+                <div class="modal-header">
+                    <div class="card-header">
+                    <h5 class="modal-title">@lang('Add New Patient')</h5>
+                    </div>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+
+                <div id="modal-body" class="modal-body">
+                    <div class="card-body">
+                        <form id="newpatientForm"  class="form-material form-horizontal" action="{{ route('new-patient.store') }}" method="POST">
+                            <div class="row">
+                                {{-- <input type="hidden" id="patient_id" name="patient_id" value="{{$id}}" class="form-control"> --}}
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label for="name">@lang('Name') <b class="ambitious-crimson">*</b></label>
+                                        <div class="input-group mb-3">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text"><i class="fas fa-signature"></i></span>
+                                            </div>
+                                            <input type="text" id="name" name="name" value="{{ old('name') }}" class="form-control @error('name') is-invalid @enderror" placeholder="@lang('Name')" required>
+                                            @error('name')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="name">@lang('Gender') <b class="ambitious-crimson">*</b></label>
+                                    {{-- <div class="form-group input-group mb-3"> --}}
+    
+                                        <!-- Group of default radios - option 1 -->
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="gender" id="male" value="male" checked>
+                                            <label class="form-check-label" style="margin-left: 20px" for="male">
+                                              Male
+                                            </label>
+                                          </div>
+                                          <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="gender" id="female" value="female" >
+                                            <label class="form-check-label" style="margin-left: 20px" for="female">
+                                              Female
+                                            </label>
+                                          </div>  
+                                </div>
+                            </div>
+                        </div>
+                     
+
+
+                        <div class ="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="cnic">@lang('CNIC') <b class="ambitious-crimson"></b></label>
+                                    <div class="input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fas fa-signature"></i></span>
+                                        </div>
+                                        <input  data-inputmask="'mask': '99999-9999999-9'" type="text" id="cnic" name="cnic" value="{{ old('cnic') }}" class="form-control @error('cnic') is-invalid @enderror" placeholder="@lang('XXXXX-XXXXXXX-X')">
+                                        @error('cnic')
+                                            <div class="invalid-feedback">
+                                                {{ $message }}
+                                            </div>
+                                        @enderror
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="phone">@lang('Phone')</label>
+                                    <div class="input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                                        </div>
+                                        <input type="text" id="phone" name="phone" value="{{ old('phone') }}" class="form-control @error('phone') is-invalid @enderror" placeholder="@lang('Phone')">
+                                        @error('phone')
+                                            <div class="invalid-feedback">
+                                                {{ $message }}
+                                            </div>
+                                        @enderror
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+
+
+
+
+                  
+
+
+                      
+
+
+                <div align="center" class="result-response" id="result-response"></div>
+                <br>
+                <div class="modal-footer">
+                
+                    <div>
+                    <button type="submit" value="" class="btn btn-primary" id="submit-btn">
+                        {{__('Submit')}}
+                      </button>
+        
+                    {{-- <button type="submit" class="btn btn-primary">Submit</button> --}}
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+                </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+</div>
+
+
+
+
+
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+    <div class="modal fade" id="newProcedure">
+        <div class="modal-dialog">
+            <div style="height:600px;overflow:auto;" class="modal-content">
+                <div class="modal-header">
+                    <div class="card-header">
+                    <h5 class="modal-title">@lang('Add New Procedure')</h5>
+                    </div>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+
+                <div id="modal-body" class="modal-body">
+                    <div class="card-body">
+                        <form id="newprocedureForm"  class="form-material form-horizontal" action="{{ route('new-procedure.store') }}" method="POST">
+                            <div class="row">
+                                {{-- <input type="hidden" id="patient_id" name="patient_id" value="{{$id}}" class="form-control"> --}}
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label for="name">@lang('Name') <b class="ambitious-crimson">*</b></label>
+                                        <div class="input-group mb-3">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text"><i class="fas fa-signature"></i></span>
+                                            </div>
+                                            <input type="text" id="procedure_name" name="procedure_name" value="{{ old('procedure_name') }}" class="form-control @error('procedure_name') is-invalid @enderror" placeholder="@lang('Name')" required>
+                                            @error('procedure_name')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="name">@lang('Price') <b class="ambitious-crimson">*</b></label>
+                                    <div class="input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fas fa-signature"></i></span>
+                                        </div>
+                                        <input type="text" id="price" name="price" value="{{ old('price') }}" class="form-control @error('price') is-invalid @enderror" placeholder="@lang('Price')" required>
+                                        @error('price')
+                                            <div class="invalid-feedback">
+                                                {{ $message }}
+                                            </div>
+                                        @enderror
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                     
+
+
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label for="name">@lang('Doctor Share') <b class="ambitious-crimson">*</b></label>
+                                        <div class="input-group mb-3">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text"><i class="fas fa-signature"></i></span>
+                                            </div>
+                                            <input type="number" id="doctor_share" name="doctor_share" value="{{ old('doctor_share') }}" class="form-control @error('doctor_share') is-invalid @enderror" placeholder="@lang('Doctor Share')" required>
+                                            @error('doctor_share')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
+
+
+
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label for="name">@lang('UOM') <b class="ambitious-crimson">*</b></label>
+                                            <div class="input-group mb-3">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text"><i class="fas fa-signature"></i></span>
+                                                </div>
+                                                <select class="form-control" name="uom_id" id="uom_id" required>
+                                                    <option value="">--Select UOM--</option>
+                                                    @foreach($uoms as $uom)
+                                                        <option value="{{ $uom->id }}">{{ $uom->name}}</option>
+                                                    @endforeach
+                                                </select>
+                                                {{-- <input type="number" id="uom_id" name="uom_id" value="{{ old('uom_id') }}" class="form-control @error('uom_id') is-invalid @enderror" placeholder="@lang('UOM')" required> --}}
+                                                @error('uom_id')
+                                                    <div class="invalid-feedback">
+                                                        {{ $message }}
+                                                    </div>
+                                                @enderror
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </div>
+
+
+
+
+
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label for="name">@lang('Category') <b class="ambitious-crimson">*</b></label>
+                                                <div class="input-group mb-3">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text"><i class="fas fa-signature"></i></span>
+                                                    </div>
+                                                    <select class="form-control" name="category_id" id="category_id" required>
+                                                        <option value="">--Select Category--</option>
+                                                        @foreach($procedure_categories as $category)
+                                                            <option value="{{ $category->id }}">{{ $category->name}}</option>
+                                                        @endforeach
+                                                    </select>
+                                                    {{-- <input type="number" id="uom_id" name="uom_id" value="{{ old('uom_id') }}" class="form-control @error('uom_id') is-invalid @enderror" placeholder="@lang('UOM')" required> --}}
+                                                    @error('category_id')
+                                                        <div class="invalid-feedback">
+                                                            {{ $message }}
+                                                        </div>
+                                                    @enderror
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </div>
+
+
+
+
+
+
+                  
+
+
+                      
+
+
+                <div align="center" class="result-response2" id="result-response2"></div>
+                <br>
+                <div class="modal-footer">
+                
+                    <div>
+                    <button type="submit" value="" class="btn btn-primary" id="submit-btn">
+                        {{__('Submit')}}
+                      </button>
+        
+                    {{-- <button type="submit" class="btn btn-primary">Submit</button> --}}
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+                </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+</div>
+
+
+
 @endsection
 
 @push('footer')
+
+<script>
+      $(":input").inputmask();
+$("#newpatientForm").submit(function (e) {
+    e.preventDefault();
+    var attributeValue =  $("#submit-btn").attr('disabled');
+if (attributeValue === "disabled") {
+    return;
+}
+//  $("#submit-btn span").remove();
+ $("#submit-btn").attr("disabled", "disabled");
+ var formData = new FormData(this);
+
+    $.ajax({
+    type: "post",
+    // data: $(this).serialize(),
+    data: formData,
+    url: $(this).attr("action"),
+    contentType: false,
+    cache: false,
+    processData:false,
+    dataType: "json",
+    success: function (response) {
+        // $("#submit-btn span").remove();
+        $("#submit-btn").removeAttr("disabled");
+        if (response.status) {
+                    $("#result-response").html("");
+                    $("#result-response").css("color", "green");
+                    $("#result-response").html(response.message);
+                    $("#result-response").show();
+                
+                    var patients = ' <option value="">Select</option>';
+                    $.each(response.patients, function (i, patient) { 
+            //             var option = $("<option>")
+            // .val(patient.id)
+            // .text(patient.name);
+            if (patient.id === response.user_id) {
+                     
+                        var sel =' <option value="'+patient.id+'" selected>'+patient.name+'</option>';
+            }
+            else{
+                var sel =' <option value="'+patient.id+'">'+patient.name+'</option>';
+            }
+                   patients += sel;
+                  
+                });
+           
+                    setTimeout(function () {
+                        $("#newPatient").fadeOut();
+                        $('#newPatient').modal('hide');
+                    
+
+
+                        $('#user_id').html(patients);
+                        $('#user_id').select2();
+                        $("#name").val("");
+                        $("#cnic").val("");
+                        $("#phone").val("");
+
+                        // $("#age").val("");
+                        // location.reload();
+                        // $(".modal-body").empty();
+                        $("#result-response").html("");
+                        return;
+                    }, 3000);
+                  
+                      
+        }
+       
+    },
+    error: function (jqXHR, exception) {
+      
+        // $("#submit-btn span").remove();
+        $("#submit-btn").removeAttr("disabled");
+        $("#result-response").html("");
+        $("#result-response").css("color", "red");
+        $("#result-response").show();
+        // $("#login-response").show();
+        // $(".login-response").css("color", "red");
+        $.each(jqXHR.responseJSON, function (key, item) {
+            $("#result-response").append("<span>" + item + "</span><br>");
+        });
+        $("#result-response").focus();
+        // $('html, body').animate({
+        //             scrollTop: $('#result-response').offset().top
+        // }, 1000); 
+        setTimeout(function () {
+            $("#result-response").html("");
+        }, 3000);
+    },
+});
+});
+
+
+
+
+
+
+
+$("#newprocedureForm").submit(function (e) {
+    e.preventDefault();
+    var attributeValue =  $("#submit-btn").attr('disabled');
+if (attributeValue === "disabled") {
+    return;
+}
+//  $("#submit-btn span").remove();
+ $("#submit-btn").attr("disabled", "disabled");
+ var formData = new FormData(this);
+
+    $.ajax({
+    type: "post",
+    // data: $(this).serialize(),
+    data: formData,
+    url: $(this).attr("action"),
+    contentType: false,
+    cache: false,
+    processData:false,
+    dataType: "json",
+    success: function (response) {
+        // $("#submit-btn span").remove();
+        $("#submit-btn").removeAttr("disabled");
+        if (response.status) {
+                    $("#result-response2").html("");
+                    $("#result-response2").css("color", "green");
+                    $("#result-response2").html(response.message);
+                    $("#result-response2").show();
+                var data_check =    $("#data_id_count").val();
+            
+                    var procedures = ' <option value="">Select</option>';
+                    $.each(response.procedures, function (i, procedure) { 
+                        // var sel =' <option value="'+procedure.id+'" selected>'+procedure.name+'</option>';
+            if (procedure.id === response.procedure_id) {
+                     
+                        var sel =' <option value="'+procedure.id+'" selected>'+procedure.name+'</option>';
+            }
+            else{
+                var sel =' <option value="'+procedure.id+'">'+procedure.name+'</option>';
+            }
+                   procedures += sel;
+                  
+                });
+
+
+
+
+                // var procedures2 = ' <option value="">Select</option>';
+                //     $.each(response.procedures, function (i, procedure) { 
+                //         var sel =' <option value="'+procedure.id+'">'+procedure.name+'</option>';
+                //    procedures2 += sel;
+                  
+                // });
+
+           
+                    setTimeout(function () {
+                        $("#newProcedure").fadeOut();
+                        $('#newProcedure').modal('hide');
+                        // $('#procedure_id_'+data_check).html(procedures);
+                        $('.procedure_id').html(procedures);
+                        $('.price').val(response.procedure_price);
+                            $('.quantity').val(1);
+                            $('.quantity').trigger('change');
+                        // $('.procedure_id').select2();
+                        $("#procedure_name").val("");
+                        $("#price").val("");
+                        $("#doctor_share").val("");
+                        $("#uom_id").val("");
+                        $("#category_id").val("");
+                        // $("#age").val("");
+                        // location.reload();
+                        // $(".modal-body").empty();
+                        $("#result-response2").html("");
+                        return;
+                    }, 3000);
+                  
+                      
+        }
+       
+    },
+    error: function (jqXHR, exception) {
+      
+        // $("#submit-btn span").remove();
+        $("#submit-btn").removeAttr("disabled");
+        $("#result-response2").html("");
+        $("#result-response2").css("color", "red");
+        $("#result-response2").show();
+        // $("#login-response").show();
+        // $(".login-response").css("color", "red");
+        $.each(jqXHR.responseJSON, function (key, item) {
+            $("#result-response2").append("<span>" + item + "</span><br>");
+        });
+        $("#result-response2").focus();
+        // $('html, body').animate({
+        //             scrollTop: $('#result-response').offset().top
+        // }, 1000); 
+        setTimeout(function () {
+            $("#result-response2").html("");
+        }, 3000);
+    },
+});
+});
+
+</script>
 
     <script src="{{ asset('assets/js/custom/invoice.js') }}"></script>
 @endpush

@@ -11,9 +11,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
+use Validator;
 
 class PatientDetailController extends Controller
 {
+    public $User_id = null;
     /**
      * Constructor
      */
@@ -224,5 +226,63 @@ class PatientDetailController extends Controller
                 'password' => ['nullable', 'string', 'min:8', 'max:255']
             ]);
         }
+    }
+
+
+    public function storeNewPatient(Request $request){
+
+         
+        $validator = Validator::make($request->all(), [
+            'name' => ['required', 'string', 'max:255'],   // required and email format validation
+            'gender' => ['required', 'in:male,female,other'],
+
+        ]); // create the validations
+
+
+        if ($validator->fails())   //check all validations are fine, if not then redirect and show error messages
+        {
+            return response()->json($validator->errors(),422);
+          
+        }
+
+        $userData = $request->only(['name','phone','gender']);
+        $userData['company_id'] = session('company_id');
+        // if ($request->age) {
+        //     $userData['age'] = $request->age;
+        // }
+        if ($request->cnic) {
+            $exists = User::where('cnic',$request->cnic)->first();
+            if($exists){
+                return response()->json(['message'=>'CNIC Already Exists'],422);  
+            }
+            $userData['cnic'] = $request->cnic;
+        }
+           $userData['status'] = '1';
+
+         
+           try {
+    DB::transaction(function () use ($request,$userData) {
+        $user = User::create($userData);
+        $role = Role::where('name', 'Patient')->first();
+        $user->assignRole([$role->id]);
+        $user->companies()->attach(session('company_id'));
+         $this->User_id = $user->id;
+
+            });
+} catch (Exception $e) {
+    return response()->json("Patient Not Added Successfully.Something Went Wrong",422); 
+}
+$patient_array = array();
+$patients = User::role('Patient')->where('company_id', session('company_id'))->orderBy('name')->get(['id', 'name']);
+foreach ($patients as $key => $value) {
+    $patient_array[] = [
+        'id'=>$value->id,
+        'name'=>$value->name,
+    ];
+}
+
+return response()->json(["status"=>true,'user_id'=>$this->User_id,'patients'=>$patient_array,"message" => __('Patient Added Successfully')]);
+
+
     }
 }

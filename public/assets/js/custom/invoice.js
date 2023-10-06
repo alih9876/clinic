@@ -69,7 +69,7 @@ payment_mode = value;
   })
 
 
-   $('.procedure_id').hide();
+  //  $('.procedure_id').hide();
    $('.in_id').hide();
    $('.quantity').prop('disabled', true);
    
@@ -82,22 +82,23 @@ payment_mode = value;
 
     $(document).on('click', '.m-add', function () {
         ++i;
-        var account_name= $('.account_name').html();
+        // var account_name= $('.account_name').html();
         var procedures= $('.procedure_id').html();
-        var inventories= $('.in_id').html();
+        // var inventories= $('.in_id').html();
         // alert(procedures);
        
-        $('#invoice').append('<tr><td><select  id="account_name_'+i+'" data-id="'+i+'" name="account_name[]" class="form-control account_name" required>'+account_name+'</select></td> <td><select style="width: 80%" id="procedure_id_'+i+'" data-id="'+i+'" name="procedure_id[]" class="form-control custom-width-50 procedure_id procedure_id_'+i+'">'+procedures+'</select>  <select style="width: 80%" id="in_id_'+i+'" data-id="'+i+'" name="in_id[]" class="form-control custom-width-50 in_id in_id_'+i+'">'+inventories+'</select></td> </td> <td><input  id="check_consume_'+i+'" type="text"  name="check_consume[]" class="form-control check_consume_'+i+'" value="" readonly> </td>  <td><input  id="quantity_'+i+'" type="number" step=".01" name="quantity[]" class="form-control quantity quantity_'+i+'" value="" placeholder="Quantity" required>  <input  id="uom_'+i+'" type="text" step=".01" name="uom[]" class="form-control uom_'+i+'" value="" disabled></td> <td><input id="price_'+i+'" type="number" step=".01" name="price[]" class="form-control price price_'+i+'" value="" placeholder="Price" required></td> <td><input id="sub_total_'+i+'" type="number" step=".01" name="sub_total[]" class="form-control sub_total" value="0.00" placeholder="Sub Total" readonly></td> <td><button type="button" class="btn btn-info m-add"><i class="fas fa-plus"></i></button><button type="button" class="btn btn-info m-remove"><i class="fas fa-trash"></i></button></td></tr>');
-        $('.procedure_id_'+i).hide();
-        $('.in_id_'+i).hide();
+        $('#invoice').append('<tr><td><select style="width: 80%" id="procedure_id_'+i+'" data-id="'+i+'" name="procedure_id[]" class="form-control custom-width-50 procedure_id procedure_id_'+i+'">'+procedures+'</select></td> <td><input  id="quantity_'+i+'" type="number" step=".01" name="quantity[]" class="form-control quantity quantity_'+i+'" value="" placeholder="Quantity" required> </td> <td><input id="price_'+i+'" type="number" step=".01" name="price[]" class="form-control price price_'+i+'" value="" placeholder="Price" required></td> <td><input id="sub_total_'+i+'" type="number" step=".01" name="sub_total[]" class="form-control sub_total" value="0.00" placeholder="Sub Total" readonly></td> <td><button type="button" class="btn btn-info m-add"><i class="fas fa-plus"></i></button><button type="button" class="btn btn-info m-remove"><i class="fas fa-trash"></i></button></td></tr>');
+        // $('.procedure_id_'+i).hide();
+        // $('.in_id_'+i).hide();
         $('#quantity_'+i).prop('disabled', true);
-        $('#account_name_'+i).val('');
+        // $('#account_name_'+i).val('');
         $('#procedure_id_'+i).val('');
-        $('#in_id_'+i).val('');
-        $('#check_consume_'+i).val('');
+        // $('#in_id_'+i).val('');
+        // $('#check_consume_'+i).val('');
         $('#quantity_'+i).val('');
         $('#price_'+i).val('');
-        $('#uom_'+i).val('');
+        $('.data_id_count').val(i);
+        // $('#uom_'+i).val('');
         $('#sub_total_'+i).val('');
       });
 
@@ -127,7 +128,7 @@ payment_mode = value;
         check_account_name =1;
       var id=$(this).val();
       var dataId = $(this).data('id');
-      // alert(id);
+     
       $.ajax({
                    type: "POST",
                    dataType: "JSON",
@@ -192,7 +193,7 @@ payment_mode = value;
   var id=$(this).val();
   var dataId = $(this).data('id');
   var check = $('#check').val();
-//   alert(check);
+  // alert(check);
   $.ajax({
                type: "POST",
                dataType: "JSON",
@@ -251,7 +252,6 @@ payment_mode = value;
   var id=$(this).val();
   var dataId = $(this).data('id');
   var check = $('#check').val();
-
   $.ajax({
                type: "POST",
                dataType: "JSON",
@@ -267,10 +267,13 @@ payment_mode = value;
                   $('.uom_'+dataId).val(response.uom);
                   $('#quantity_'+dataId).prop('disabled', false);
                   $('#sub_total_'+dataId).val('');
-                  $('#quantity_'+dataId).val('');
-                  $('#grand_total').val('');
-                  $('#due').val('');
-                  $('#total').val('');
+                  // $('#quantity_'+dataId).val('');
+                  $('#quantity_'+dataId).val(1);
+                  $('.quantity').trigger('change');
+          
+                  // $('#grand_total').val('');
+                  // $('#due').val('');
+                  // $('#total').val('');
                  
                 //   $('.executive_zone_id_'+dataId).val(response.zone);
                   }else{
@@ -331,17 +334,19 @@ payment_mode = value;
     let total = parseFloat($('meta[name="invoice-total"]').attr('content'));
     let grand_total = parseFloat($('meta[name="invoice-grand-total"]').attr('content'));
     console.log(total,grand_total);
+
     $(document).on('change keyup', '.quantity, .price', function () {
+     
         let quantity = $(this).parent().parent().find('.quantity').val();
         quantity = isNaN(quantity) ? 0 : parseFloat(quantity);
         quantity = parseFloat(quantity.toFixed(2));
-
+    
         let price = $(this).parent().parent().find('.price').val();
         price = isNaN(price) ? 0 : parseFloat(price);
         price = parseFloat(price.toFixed(2));
-
-        if (isNaN(price) || isNaN(quantity))
+        if (isNaN(price) || isNaN(quantity)){
             $(this).parent().parent().find('.sub_total').val(null);
+        }
         else {
             let subTotal = quantity * price;
             $(this).parent().parent().find('.sub_total').val(subTotal.toFixed(2));
@@ -354,7 +359,6 @@ payment_mode = value;
                 total += parseFloat(st);
         });
         $('.total').val(total.toFixed(2));
-
         calculateDiscount();
     });
 
@@ -386,7 +390,6 @@ payment_mode = value;
         let discount_percentage = $('.discount_percentage').val();
         discount_percentage = (!discount_percentage.length || isNaN(discount_percentage)) ? 0 : parseFloat(discount_percentage);
         discount_percentage = parseFloat(discount_percentage.toFixed(2));
-
         if (discount_percentage > 0) {
           // if(grand_price == 0){
          
@@ -414,7 +417,6 @@ payment_mode = value;
           //   $('.discount').val(discount.toFixed(2)); 
           // }
         }
-
         calculateVat();
     }
 
@@ -442,8 +444,8 @@ payment_mode = value;
 
         let vat = $('.vat').val();
         vat = (!vat.length || isNaN(vat)) ? 0 : parseFloat(vat);
-
         if(payment_mode == "Cash"){
+       
         var tot = $('.total').val();
         grand_total = tot - discount;
         grand_total += vat;
@@ -451,6 +453,7 @@ payment_mode = value;
         $('.grand_total').val(grand_total.toFixed(2));
         }
         else if(payment_mode == "Card"){
+        
           var tot = $('.total').val();
           card_tax_payment2 = previous_card_tax_payment;
           grand_total = tot- discount;
@@ -467,6 +470,7 @@ payment_mode = value;
           grand_total += vat;
           grand_price = grand_total;
           $('.grand_total').val(grand_total.toFixed(2)); 
+      
         }
 
         // }
