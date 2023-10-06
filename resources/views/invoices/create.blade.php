@@ -505,7 +505,7 @@
                                         <div class="input-group-prepend">
                                             <span class="input-group-text"><i class="fas fa-signature"></i></span>
                                         </div>
-                                        <input type="text" id="price" name="price" value="{{ old('price') }}" class="form-control @error('price') is-invalid @enderror" placeholder="@lang('Price')" required>
+                                        <input type="text" id="price" name="price" value="" class="form-control @error('price') is-invalid @enderror" placeholder="@lang('Price')" required>
                                         @error('price')
                                             <div class="invalid-feedback">
                                                 {{ $message }}
@@ -793,6 +793,7 @@ if (attributeValue === "disabled") {
                         // $('#procedure_id_'+data_check).html(procedures);
                         $('.procedure_id').html(procedures);
                         $('.price').val(response.procedure_price);
+                        $('.quantity').prop('disabled', false);
                             $('.quantity').val(1);
                             $('.quantity').trigger('change');
                         // $('.procedure_id').select2();

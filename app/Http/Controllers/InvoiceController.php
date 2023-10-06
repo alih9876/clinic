@@ -383,8 +383,8 @@ class InvoiceController extends Controller
             $available = 0;
           
             $payment_mode = $request->payment_mode;
-            foreach ($request->account_name as $key => $value) {
-                if($value == "Procedures"){
+            // dd($request->all());
+            foreach ($request->procedure_id as $key => $value) {
                     // $invoice = Invoice::create([
                     //     'company_id' => session('company_id'),
                     //     'user_id' => (int)$request->user_id,
@@ -394,7 +394,7 @@ class InvoiceController extends Controller
                     // ]);
                 $itemTotal = round(($request->quantity[$key] * $request->price[$key]), 2);
             $idd= $request->procedure_id[$key];
-       
+         
             // dd( $payment_mode);
              $doctor_share = Procedure::where('id', $idd)->first();
              $da = ApplicationSetting::where('id',1)->first();
@@ -436,7 +436,8 @@ class InvoiceController extends Controller
                     'company_id' => session('company_id'),
                     'invoice_id' => $invoice->id,
                     'account_name' => 'None',
-                    'invoice_type' => $request->account_name[$key],
+                    // 'invoice_type' => $request->account_name[$key],
+                    'invoice_type' => 'Procedures',
                     'procedure_id' => $request->procedure_id[$key],
                     'doctor_share' => $doctor_share->doctor_share,
                     'account_type' => 'Debit',
@@ -511,378 +512,8 @@ class InvoiceController extends Controller
                 'paid' => round($request->paid, 2),
                 'due' => round(($grandTotal - $request->paid), 2)
             ]);
-          
         }
-        else if($value == "Inventories"){
-            $stock = 0;
-            $old=0;
-            $old2=0;
-            $available=0;
-          
-            // dd($request->check_consume[$key]);
-            // exit;
-          $inventoryconsume= InventoryConsume::where('inventory_id',$request->in_id[$key])->first();
-          $inventorystock= HospitalInVentory::where('id',$request->in_id[$key])->first();
-          if($inventorystock != null){
-            $stock = $inventorystock->quantity;
-          }
-    
-          if($inventoryconsume == null){
-          
-            if($stock >= (int)$request->quantity[$key]){
-                // dd( (int)$request->quantity[$key]);
-                // exit;
-                // $invoice = Invoice::create([
-                //     'company_id' => session('company_id'),
-                //     'user_id' => (int)$request->user_id,
-                //     'invoice_type' => "Inventory",
-                //     'doctor_id' => (int)$request->doctor_id,
-                //     'invoice_date' => Carbon::parse($request->invoice_date)
-                // ]);
-            $itemTotal = round(($request->quantity[$key] * $request->price[$key]), 2);
-
-            $da = ApplicationSetting::where('id',1)->first();
-            $gst_tax = $da->gst_tax;
-        
-            $temp = $gst_tax/100;
-       
-            if($itemTotal &&  $gst_tax){
-            $payment_price = $itemTotal;
-            $gst_price = $temp*$payment_price;
-            $total_minus_gst = $payment_price-$gst_price;
-            }
-            else{
-            $gst_price = 0;  
-            $total_minus_gst = 0;
-            }
-            if($payment_mode == "Card"){
-               $card_tax = $da->card_payment_tax;
-               $temp_card = $card_tax/100;
-               if($itemTotal &&  $card_tax){
-                   $payment_price = $itemTotal;
-                   $card_price = $temp_card*$payment_price;
-                   $total_plus_card = $payment_price+$card_price;
-               }
-               else{
-                $card_price = Null;  
-                $total_plus_card = Null; 
-                $card_tax = Null;  
-               }
-            }
-            else{
-                $card_price = Null;  
-                $total_plus_card = Null; 
-                $card_tax = Null;  
-             }
-
-         $inventories = [
-             'user_id' =>auth()->user()->id,
-            'invoice_id' => $invoice->id,
-            'patient_id' => (int)$request->user_id,
-            'inventory_id' => $request->in_id[$key],
-            'quantity' => $request->quantity[$key],
-            'price' => $request->price[$key],
-            'total' => $itemTotal,
-            'created_at' => now(),
-            'updated_at' => now()
-        ];
-       
-        $total += $itemTotal;
-
-        $invoiceItems2 = [
-            'company_id' => session('company_id'),
-            'invoice_id' => $invoice->id,
-            'account_name' => 'None',
-            'invoice_type' => $request->account_name[$key],
-            'inventory_id' => $request->in_id[$key],
-            'account_type' => 'Debit',
-            'gst_tax' => $gst_tax,
-            'gst_price' => $gst_price,
-            'total_minus_gst' => $total_minus_gst,
-            'card_tax' => $card_tax,
-            'card_tax_payment' => $card_price,
-            'total_plus_card' => $total_plus_card,
-            'doctor_share' => $doctor_share->doctor_share,
-            'quantity' => round($request->quantity[$key], 2),
-            'price' => round($request->price[$key], 2),
-            'total' => round($itemTotal, 2),
-            'created_at' => now(),
-            'updated_at' => now()
-        ];
-
-        InvoiceItem::insert($invoiceItems2);
      
-        InventoryConsume::insert($inventories); 
-
-        $hospital_inventories = HospitalInventory::where('id',$request->in_id[$key])->first();
-        $hospital_consumes = InventoryConsume::where('inventory_id',$request->in_id[$key])->get();
-    
-     
-        if($hospital_consumes != null){
-
-            foreach ($hospital_consumes as $key => $value) {
-               $old +=$value->quantity;
-            }
-         
-        }
-        if( $hospital_inventories != null){
-            $stock= $hospital_inventories->quantity;
-            $available = $stock - $old;
-
-            $array=[
-                'quantity_consumed' => $old,
-                'quantity_available' => $available,
-            ];
-
-          
-        $hospital_inventories->update($array);
-        }
-
-       
-      
-
-        $grandTotal = round($total, 2);
-        $totalDiscount = round($request->total_discount, 2);
-        if ($request->discount_percentage > 0)
-            $totalDiscount = ($request->discount_percentage / 100) * $total;
-        $grandTotal -= round($totalDiscount, 2);
-
-        if($grandTotal &&  $gst_tax){
-            $payment_price = $grandTotal;
-            $gst_price = $temp*$payment_price;
-            $total_minus_gst = $payment_price-$gst_price;
-            }
-            else{
-            $gst_price = 0;  
-            $total_minus_gst = 0;
-        }
-
-        if($grandTotal &&  $card_tax){
-            $payment_price = $grandTotal;
-            $card_price = $temp_card*$payment_price;
-            $total_plus_card = $payment_price+$card_price;
-            }
-            else{
-                $card_price = Null;  
-                $total_plus_card = Null; 
-                $card_tax = Null;  
-        }
-        // $totalVat = round($request->total_vat, 2);
-        // if ($request->vat_percentage > 0)
-        //     $totalVat = ($request->vat_percentage / 100) * $grandTotal;
-        // $grandTotal += round($totalVat, 2);
-
-        $invoice->update([
-            'doctor_id' => $request->doctor_id,
-            'total' => round($total, 2),
-            'appointment_id' => $request->appointment_id,
-            'discount_percentage' => round($request->discount_percentage, 2),
-            'total_discount' => round($totalDiscount, 2),
-            'gst_tax' => $gst_tax,
-            'gst_price' => $gst_price,
-            'payment_mode' => $payment_mode,
-            'total_minus_gst' => $total_minus_gst,
-            'card_tax' => $card_tax,
-            'card_tax_payment' => $card_price,
-            'total_plus_card' => $total_plus_card,
-            // 'vat_percentage' => round($request->vat_percentage, 2),
-            // 'total_vat' => round($totalVat, 2),
-            'grand_total' => round($grandTotal, 2),
-            'paid' => round($request->paid, 2),
-            'due' => round(($grandTotal - $request->paid), 2)
-        ]);
-
-     }
-    //  else{
-    // // return redirect()->route('invoices.index')->with('error', trans('Consumes exceeds stocks of inventory'));
-    //     return redirect()->back()->withError('Consumes exceeds stocks of some inventories');
-    //  }
-    }
-    else if($inventoryconsume != null){
-      
-        $old_consume =0;
-        $itemTotal = round(($request->quantity[$key] * $request->price[$key]), 2);
-        $inventory_consume = InventoryConsume::where('inventory_id',(int)$request->in_id[$key])->get();
-        // $inventory_consume = InventoryConsume::find((int)$request->in_id[$key]);
-        foreach ( $inventory_consume as $key2 => $value) {
-        $old_consume += $value->quantity;
-        }
-       
-        $total_consumes= $old_consume + $request->quantity[$key];
-        // $old_price= $inventory_consume->price;
-        // $old_total= $inventory_consume->total;
-        // $total_price= $old_price + $request->price[$key];
-        // $grand_total= $old_total + $itemTotal;
-        // $grand_total= $old_total *  $total_consumes;
-        if($stock >= $total_consumes){
-          
-           
-
-            // $invoice = Invoice::create([
-            //     'company_id' => session('company_id'),
-            //     'user_id' => (int)$request->user_id,
-            //     'invoice_type' => "Inventory",
-            //     'doctor_id' => (int)$request->doctor_id,
-            //     'invoice_date' => Carbon::parse($request->invoice_date)
-            // ]);
-            $in_data = [
-                'user_id' =>auth()->user()->id,
-               'invoice_id' => $invoice->id,
-               'patient_id' => (int)$request->user_id,
-               'inventory_id' => $request->in_id[$key],
-               'quantity' =>$request->quantity[$key],
-               'price' => $request->price[$key],
-               'total' => $itemTotal,
-               'created_at' => now(),
-               'updated_at' => now()
-           ];
-
-           $da = ApplicationSetting::where('id',1)->first();
-           $gst_tax = $da->gst_tax;
-       
-           $temp = $gst_tax/100;
-      
-           if($itemTotal &&  $gst_tax){
-           $payment_price = $itemTotal;
-           $gst_price = $temp*$payment_price;
-           $total_minus_gst = $payment_price-$gst_price;
-           }
-           else{
-           $gst_price = 0;  
-           $total_minus_gst = 0;
-           }
-           if($payment_mode == "Card"){
-              $card_tax = $da->card_payment_tax;
-              $temp_card = $card_tax/100;
-              if($itemTotal &&  $card_tax){
-                  $payment_price = $itemTotal;
-                  $card_price = $temp_card*$payment_price;
-                  $total_plus_card = $payment_price+$card_price;
-              }
-              else{
-                $card_price = Null;  
-                $total_plus_card = Null; 
-                $card_tax = Null;  
-              }
-           }
-           else{
-            $card_price = Null;  
-            $total_plus_card = Null; 
-            $card_tax = Null;  
-         }
-
-           $invoiceItems3 = [
-            'company_id' => session('company_id'),
-            'invoice_id' => $invoice->id,
-            'account_name' => 'None',
-            'invoice_type' => $request->account_name[$key],
-            'inventory_id' => $request->in_id[$key],
-            'account_type' => 'Debit',
-            'gst_tax' => $gst_tax,
-            'gst_price' => $gst_price,
-            'total_minus_gst' => $total_minus_gst,
-            'card_tax' => $card_tax,
-            'card_tax_payment' => $card_price,
-            'total_plus_card' => $total_plus_card,
-            // 'doctor_share' => $doctor_share->doctor_share,
-            'quantity' => round($request->quantity[$key], 2),
-            'price' => round($request->price[$key], 2),
-            'total' => round($itemTotal, 2),
-            'created_at' => now(),
-            'updated_at' => now()
-        ];
-
-        InvoiceItem::insert($invoiceItems3);
-        //    dd(  $grand_total);
-        //    exit;
-        InventoryConsume::insert( $in_data); 
-
-        $total += $itemTotal;
-        
-        $hospital_inventories = HospitalInventory::where('id',$request->in_id[$key])->first();
-        $hospital_consumes = InventoryConsume::where('inventory_id',$request->in_id[$key])->get();
-        if($hospital_consumes != null){
-            foreach ($hospital_consumes as $key => $value) {
-               $old2 +=$value->quantity;
-            }
-        }
-        if( $hospital_inventories != null){
-            $stock= $hospital_inventories->quantity;
-            $available = $stock - $old2;
-
-            $array=[
-                'quantity_consumed' => $old2,
-                'quantity_available' => $available,
-            ];
-
-        $hospital_inventories->update($array);
-        }
-      
-      
-
-        $grandTotal = round($total, 2);
-        $totalDiscount = round($request->total_discount, 2);
-        if ($request->discount_percentage > 0)
-            $totalDiscount = ($request->discount_percentage / 100) * $total;
-        $grandTotal -= round($totalDiscount, 2);
-
-
-        if($grandTotal &&  $gst_tax){
-            $payment_price = $grandTotal;
-            $gst_price = $temp*$payment_price;
-            $total_minus_gst = $payment_price-$gst_price;
-            }
-            else{
-            $gst_price = 0;  
-            $total_minus_gst = 0;
-        }
-
-        if($grandTotal &&  $card_tax){
-            $payment_price = $grandTotal;
-            $card_price = $temp_card*$payment_price;
-            $total_plus_card = $payment_price+$card_price;
-            }
-            else{
-                $card_price = Null;  
-                $total_plus_card = Null; 
-                $card_tax = Null;  
-        }
-
-        // $totalVat = round($request->total_vat, 2);
-        // if ($request->vat_percentage > 0)
-        //     $totalVat = ($request->vat_percentage / 100) * $grandTotal;
-        // $grandTotal += round($totalVat, 2);
-
-        $invoice->update([
-            'doctor_id' => $request->doctor_id,
-            'total' => round($total, 2),
-            'appointment_id' => $request->appointment_id,
-            'discount_percentage' => round($request->discount_percentage, 2),
-            'total_discount' => round($totalDiscount, 2),
-            'gst_tax' => $gst_tax,
-            'gst_price' => $gst_price,
-            'payment_mode' => $payment_mode,
-            'total_minus_gst' => $total_minus_gst,
-            'card_tax' => $card_tax,
-            'card_tax_payment' => $card_price,
-            'total_plus_card' => $total_plus_card,
-            // 'vat_percentage' => round($request->vat_percentage, 2),
-            // 'total_vat' => round($totalVat, 2),
-            'grand_total' => round($grandTotal, 2),
-            'paid' => round($request->paid, 2),
-            'due' => round(($grandTotal - $request->paid), 2)
-        ]);
-        }
-        // else{
-          
-        //     // return redirect()->route('invoices.index')->with('error', trans('Consumes exceeds stocks of inventory'));
-        //     return redirect()->back()->withError('Consumes exceeds stocks of inventories');
-        //     // return redirect()->route('invoices.index')->with('success', trans('Invoice Added Successfully'));
-        // }
-    }
-        }
-        }
-   
       if($invoice->id != null){
         if($grandTotal - $request->paid == 0 || $grandTotal - $request->paid == '0'){
             $status = '1';
@@ -971,7 +602,7 @@ class InvoiceController extends Controller
             'discount_percentage' => ['required', 'numeric'],
             'total_discount' => ['required', 'numeric'],
             'paid' => ['required', 'numeric'],
-            'account_name' => ['required', 'array'],
+            // 'account_name' => ['required', 'array'],
             // 'description' => ['required', 'array'],
             
             'quantity' => ['required', 'array'],
