@@ -262,7 +262,7 @@ class PatientAppointmentController extends Controller
         // $data->doctor_id=$req->doctor_id;
         // $data->appointment_date=$req->appointment_date->default(Carbon::now());
         // $data->problem=$req->problem;
-        $userData = $request->only([ 'name', 'blood_group','phone','gender','address','age','mr_no']);
+        $userData = $request->only([ 'name', 'blood_group','phone','gender','address','age','mr_no','date_of_birth']);
         $userData['company_id'] = session('company_id');
         $userData['password'] = bcrypt($request->password);
        $check = $userData['mr_no'];
@@ -346,7 +346,7 @@ class PatientAppointmentController extends Controller
        }
        else{
 
-        $userData = $request->only([ 'name', 'blood_group','phone','gender','address','mr_no']);
+        $userData = $request->only([ 'name', 'blood_group','phone','gender','address','mr_no','age','date_of_birth']);
         $userData['company_id'] = session('company_id');
         $userData['password'] = bcrypt($request->password);
         if ($request->cnic)

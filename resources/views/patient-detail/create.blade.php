@@ -142,6 +142,45 @@
                             </div>
                         </div>
                     </div>
+
+
+<br>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {{-- <label for="date_of_birth">@lang('Date of Birth')</label> --}}
+                                <div class="input-group mb-3">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="far fa-calendar-check"></i></span>
+                                    </div>
+                                    <input type="text" name="date_of_birth" id="date_of_birth" class="form-control flatpickr @error('date_of_birth') is-invalid @enderror" placeholder="@lang('Date of Birth')" value="{{ old('date_of_birth') }}"><b class="ambitious-crimson"> </b>
+                                    @error('date_of_birth')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
+                            </div>
+                        </div>
+            
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <div class="input-group mb-3">
+                                    <label for="date_of_birth" style="margin-right: 10px">@lang('OR')</label>
+                                    <label style="margin-right: 10px">@lang('Age:')</label>
+                                    <input  style="margin-right: 10px" type="number" id="age" name="age" value="{{ old('age') }}" class="form-control @error('age') is-invalid @enderror">
+                                    {{-- <label style="margin-right: 10px">@lang('Y')</label> --}}
+                                   
+                                </div>
+                                <div id="error-div">
+
+                                </div>
+                            </div>
+                        </div>
+            
+                    </div>
+
+
                     <div class="row">
                         <div class="col-md-6">
                             <label for="photo" class="col-md-12 col-form-label"><h4>{{ __('Photo') }}</h4></label>
@@ -170,23 +209,8 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label for="date_of_birth">@lang('Date of Birth')</label>
-                                <div class="input-group mb-3">
-                                    <div class="input-group-prepend">
-                                        <span class="input-group-text"><i class="far fa-calendar-check"></i></span>
-                                    </div>
-                                    <input type="text" name="date_of_birth" id="date_of_birth" class="form-control flatpickr @error('date_of_birth') is-invalid @enderror" placeholder="@lang('Date of Birth')" value="{{ old('date_of_birth') }}">
-                                    @error('date_of_birth')
-                                        <div class="invalid-feedback">
-                                            {{ $message }}
-                                        </div>
-                                    @enderror
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
+                    
+                        <div class="col-md-12">
                             <div class="form-group">
                                 <label for="status">@lang('Status') <b class="ambitious-crimson">*</b></label>
                                 <div class="input-group mb-3">
@@ -239,3 +263,67 @@
     </div>
 </div>
 @endsection
+
+
+@push('footer')
+<script>
+$(document).on('change', '#date_of_birth', function(e){
+    e.preventDefault();
+  var date=$(this).val();
+ 
+  $.ajax({
+               type: "POST",
+               dataType: "JSON",
+               headers: {
+                  'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+              },
+              url: '/get-age-from-date',
+              data:{date:date},
+
+              success: function (response) {
+                $('#age').val(response.age);        
+           }  
+       }); 
+});
+
+
+
+
+$(document).on('change', '#age', function(e){
+    e.preventDefault();
+  var age = parseInt($(this).val());
+  if(age < 0){
+    age  = 0;
+  }
+
+  var currentDate = new Date();
+  var birthDate = new Date(currentDate.getFullYear() - age, currentDate.getMonth(), currentDate.getDate());
+  var formattedBirthDate = birthDate.toLocaleDateString();
+  var parts = formattedBirthDate.split('/'); // Split the date into parts (day, month, year)
+  var formattedDate = parts[2] + '-' + parts[1] + '-' + parts[0]; // Rearrange and format the date
+//   alert("Your date of birth is: " + formattedDate);
+  $('#date_of_birth').val(formattedDate);    
+
+});
+
+
+
+        $(document).on('change', '#doctor_id', function () {
+  var id = $(this).find(':selected').val();
+   $.ajax({
+            method: "GET",
+            url: '/payment',
+            data: {
+                id: id,
+            },
+
+            success: function (data) {
+
+                $('.payment').val(data);
+            }
+        });
+})
+
+</script>
+@endpush
+

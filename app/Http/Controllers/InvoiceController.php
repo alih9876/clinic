@@ -17,6 +17,7 @@ use App\Models\InvoiceItem;
 use App\Models\User;
 use App\Models\PatientAppointment;
 use Carbon\Carbon;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Session;
@@ -609,4 +610,26 @@ class InvoiceController extends Controller
             'price' => ['required', 'array']
         ]);
     }
+
+    public function getAgeFromDate(Request $request){
+        // dd($request->all());
+        $given_date = $request->date;
+        $age =Carbon::parse($given_date)->age;
+        $output = [
+            'age'=> $age
+        ];
+        return response()->json($output);
+    }
+
+
+    // public function getDateFromAge(Request $request){
+    //     $given_age = $request->age;
+    //     $new_date = new Date();
+    //     $age =Carbon::parse($given_date)->age;
+    //     $output = [
+    //         'age'=> $age
+    //     ];
+    //     return response()->json($output);
+    // }
+
 }

@@ -107,6 +107,10 @@ class PatientDetailController extends Controller
             $userData['date_of_birth'] = Carbon::parse($request->date_of_birth);
         }
 
+        if ($request->age) {
+            $userData['age'] = $request->age;
+        }
+
         if ($request->cnic) {
             $userData['cnic'] = $request->cnic;
         }
@@ -173,6 +177,9 @@ class PatientDetailController extends Controller
 
         if ($request->date_of_birth)
             $userData['date_of_birth'] = Carbon::parse($request->date_of_birth);
+
+        if ($request->age)
+            $userData['age'] = $request->age;
 
             if ($request->cnic)
             $userData['cnic'] = $request->cnic;
@@ -247,9 +254,13 @@ class PatientDetailController extends Controller
 
         $userData = $request->only(['name','phone','gender']);
         $userData['company_id'] = session('company_id');
-        // if ($request->age) {
-        //     $userData['age'] = $request->age;
-        // }
+        if ($request->age) {
+            $userData['age'] = $request->age;
+        }
+        if ($request->date_of_birth) {
+            $userData['date_of_birth'] = $request->date_of_birth;
+        }
+        
         if ($request->cnic) {
             $exists = User::where('cnic',$request->cnic)->first();
             if($exists){

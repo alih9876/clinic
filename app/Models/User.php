@@ -35,6 +35,7 @@ class User extends Authenticatable
         'company_id',
         'locale',
         'date_of_birth',
+        'age',
         'gender',
         'blood_group',
         'status',
