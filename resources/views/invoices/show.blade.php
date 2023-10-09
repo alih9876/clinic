@@ -86,8 +86,8 @@
                                     <table class="table table-striped">
                                         <thead>
                                             <tr>
-                                                <th scope="col" class="custom-th-width-20">Item Type</th>
-                                                <th scope="col" class="custom-th-width-25">Item Name</th>
+                                                {{-- <th scope="col" class="custom-th-width-20">Item Type</th> --}}
+                                                <th scope="col" class="custom-th-width-25">Procedure Name</th>
                                                 <th scope="col">@lang('Quantity')</th>
                                                 <th scope="col">@lang('Price')</th>
                                                 <th scope="col">@lang('GST')</th>
@@ -98,7 +98,7 @@
                                         <tbody>
                                             @foreach ($invoice->invoiceItems as $invoiceItem)
                                                 <tr>
-                                                    <td>{{ $invoiceItem->invoice_type }}</td>
+                                                    {{-- <td>{{ $invoiceItem->invoice_type }}</td> --}}
                                                     @if ($invoiceItem->invoice_type == "Procedures")
                                                         @if ($invoiceItem->procedure != null)
                                                           <td>{{ $invoiceItem->procedure->name }}</td>
