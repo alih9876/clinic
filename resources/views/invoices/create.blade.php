@@ -289,6 +289,14 @@
                                                 <label for="mode2">Card</label>
                                                 {{-- <input id="due" type="number" step=".01" name="due" class="form-control due" value="{{ old('due') }}" placeholder="@lang('Due')" readonly> --}}
                                             </td>
+
+
+                                              <td>
+                                                <input id="mode3" class="form-control" type="radio" name="payment_mode" id="online_bank" value="Online/Bank Transfer"/>
+                                                <label for="mode3">Online/Bank Transfer</label>
+                                                {{-- <input id="due" type="number" step=".01" name="due" class="form-control due" value="{{ old('due') }}" placeholder="@lang('Due')" readonly> --}}
+                                            </td>
+
                                             <td></td>
                                         </tr>
 

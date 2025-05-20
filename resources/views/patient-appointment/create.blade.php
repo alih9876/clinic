@@ -368,6 +368,14 @@
                                           Card
                                         </label>
                                       </div>  
+
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="payment_mode" id="payment_mode3" value="Online/Bank Transfer" >
+                                        <label class="form-check-label" style="margin-left: 20px" for="payment_mode3">
+                                          Online/Bank Transfer
+                                        </label>
+                                      </div>  
+
                             </div>
                         </div>
                     </div>
