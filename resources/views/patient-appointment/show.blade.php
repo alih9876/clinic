@@ -30,7 +30,7 @@
                 </div>
                 <div id="print-area" style="position: relative;" class="card-body">
                     <div class="text-center" style="text-align:center;">
-                        <p class="text-right">@lang('Appointment ID') #{{ str_pad($patientAppointment->id, 4, '0', STR_PAD_LEFT) }}<br></p>
+                        <p class="text-right">@lang('Appointment ID') #{{ str_pad($patientAppointment->id, 4, '0', STR_PAD_LEFT) }}_{{ \Carbon\Carbon::createFromFormat('H:i:s', $patientAppointment->start_time)->format('h:i A') }}-{{ \Carbon\Carbon::createFromFormat('H:i:s', $patientAppointment->end_time)->format('h:i A') }}<br></p>
                         @if($patientAppointment->user->mr_no !=null)
                         <p class="text-right">@lang('MR#') {{isset($patientAppointment->user) ? $patientAppointment->user->mr_no : ''}}<br></p>
                         @endif

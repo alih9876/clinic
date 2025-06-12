@@ -777,15 +777,35 @@ public function calendar(){
         $output = '<option value="">--' . __('Select') . '--</option>';
 
         $j = 0;
+        // for ($i = $openTime; $i < $closeTime; $i += $avgAppointmentDuration) {
+        //     $j++;
+        //     if (in_array($j, $appointments))
+        //         continue;
+        //     if ($doctorSchedule->serial_type == 'Timestamp')
+        //         $output .= '<option value="' . $j . '-' . date("H:i", $i) . '-' . date("H:i", $i + $avgAppointmentDuration) . '">' . date("H:i", $i) . ' - ' . date("H:i", $i + $avgAppointmentDuration) . '</option>';
+        //     else
+        //         $output .= '<option value="' . $j . '-' . date("H:i", $i) . '-' . date("H:i", $i + $avgAppointmentDuration) . '">' . $j . '</option>';
+        // }
+
         for ($i = $openTime; $i < $closeTime; $i += $avgAppointmentDuration) {
             $j++;
             if (in_array($j, $appointments))
                 continue;
             if ($doctorSchedule->serial_type == 'Timestamp')
                 $output .= '<option value="' . $j . '-' . date("H:i", $i) . '-' . date("H:i", $i + $avgAppointmentDuration) . '">' . date("H:i", $i) . ' - ' . date("H:i", $i + $avgAppointmentDuration) . '</option>';
-            else
-                $output .= '<option value="' . $j . '-' . date("H:i", $i) . '-' . date("H:i", $i + $avgAppointmentDuration) . '">' . $j . '</option>';
+            else{
+                // Format times in 12-hour with AM/PM
+                $startTime = date("h:i A", $i);
+                $endTime = date("h:i A", $i + $avgAppointmentDuration);
+                $value = $j . '-' . $startTime . '-' . $endTime;
+                $displayText = $value;
+
+                $output .= '<option value="' . $j . '-' . date("H:i", $i) . '-' . date("H:i", $i + $avgAppointmentDuration) . '">' . $displayText . '</option>';
+            }
+              
         }
+
+
         return $output;
     }
 
