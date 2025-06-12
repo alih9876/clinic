@@ -148,7 +148,7 @@ class InvoiceController extends Controller
         else
             $patients = User::role('Patient')->where('status', '1')->get(['id', 'name']);
         
-        $invoices = $this->filter($request)->paginate(10);
+        $invoices = $this->filter($request)->orderBy('id','DESC')->paginate(10);
         return view('invoices.index', compact('invoices', 'patients'));
     }
 
