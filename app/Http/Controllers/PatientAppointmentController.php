@@ -273,6 +273,7 @@ class PatientAppointmentController extends Controller
        {
         $data = $request->only(['user_id', 'name',  'appointment_date', 'problem' ,'appointment_slot' ,'sequence','start_time','end_time','payment','status','followup_id']);
        
+        $data['status'] = 1;
         $data['doctor_id'] = $request->doctor_id;
         $id=$data['doctor_id'];
         $doctor = DoctorDetail::where('user_id',$id)->first();
@@ -318,28 +319,28 @@ class PatientAppointmentController extends Controller
         $item = PatientAppointment::all()->last();
         if($item->status==1){
 
-          $dat = new paid_payment;
+        //   $dat = new paid_payment;
        
-          $dat->payment=$item->payment;
-          $dat->user_id=$item->user_id;
-          $dat->gst_tax=$item->gst_tax;
-          $dat->gst_price=$item->gst_price;
-          $dat->total_minus_gst=$item->total_minus_gst;
+        //   $dat->payment=$item->payment;
+        //   $dat->user_id=$item->user_id;
+        //   $dat->gst_tax=$item->gst_tax;
+        //   $dat->gst_price=$item->gst_price;
+        //   $dat->total_minus_gst=$item->total_minus_gst;
 
-          $dat->card_tax=$item->card_tax;
-          $dat->card_tax_payment=$item->card_tax_payment;
-          $dat->total_plus_card=$item->total_plus_card;
+        //   $dat->card_tax=$item->card_tax;
+        //   $dat->card_tax_payment=$item->card_tax_payment;
+        //   $dat->total_plus_card=$item->total_plus_card;
 
-          $dat->doctor_id=$item->doctor_id;
+        //   $dat->doctor_id=$item->doctor_id;
           
-          $dat->appointment_id=$item->id;
-          $user = auth()->user();
-          $dat->collected_by=$user->id;
-          $dat->status = 0;
-          $dat->paid=0;
-       $dat->unpaid=$item->payment;
-       $dat->date = Carbon::now()->format('Y-m-d');
-          $dat->save();
+        //   $dat->appointment_id=$item->id;
+        //   $user = auth()->user();
+        //   $dat->collected_by=$user->id;
+        //   $dat->status = 0;
+        //   $dat->paid=0;
+        //     $dat->unpaid=$item->payment;
+        //     $dat->date = Carbon::now()->format('Y-m-d');
+        //   $dat->save();
         }
         Mail::to($appointment->user->email)
         ->queue(new NewAppointment($appointment));
@@ -354,6 +355,7 @@ class PatientAppointmentController extends Controller
     //    $check = $userData['mr_no'];
     //    $item = User::where('mr_no', $check)->first();
        $data = $request->only(['user_id', 'name',  'appointment_date', 'problem' ,'appointment_slot' ,'sequence','start_time','end_time','payment','status','followup_id']);
+       $data['status'] = 1;
        $data['doctor_id'] = $request->doctor_id;
        $id=$data['doctor_id'];
        $doctor = DoctorDetail::where('user_id',$id)->first();
@@ -419,31 +421,28 @@ class PatientAppointmentController extends Controller
           
           if($item->status==1){
  
-            $dat = new paid_payment;
+            // $dat = new paid_payment;
          
-            $dat->payment=$item->payment;
-            $dat->user_id=$item->user_id;
-            $dat->gst_tax=$item->gst_tax;
-            $dat->gst_price=$item->gst_price;
-            $dat->total_minus_gst=$item->total_minus_gst;
+            // $dat->payment=$item->payment;
+            // $dat->user_id=$item->user_id;
+            // $dat->gst_tax=$item->gst_tax;
+            // $dat->gst_price=$item->gst_price;
+            // $dat->total_minus_gst=$item->total_minus_gst;
 
-            $dat->card_tax=$item->card_tax;
-            $dat->card_tax_payment=$item->card_tax_payment;
-            $dat->total_plus_card=$item->total_plus_card;
+            // $dat->card_tax=$item->card_tax;
+            // $dat->card_tax_payment=$item->card_tax_payment;
+            // $dat->total_plus_card=$item->total_plus_card;
 
-            $dat->doctor_id=$item->doctor_id;
+            // $dat->doctor_id=$item->doctor_id;
             
-            $dat->appointment_id=$item->id;
-            $user = auth()->user();
-            $dat->collected_by=$user->id;
-            $dat->status = 0;
-            $dat->paid=0;
-         $dat->unpaid=$item->payment;
-         $dat->date = Carbon::now()->format('Y-m-d');
-            
-         
- 
-            $dat->save();
+            // $dat->appointment_id=$item->id;
+            // $user = auth()->user();
+            // $dat->collected_by=$user->id;
+            // $dat->status = 0;
+            // $dat->paid=0;
+            // $dat->unpaid=$item->payment;
+            // $dat->date = Carbon::now()->format('Y-m-d');
+            // $dat->save();
           }
             
             Mail::to($appointment->user->email)

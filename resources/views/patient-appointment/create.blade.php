@@ -232,7 +232,7 @@
                         </div>
                     </div>
                     
-                    <div class="row">
+                    {{-- <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
                                 <label for="name">@lang('payment') </b></label>
@@ -242,7 +242,7 @@
                                     </div>
 
                                    
-                                    <input type="integer" id="name" name="payment" value="{{ old('payment') }}" class="payment form-control @error('payment') is-invalid @enderror" placeholder="@lang('payment')" required>
+                                    <input type="integer" id="name" name="payment" value="{{ old('payment') }}" class="payment form-control @error('payment') is-invalid @enderror" placeholder="@lang('payment')">
                                    
                                     @error('payment')
                                         <div class="invalid-feedback">
@@ -252,7 +252,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div> --}}
                     {{-- <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
@@ -326,7 +326,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row">
+                    {{-- <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
                                 <label for="status">@lang('Status') <b class="ambitious-crimson">*</b></label>
@@ -346,16 +346,13 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div> --}}
 
 
-                    <div class="row">
+                    {{-- <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
                                 <label for="name">@lang('Payment Mode') <b class="ambitious-crimson">*</b></label>
-                                {{-- <div class="form-group input-group mb-3"> --}}
-
-                                    <!-- Group of default radios - option 1 -->
                                     <div class="form-check">
                                         <input class="form-check-input" type="radio" name="payment_mode" id="payment_mode1" value="Cash" checked>
                                         <label class="form-check-label" style="margin-left: 20px" for="payment_mode1">
@@ -378,7 +375,7 @@
 
                             </div>
                         </div>
-                    </div>
+                    </div> --}}
 
 
 
