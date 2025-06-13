@@ -70,6 +70,7 @@
                                 <th>@lang('ID')</th>
                                 <th>@lang('Patient Name')</th>
                                 <th>@lang('Date')</th>
+                                <th>@lang('Time')</th>
                                 <th>@lang('Grand Total')</th>
                                 <th>@lang('Due')</th>
                                 <th>@lang('Payment Mode')</th>
@@ -83,6 +84,7 @@
                                     {{-- <td>{{ $invoice->paidpayments }}</td> --}}
                                     <td>{{ $invoice->user->name }}</td>
                                     <td> {{ date($companySettings->date_format ?? 'Y-m-d', strtotime($invoice->invoice_date)) }}</td>
+                                    <td> {{ date('h:i A', strtotime($invoice->created_at)) }}</td>
                                     <td>{{ $invoice->grand_total }}</td>
                                     <td>{{ $invoice->due }}</td>
                                     <td>{{ $invoice->payment_mode }}</td>

@@ -81,6 +81,7 @@
                                 {{-- <th>@lang('Appointment')</th> --}}
                                 <th>@lang('Invoice')</th>
                                 <th>@lang('Collected By')</th>
+                                <th>@lang('Date Time')</th>
                                 
                                 <th>@lang('Actions')</th>
                             </tr>
@@ -94,6 +95,7 @@
                                     <td>{{$currency->symbol. ' '}}{{ $payment->paid }}</td>
                                     <td>{{ $payment->doctor->name}}</td>
                                     <td>{{ $payment->user->name}}</td>
+                               
                                   
 
                                     {{-- <td>
@@ -108,6 +110,7 @@
                                     </td>
                                     <td>{{ $payment->collected->name }}</td>
                                     
+                                    <td> {{ date('d-m-Y h:i A', strtotime($payment->created_at)) }}</td>
                                                                <td>
                                          @can('paid-payment-read')
                                         <a href="{{ route('paid-payment.show_info', $payment->id) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp;
