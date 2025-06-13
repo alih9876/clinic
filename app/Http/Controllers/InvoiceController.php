@@ -351,22 +351,41 @@ class InvoiceController extends Controller
         $invoice->paid += $request->amount;
         $invoice->due -= $request->amount;
         $invoice->save();
+        $invoiceInfo = Invoice::where('id',$invoice->id)->first();
 
+        $status = 0;
+        if($invoiceInfo->grand_total - $invoiceInfo->paid == 0){
+            $status = 1;
+        }
+        else{
+            $status = 0;
+        }
+      
         // Paid Payment
-        $getPayment = paid_payment::where('invoice_id',$invoice->id)->first();
-        if($getPayment){
-            $getPayment->paid += $request->amount;
-            $getPayment->unpaid -= $request->amount;
-            $getPayment->save();
-        }
+          $paid_data = [
+           'user_id' => (int)$invoiceInfo->user_id,
+           'doctor_id' => $invoiceInfo->doctor_id,
+           'invoice_id' => $invoiceInfo->id,
+           'appointment_id' => 0,
+           'payment' => $invoiceInfo->grand_total,
+           'collected_by' => auth()->user()->id,
+           'paid' =>$request->amount,
+           'gst_tax' =>$invoiceInfo->gst_tax,
+           'gst_price' =>$invoiceInfo->gst_price,
+           'total_minus_gst' =>$invoiceInfo->total_minus_gst,
+           'card_tax' =>$invoiceInfo->card_tax,
+           'card_tax_payment' =>$invoiceInfo->card_price,
+           'total_plus_card' =>$invoiceInfo->total_plus_card,
+           'unpaid' =>$invoiceInfo->grand_total - $invoiceInfo->paid,
+           'status' => $status,
+        //    'date' => Carbon::parse($request->invoice_date),
+            'date' => date('Y-m-d'),
+           'created_at' => now(),
+           'updated_at' => now()
+       ];
+       paid_payment::insert($paid_data);
 
-        $getPayment2 = paid_payment::where('invoice_id',$invoice->id)->first();
-        if($getPayment2){
-            if($getPayment2->unpaid == 0){
-                $getPayment2->status = 1;
-                $getPayment2->save();
-            }
-        }
+     
     
 
         return redirect()->route('invoices.index')->with('success', __('Invoice Due Payment Paid Successfully.'));

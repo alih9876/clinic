@@ -91,7 +91,7 @@
                             @if(isset($payment->doctor))
                                 <tr>
                                     <td>{{ $payment->id }}</td>
-                                    <td>{{$currency->symbol. ' '}}{{ $payment->payment }}</td>
+                                    <td>{{$currency->symbol. ' '}}{{ $payment->paid }}</td>
                                     <td>{{ $payment->doctor->name}}</td>
                                     <td>{{ $payment->user->name}}</td>
                                   

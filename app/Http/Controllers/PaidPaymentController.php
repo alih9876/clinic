@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use App\Models\Currency;
 use Illuminate\Http\Request;
 use App\Models\paid_payment;
+use App\Models\Invoice;
 use App\Models\PatientAppointment;
 class PaidPaymentController extends Controller
 {
@@ -18,6 +19,13 @@ class PaidPaymentController extends Controller
 
             public function destroy(paid_payment $paidPayment)
             {
+                $invoice_id = $paidPayment->invoice_id;
+                $checkInvoice = Invoice::where('id',$invoice_id)->first();
+                if($checkInvoice){
+                    $checkInvoice->paid -= $paidPayment->paid;
+                    $checkInvoice->due += $paidPayment->paid;
+                    $checkInvoice->save();
+                }
                 $paidPayment->delete();
                 return redirect()->route('paid-payment.index')->with('success', trans('Patient Appointment Deleted Successfully'));
             }

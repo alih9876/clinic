@@ -31,7 +31,7 @@
                 <div class="row">
                     <div class="col-md-4">
                         <div class="form-group">
-                            <label for="receiver_name">@lang('Payment')</label>
+                            <label for="receiver_name">@lang('Total Amount')</label>
                             <p>{{$currency->symbol. ' '}}{{ $paidPayment->payment }}</p>
                         </div>
                     </div>
@@ -82,18 +82,24 @@
                     </div>
                 </div>
                
-                @if ($paidPayment->status == 0)
                            
                     <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="receiver_name">@lang('Payment')</label>
+                               <p>{{$currency->symbol. ' '}}{{ $paidPayment->paid }}</p>
+                            </div>
+                        </div>
+                        @if ($paidPayment->status == 0)
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label for="receiver_name">@lang('Due')</label>
                                <p>{{$currency->symbol. ' '}}{{ $paidPayment->unpaid }}</p>
                             </div>
                         </div>
+                        @endif
                     </div>
-                @endif
-            
+          
                 
               
               
