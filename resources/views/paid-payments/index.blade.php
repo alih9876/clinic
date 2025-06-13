@@ -78,9 +78,8 @@
                                 <th>@lang('Payment')</th>
                                 <th>@lang('Doctor')</th>
                                 <th>@lang('Patient')</th>
-                               
-                               
-                                <th>@lang('Appointment')</th>
+                                {{-- <th>@lang('Appointment')</th> --}}
+                                <th>@lang('Invoice')</th>
                                 <th>@lang('Collected By')</th>
                                 
                                 <th>@lang('Actions')</th>
@@ -97,16 +96,21 @@
                                     <td>{{ $payment->user->name}}</td>
                                   
 
-                                    <td>
+                                    {{-- <td>
                                         @can('paid-payment-read')
                                          <a class="" href="{{ route('patient-appointments.show', $payment->appointment_id) }}">{{ $payment->appointment_id}}</a>
                                          @endcan
-                                        </td>
+                                    </td> --}}
+                                     <td>
+                                        @can('paid-payment-read')
+                                         <a class="" href="{{ route('invoice.show', $payment->invoice_id) }}">{{ $payment->invoice_id}}</a>
+                                         @endcan
+                                    </td>
                                     <td>{{ $payment->collected->name }}</td>
                                     
                                                                <td>
                                          @can('paid-payment-read')
-                                        <a href="{{ route('paid-payment.show', $payment) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp;
+                                        <a href="{{ route('paid-payment.show_info', $payment->id) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('View')"><i class="fa fa-eye ambitious-padding-btn"></i></a>&nbsp;&nbsp;
                                         @endcan
                                         @can('paid-payment-delete')
                                             <a href="#" data-href="{{ route('paid-payment.destroy',$payment) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="modal" data-target="#myModal" title="@lang('Delete')"><i class="fa fa-trash ambitious-padding-btn"></i></a>

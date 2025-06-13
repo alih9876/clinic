@@ -185,6 +185,15 @@ Route::get('/appointment-list', [App\Http\Controllers\PatientAppointmentControll
     Route::put('/front-ends/updateServices/{frontEnd}', [App\Http\Controllers\FrontEndController::class, 'updateServices'])->name('front-ends.updateServices');
 
     Route::get('/patient-appointments/get-schedule/doctorwise', [App\Http\Controllers\PatientAppointmentController::class, 'getScheduleDoctorWise'])->name('patient-appointments.getScheduleDoctorWise');
+   
+    // Route::get('/invoice/pay_due/{id}', [App\Http\Controllers\InvoiceController::class, 'payDue'])->name('invoice.pay_due');
+    // Route::post('/invoice/pay_due', [App\Http\Controllers\InvoiceController::class, 'payDue'])->name('invoice.pay_due.submit');
+    Route::post('/invoices/{invoice}/pay-due', [App\Http\Controllers\InvoiceController::class, 'payDue'])->name('invoice.pay_due.submit');
+    Route::get('/invoices/{invoice}/show', [App\Http\Controllers\InvoiceController::class, 'showInvoice'])->name('invoice.show');
+
+    Route::get('/paid_payment/{paid_payment}/show', [App\Http\Controllers\PaidPaymentController::class, 'show_info'])->name('paid-payment.show_info');
+
+
     Route::get('/get-schedule', [App\Http\Controllers\PatientAppointmentController::class, 'getSchedulee'])->name('get-schedule');
     Route::post('/get-data', [App\Http\Controllers\InvoiceController::class, 'getData'])->name('get-data');
     Route::post('/get-price', [App\Http\Controllers\InvoiceController::class, 'getPrice'])->name('get-price');

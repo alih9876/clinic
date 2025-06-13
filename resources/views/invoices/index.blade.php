@@ -71,6 +71,7 @@
                                 <th>@lang('Patient Name')</th>
                                 <th>@lang('Date')</th>
                                 <th>@lang('Grand Total')</th>
+                                <th>@lang('Due')</th>
                                 <th>@lang('Payment Mode')</th>
                                 <th>@lang('Actions')</th>
                             </tr>
@@ -83,6 +84,7 @@
                                     <td>{{ $invoice->user->name }}</td>
                                     <td> {{ date($companySettings->date_format ?? 'Y-m-d', strtotime($invoice->invoice_date)) }}</td>
                                     <td>{{ $invoice->grand_total }}</td>
+                                    <td>{{ $invoice->due }}</td>
                                     <td>{{ $invoice->payment_mode }}</td>
                                     <td>
                                         @can('invoice-read')
@@ -94,11 +96,68 @@
                                         @can('invoice-delete')
                                             <a href="#" data-href="{{ route('invoices.destroy', $invoice) }}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="modal" data-target="#myModal" title="@lang('Delete')"><i class="fa fa-trash ambitious-padding-btn"></i></a>
                                         @endcan
+
+                                        @if ($invoice->due > 0)
+                                            {{-- <a href="{{route('invoice.pay_due', [ $invoice->id])}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('Invoice')"><i class="fa fas fa-file-invoice-dollar ambitious-padding-btn"></i></a>&nbsp;&nbsp; --}}
+                                            <button 
+                                                type="button" 
+                                                class="btn btn-info btn-outline btn-circle btn-lg" 
+                                                data-toggle="modal" 
+                                                data-target="#payDueModal-{{ $invoice->id }}" 
+                                                title="@lang('Invoice')"
+                                            >
+                                            <i class="fa fas fa-file-invoice-dollar ambitious-padding-btn"></i>
+                                            </button>
+                                        @endif
+                                      
                                     </td>
                                 </tr>
                             @endforeach
                         </tbody>
                     </table>
+
+
+
+
+
+                    @foreach ($invoices as $invoice)
+                            <!-- Pay Due Modal -->
+                            <div class="modal fade" id="payDueModal-{{ $invoice->id }}" tabindex="-1" role="dialog" aria-labelledby="payDueModalLabel-{{ $invoice->id }}" aria-hidden="true">
+                                <div class="modal-dialog" role="document">
+                                    <form action="{{ route('invoice.pay_due.submit', $invoice->id) }}" method="POST">
+                                        @csrf
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title">@lang('Pay Due for Invoice #'){{ $invoice->id }}</h5>
+                                                <button type="button" class="close" data-dismiss="modal" aria-label="@lang('Close')">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <div class="form-group">
+                                                    <label for="amount">@lang('Amount')</label>
+                                                    <input type="number" 
+                                                           name="amount" 
+                                                           id="amount" 
+                                                           class="form-control" 
+                                                           value="{{ $invoice->due }}" 
+                                                           min="1" 
+                                                           max="{{ $invoice->due }}" 
+                                                           step="0.01"
+                                                           required>
+                                                    <small class="text-muted">@lang('Due amount:') {{ $invoice->due }}</small>
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-dismiss="modal">@lang('Close')</button>
+                                                <button type="submit" class="btn btn-primary">@lang('Submit')</button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                            @endforeach
+
                    
                     {{ $invoices->withQueryString()->links() }}
                 </div>

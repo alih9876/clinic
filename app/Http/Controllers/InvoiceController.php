@@ -254,6 +254,20 @@ class InvoiceController extends Controller
         return view('invoices.show', compact('company', 'invoice','data','gst_tax'));
     }
 
+
+
+
+        public function showInvoice(Invoice $invoice)
+    {
+        if (auth()->user()->hasRole('Patient') && auth()->id() != $invoice->user_id)
+            return redirect()->route('dashboard');
+        
+        $company = Company::find($invoice->company_id);
+        $data = ApplicationSetting::where('id',1)->first();
+        $gst_tax = $data->gst_tax;
+        $company->setSettings();
+        return view('invoices.show', compact('company', 'invoice','data','gst_tax'));
+    }
     /**
      * Show the form for editing the specified resource.
      *
@@ -322,6 +336,42 @@ class InvoiceController extends Controller
 
         return redirect()->route('invoices.index')->with('success', trans('Invoice Updated Successfully'));
     }
+
+
+
+
+    public function payDue(Request $request, Invoice $invoice)
+    {
+        $request->validate([
+            'amount' => ['required', 'numeric', 'min:0.01', 'max:' . $invoice->due],
+        ]);
+
+     
+        // Example: Apply the payment
+        $invoice->paid += $request->amount;
+        $invoice->due -= $request->amount;
+        $invoice->save();
+
+        // Paid Payment
+        $getPayment = paid_payment::where('invoice_id',$invoice->id)->first();
+        if($getPayment){
+            $getPayment->paid += $request->amount;
+            $getPayment->unpaid -= $request->amount;
+            $getPayment->save();
+        }
+
+        $getPayment2 = paid_payment::where('invoice_id',$invoice->id)->first();
+        if($getPayment2){
+            if($getPayment2->unpaid == 0){
+                $getPayment2->status = 1;
+                $getPayment2->save();
+            }
+        }
+    
+
+        return redirect()->route('invoices.index')->with('success', __('Invoice Due Payment Paid Successfully.'));
+    }
+
 
     /**
      * Remove the specified resource from storage.

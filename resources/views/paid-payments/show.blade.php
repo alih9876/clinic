@@ -44,8 +44,8 @@
 
                     <div class="col-md-4">
                         <div class="form-group">
-                            <label for="account_name">@lang('Appointment')</label>
-                            <p>{{ $paidPayment->appointment_id }}</p>
+                            <label for="account_name">@lang('Invoice')</label>
+                            <p>{{ $paidPayment->invoice_id }}</p>
                         </div>
                     </div>
                 </div>
@@ -68,27 +68,32 @@
 
                     <div class="col-md-4">
                         <div class="form-group">
-                            <label for="receiver_name">@lang('Appointment Date')</label>
-                            <p>{{ $paidPayment->appointment_ids->appointment_date }}</p>
+                            @php
+                                if($paidPayment->status == 1){
+                                    $statusText =  __('Paid');
+                                }
+                                else{
+                                    $statusText =  __('Pending');
+                                }
+                            @endphp
+                            <label for="receiver_name">@lang('Status')</label>
+                            <p>{{ $statusText }}</p>
                         </div>
                     </div>
                 </div>
                
-               
-                <div class="row">
-                    <div class="col-md-4">
-                        <div class="form-group">
-                            <label for="receiver_name">@lang('Start Time')</label>
-                            <p>{{ $paidPayment->appointment_ids->start_time }}</p>
+                @if ($paidPayment->status == 0)
+                           
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="receiver_name">@lang('Due')</label>
+                               <p>{{$currency->symbol. ' '}}{{ $paidPayment->unpaid }}</p>
+                            </div>
                         </div>
                     </div>
-                    <div class="col-md-4">
-                        <div class="form-group">
-                            <label for="receiver_name">@lang('End Time')</label>
-                            <p>{{ $paidPayment->appointment_ids->end_time }}</p>
-                        </div>
-                    </div>
-                </div>
+                @endif
+            
                 
               
               
