@@ -344,6 +344,7 @@ class InvoiceController extends Controller
     {
         $request->validate([
             'amount' => ['required', 'numeric', 'min:0.01', 'max:' . $invoice->due],
+            'payment_mode' => ['required'],
         ]);
 
      
@@ -361,6 +362,8 @@ class InvoiceController extends Controller
             $status = 0;
         }
       
+              $paymentMode = $request->payment_mode;
+            
         // Paid Payment
           $paid_data = [
            'user_id' => (int)$invoiceInfo->user_id,
@@ -374,6 +377,7 @@ class InvoiceController extends Controller
            'gst_price' =>$invoiceInfo->gst_price,
            'total_minus_gst' =>$invoiceInfo->total_minus_gst,
            'card_tax' =>$invoiceInfo->card_tax,
+           'payment_mode' => $paymentMode,
            'card_tax_payment' =>$invoiceInfo->card_price,
            'total_plus_card' =>$invoiceInfo->total_plus_card,
            'unpaid' =>$invoiceInfo->grand_total - $invoiceInfo->paid,
@@ -642,6 +646,7 @@ class InvoiceController extends Controller
            'total_plus_card' =>$total_plus_card,
         //    'paid' => 0,
            'unpaid' =>$grandTotal - $request->paid,
+            'payment_mode' => $payment_mode,
            'status' => $status,
            'date' => Carbon::parse($request->invoice_date),
            'created_at' => now(),

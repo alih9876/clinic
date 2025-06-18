@@ -22,6 +22,7 @@ class paid_payment extends Model
         'card_tax',
         'card_tax_price',
         'total_plus_card',
+        'payment_mode',
         'status',
         'paid',
         'unpaid',

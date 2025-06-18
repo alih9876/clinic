@@ -100,7 +100,6 @@
                                         @endcan
 
                                         @if ($invoice->due > 0)
-                                            {{-- <a href="{{route('invoice.pay_due', [ $invoice->id])}}" class="btn btn-info btn-outline btn-circle btn-lg" data-toggle="tooltip" title="@lang('Invoice')"><i class="fa fas fa-file-invoice-dollar ambitious-padding-btn"></i></a>&nbsp;&nbsp; --}}
                                             <button 
                                                 type="button" 
                                                 class="btn btn-info btn-outline btn-circle btn-lg" 
@@ -149,6 +148,29 @@
                                                            required>
                                                     <small class="text-muted">@lang('Due amount:') {{ $invoice->due }}</small>
                                                 </div>
+
+                                                <div class="form-group">
+                                                    <label><strong>@lang('Payment Mode'):</strong></label><br>
+                                                   
+                                                
+
+
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="radio" name="payment_mode" id="payment_mode_cash_{{ $invoice->id }}" value="Cash" checked>
+                                                        <label class="form-check-label" for="payment_mode_cash_{{ $invoice->id }}">@lang('Cash')</label>
+                                                    </div>
+                                                
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="radio" name="payment_mode" id="payment_mode_card_{{ $invoice->id }}" value="Card">
+                                                        <label class="form-check-label" for="payment_mode_card_{{ $invoice->id }}">@lang('Card')</label>
+                                                    </div>
+                                                
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="radio" name="payment_mode" id="payment_mode_online_bank_{{ $invoice->id }}" value="Online/Bank Transfer">
+                                                        <label class="form-check-label" for="payment_mode_bank_{{ $invoice->id }}">@lang('Online/Bank Transfer')</label>
+                                                    </div>
+                                                </div>
+
                                             </div>
                                             <div class="modal-footer">
                                                 <button type="button" class="btn btn-secondary" data-dismiss="modal">@lang('Close')</button>

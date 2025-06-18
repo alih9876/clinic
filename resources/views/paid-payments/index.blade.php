@@ -81,6 +81,7 @@
                                 {{-- <th>@lang('Appointment')</th> --}}
                                 <th>@lang('Invoice')</th>
                                 <th>@lang('Collected By')</th>
+                                <th>@lang('Payment Mode')</th>
                                 <th>@lang('Date Time')</th>
                                 
                                 <th>@lang('Actions')</th>
@@ -109,6 +110,7 @@
                                          @endcan
                                     </td>
                                     <td>{{ $payment->collected->name }}</td>
+                                    <td>{{ $payment->payment_mode }}</td>
                                     
                                     <td> {{ date('d-m-Y h:i A', strtotime($payment->created_at)) }}</td>
                                                                <td>
